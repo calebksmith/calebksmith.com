@@ -3,7 +3,7 @@ import type { Resume } from ".";
 /** The résumé in English. Shape and rules: see ./index.ts. */
 export const en: Resume = {
   name: "Caleb Smith",
-  title: "Product Design Manager",
+  title: "Senior Product Designer",
   location: "Seattle, WA",
 
   contact: [
@@ -70,7 +70,7 @@ export const en: Resume = {
       note: "Workplace health and safety platform for utility companies · ~50,000 users across 75+ organizations",
       roles: [
         {
-          title: "Product Design Manager, Design Engineer",
+          title: "Senior Product Designer | Product Manager",
           period: "Sep 2024 – Present",
         },
         { title: "Product Designer", period: "May 2022 – Aug 2024" },
@@ -78,45 +78,42 @@ export const en: Resume = {
       ],
       sections: [
         {
-          heading: "Design system",
+          heading: "Movement challenges",
+          slug: "challenges",
           bullets: [
-            "Built VimUI and lead its growth: 50+ web components on shared tokens, documented in Storybook, with color and type tokens shared across iOS, Android, and Windows.",
-            "Raised reusable component use from about 10% to 80–90% of frontend code, and design token use from 0% to 99%.",
-            "Wrote and maintain the system’s standards, from tokens to accessibility, and ship it as versioned releases, with a beta before anything breaking.",
+            "Leaderboard and individual target challenges across mobile, web, and desktop.",
+            "Daily 5 completions increased 65% among participants.",
           ],
         },
         {
-          heading: "Automation and AI tooling",
+          heading: "Challenge admin",
+          slug: "challenge-admin",
           bullets: [
-            "Built automated checks that run before every merge, on the design system’s components and the product’s pages: tokens, accessibility, loading states, and breakpoints.",
-            "Loaded the same rules into our AI coding tools, so generated code follows the standards from the start.",
-            "Result: design is no longer a bottleneck, and the whole team can build production-quality interfaces.",
+            "A self-serve tool for running challenges: setup, the raffle draw, and every email in the admin’s hands.",
+            "Monthly admin users increased 143%, January to September 2026.",
           ],
         },
         {
-          heading: "Product",
+          heading: "Login and account creation",
+          slug: "login",
           bullets: [
-            "Define what gets built with the leadership team, reporting to the President/COO, from customer feedback to product briefs.",
-            "Interview customers and non-customers to check that features hold up beyond our existing base.",
-            "Prototype in real components, so we test near-final work. About 80% of the frontend code I prototype reaches production.",
+            "One sign-in for web, mobile, and desktop, with multi-factor authentication.",
+            "Login and account-access support tickets fell 80%.",
           ],
         },
         {
-          heading: "Design and delivery",
+          heading: "Design guardrails",
+          slug: "guardrails",
           bullets: [
-            "Design and build features in the product codebase, and review frontend pull requests across the team.",
-            "Rebuilt the web portal from a legacy codebase onto Next.js, TypeScript, and Tailwind, page by page, on VimUI.",
-            "Set the approach per platform: mobile-first web, React Native for iOS and Android, and V-minder, a Windows app built around notifications.",
-          ],
-        },
-        {
-          heading: "Video and motion",
-          bullets: [
-            "Started as the multimedia designer, producing, editing, and adding motion graphics to Vimocity’s videos.",
+            "One design standard for people and AI agents, checked by the coding agent, on demand, and before every merge.",
+            "The team ships a release every sprint, with the same output from a leaner team.",
           ],
         },
       ],
     },
+  ],
+
+  earlier: [
     {
       org: "Modern Trailhead",
       href: "https://www.moderntrailhead.com",
@@ -139,48 +136,80 @@ export const en: Resume = {
     },
   ],
 
-  /** Ships alongside the Vimocity entry; kept separate so it can be reordered. */
+  /** The rest of the Vimocity work, right after Experience. */
   selectedWork: [
     {
-      title: "Login and account creation",
-      detail:
-        "One sign-in for web, mobile, and desktop, with multi-factor authentication. Login and account-access support tickets fell 80%.",
-      slug: "login",
+      heading: "Design system",
+      slug: "vimui",
+      bullets: [
+        "Built VimUI and lead its growth: 50+ web components on shared tokens, documented in Storybook, with color and type tokens shared across iOS, Android, and Windows.",
+        "Raised reusable component use from about 10% to 80–90% of frontend code, and design token use from 0% to 99%.",
+        "Wrote and maintain the system’s standards, from tokens to accessibility, and ship it as versioned releases, with a beta before anything breaking.",
+      ],
     },
     {
-      title: "Content discovery",
-      detail:
-        "New browse, video, and playlist pages. Content relevance improved 35%.",
+      heading: "Product",
+      bullets: [
+        "Define what gets built with the leadership team, reporting to the President/COO, from customer feedback to product briefs.",
+        "Interview customers and non-customers to check that features hold up beyond our existing base.",
+        "Prototype in real components with production-quality code, so we test near-final work. Over 95% of the frontend code I prototype reaches production.",
+      ],
     },
     {
-      title: "Safety campaigns",
-      detail:
-        "Targeted content that safety leaders send across their organization. Content access improved 5x.",
+      heading: "Design and delivery",
+      bullets: [
+        "Design and build features in the product codebase, and review frontend pull requests across the team.",
+        "Set the approach per platform: mobile-first web, React Native for iOS and Android, and V-minder, a Windows app built around notifications.",
+      ],
     },
     {
-      title: "Movement challenges",
-      detail:
-        "Leaderboard and individual target challenges across mobile, web, and desktop. Daily 5 completions rose 65% among participants.",
-      slug: "challenges",
+      heading: "Web portal rebuild",
+      slug: "platform-rebuild",
+      bullets: [
+        "Rebuilt every page of the live web portal from a legacy codebase onto Next.js, TypeScript, and Tailwind, on VimUI, with Claude Code reading the legacy logic page by page.",
+        "Week-1 return went from 74% to 75%, and weekly web users held steady.",
+      ],
     },
     {
-      title: "V-minder",
-      detail:
-        "A Windows app with movement breaks on a schedule people set themselves. Its users are 1.3x as likely to complete the Daily 5.",
+      heading: "V-minder",
       slug: "v-minder",
+      bullets: [
+        "A Windows app with movement breaks on a schedule people set themselves.",
+        "Its users are 1.3x as likely to complete the Daily 5.",
+      ],
     },
     {
-      title: "Playlists",
-      detail:
-        "Shareable, embeddable video collections, also used by sales to pitch prospects. Saves grew more than 4x from launch to peak.",
+      heading: "Playlists",
       slug: "playlists",
+      bullets: [
+        "Shareable, embeddable video collections, also used by sales to pitch prospects.",
+        "Saves grew more than 4x from launch to peak.",
+      ],
+    },
+    {
+      heading: "Content discovery",
+      bullets: [
+        "New browse, video, and playlist pages. Content relevance improved 35%.",
+      ],
+    },
+    {
+      heading: "Safety campaigns",
+      bullets: [
+        "Targeted content that safety leaders send across their organization. Content access improved 5x.",
+      ],
+    },
+    {
+      heading: "Video and motion",
+      bullets: [
+        "Started as the multimedia designer, producing, editing, and adding motion graphics to Vimocity’s videos.",
+      ],
     },
   ],
 
   education: [
     {
       school: "University of Washington",
-      detail: "BA, International Development; Minor, Spanish",
+      detail: "BA, International Studies; Minor, Spanish",
     },
   ],
 };

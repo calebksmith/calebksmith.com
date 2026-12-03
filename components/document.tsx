@@ -1,4 +1,4 @@
-import { Archivo, IBM_Plex_Mono } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, Inter_Tight } from "next/font/google";
 
 import { ThemeScript } from "@/components/theme-script";
 
@@ -15,8 +15,19 @@ const archivo = Archivo({
 });
 
 /**
- * IBM Plex Mono carries everything else: body copy, labels, tables, UI.
- * Not a variable font, so the weights in use must be declared explicitly.
+ * Inter Tight carries reading text: paragraphs, list items, quotes and
+ * captions. A variable font, so no `weight` is needed.
+ */
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+/**
+ * IBM Plex Mono carries the interface: labels, tables, spec rows, navigation
+ * and code. Not a variable font, so the weights in use must be declared
+ * explicitly.
  */
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
@@ -43,7 +54,7 @@ export function Document({
   return (
     <html
       lang={lang}
-      className={`${archivo.variable} ${plexMono.variable} h-full`}
+      className={`${archivo.variable} ${interTight.variable} ${plexMono.variable} h-full`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">

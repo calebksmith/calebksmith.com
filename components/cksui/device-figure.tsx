@@ -95,7 +95,8 @@ export function DeviceFigure({
         {overlay}
       </div>
 
-      <figcaption className="mt-3 max-w-measure text-sm text-pretty text-muted-foreground">
+      {/* As wide as the composition above it, like every figure's caption. */}
+      <figcaption className="mt-3 text-sm text-pretty text-muted-foreground">
         {caption}
       </figcaption>
     </figure>

@@ -20,6 +20,10 @@ import { cn } from "./lib/cn";
  * out: it's inline SVG, so it has its height from the first paint, and it
  * sizes itself (see `components/diagrams/diagram.tsx`) so its type matches the
  * page's instead of growing with the frame.
+ *
+ * The caption always matches the frame's width: a caption that stops short of
+ * the drawing it describes, or runs past it, reads as if it belonged to
+ * something else.
  */
 export function Figure({
   children,
@@ -60,19 +64,28 @@ export function Figure({
           {controls}
         </div>
       ) : null}
-      <div
-        style={ratio ? { aspectRatio: ratio } : undefined}
-        className={cn(
-          "overflow-hidden rounded-lg border border-border bg-card",
-          !ratio && "w-fit max-w-full p-4 sm:p-6",
-        )}
-      >
-        {children}
-      </div>
+      {/* A diagram's frame hugs the drawing, so this hugs the frame: that's
+          the width the caption takes. Capped at the figure, so a wide table
+          scrolls inside its frame instead of widening the page. */}
+      <div className={cn(!ratio && "w-fit max-w-full")}>
+        <div
+          style={ratio ? { aspectRatio: ratio } : undefined}
+          className={cn(
+            "overflow-hidden rounded-lg border border-border bg-card",
+            !ratio && "w-fit max-w-full p-4 sm:p-6",
+          )}
+        >
+          {children}
+        </div>
 
-      <figcaption className="mt-3 max-w-measure text-sm text-pretty text-muted-foreground">
-        {caption}
-      </figcaption>
+        {/* The caption is exactly as wide as what it describes. At zero width
+          it adds nothing to the figure's own size, so a long caption can't
+          stretch a frame that hugs its drawing; min-w-full then fills it to
+          the frame's edge, never narrower and never wider. */}
+        <figcaption className="mt-3 w-0 min-w-full text-sm text-pretty text-muted-foreground">
+          {caption}
+        </figcaption>
+      </div>
     </figure>
   );
 }

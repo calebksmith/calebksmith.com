@@ -125,11 +125,11 @@ function Group({
             />
             <span
               className={cn(
-                "inline-flex min-h-tap items-center rounded-md border px-3 text-sm transition-colors",
+                "inline-flex min-h-tap items-center rounded-md border px-3 text-sm transition-[color,background-color,border-color,transform] peer-active:scale-97",
                 "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring",
                 value === option.value
                   ? "border-primary bg-accent text-accent-foreground"
-                  : "border-input bg-background text-foreground hover:bg-muted hover:text-muted-foreground",
+                  : "border-input bg-background text-foreground hover:border-primary hover:bg-raised",
               )}
             >
               {option.label}

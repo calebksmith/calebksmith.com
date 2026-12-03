@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { Eyebrow } from "@/components/cksui";
+import { Eyebrow, Icon } from "@/components/cksui";
 import { localizePath, type Locale } from "@/lib/i18n/config";
 import type { Messages } from "@/lib/i18n/messages";
 
@@ -124,10 +124,10 @@ export function HeroPrompt({
                   nonce: (current?.nonce ?? 0) + 1,
                 }))
               }
-              className={`inline-flex min-h-tap items-center rounded-md border px-4 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+              className={`inline-flex min-h-tap items-center rounded-md border px-4 text-sm transition-[color,background-color,border-color,transform] active:scale-97 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                 asked?.id === prompt.id
                   ? "border-input bg-accent text-accent-foreground"
-                  : "border-input text-foreground hover:bg-muted hover:text-muted-foreground"
+                  : "border-input text-foreground hover:border-primary hover:bg-raised"
               }`}
             >
               {prompt.question}
@@ -205,7 +205,8 @@ export function HeroPrompt({
                     {" "}
                     <Link
                       href={localizePath(locale, prompt.link.href)}
-                      className="text-primary underline underline-offset-4"
+                      transitionTypes={["nav-forward"]}
+                      className="ck-link-rest text-primary"
                     >
                       {prompt.link.kind}: {prompt.link.title}
                     </Link>
@@ -277,13 +278,18 @@ function AnswerBody({
         <p className={`mt-3 ${REVEAL_TRANSITION} ${revealState(linkShown)}`}>
           <Link
             href={localizePath(locale, prompt.link.href)}
+            transitionTypes={["nav-forward"]}
             className="group inline-flex flex-wrap items-baseline gap-x-2 rounded-sm text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <Eyebrow asChild>
               <span>{prompt.link.kind}</span>
             </Eyebrow>
-            <span className="text-primary underline decoration-primary underline-offset-4">
-              {prompt.link.title} →
+            <span className="inline-flex items-center gap-1.5 text-primary">
+              <span className="ck-link-rest">{prompt.link.title}</span>
+              <Icon
+                name="arrow-right"
+                className="size-3.5 transition-transform duration-(--ck-duration-base) group-hover:translate-x-1 group-focus-visible:translate-x-1"
+              />
             </span>
           </Link>
         </p>

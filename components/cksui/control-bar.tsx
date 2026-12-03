@@ -63,7 +63,7 @@ export function ControlBar({
  */
 const CONTROL_ITEM = [
   "inline-flex min-h-tap items-center justify-center gap-2 px-2.5 sm:px-3",
-  "text-label uppercase tracking-label transition-colors rounded-sm",
+  "text-label uppercase tracking-label rounded-sm transition-[color,background-color,border-color,box-shadow,transform] active:scale-97",
   "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
 ].join(" ");
 
@@ -76,7 +76,7 @@ const CONTROL_ITEM = [
  *           edges move as content scrolls underneath it. That is what the
  *           unpressed toggle used to do, with `bg-background`, and it is why a
  *           line appeared to come and go along its bottom edge.
- *   hover   the muted surface. Present on the active state too — a control
+ *   hover   the raised surface. Present on the active state too — a control
  *           that stops responding once it is on has stopped saying it is a
  *           control.
  *   active  the accent pair, deepening one step on hover. Same `accent-hover`
@@ -84,7 +84,7 @@ const CONTROL_ITEM = [
  *           the way every other filled surface on the site does.
  */
 const CONTROL_REST =
-  "text-foreground hover:bg-muted hover:text-muted-foreground";
+  "text-foreground hover:bg-raised hover:ring-1 hover:ring-inset hover:ring-border";
 const CONTROL_ACTIVE = "bg-accent text-accent-foreground hover:bg-accent-hover";
 
 /**

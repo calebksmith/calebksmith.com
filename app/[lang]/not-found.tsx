@@ -1,9 +1,10 @@
 import Link from "next/link";
 
-import { Button, Eyebrow, PageTitle } from "@/components/cksui";
+import { Button, Eyebrow, Icon, PageTitle } from "@/components/cksui";
 import { getCaseStudies } from "@/lib/content/work";
 import { localizePath } from "@/lib/i18n/config";
 import { getLocale, getMessages } from "@/lib/i18n/server";
+import { PageTransition } from "./_components/page-transition";
 
 /**
  * Not found, inside the site's own chrome and in the reader's language.
@@ -26,46 +27,54 @@ export default async function NotFound() {
   const caseStudies = getCaseStudies(locale);
 
   return (
-    <main
-      id="main"
-      tabIndex={-1}
-      className="flex mx-auto w-full max-w-page flex-1 flex-col justify-center px-6 py-20 sm:px-10"
-    >
-      <Eyebrow tone="primary">{t.eyebrow}</Eyebrow>
-
-      <PageTitle className="mt-3">{t.title}</PageTitle>
-
-      <p className="mt-5 max-w-measure text-pretty text-muted-foreground">
-        {t.body}
-      </p>
-
-      <div className="mt-8">
-        <Button asChild size="lg">
-          <Link href={localizePath(locale, "/")}>{t.home}</Link>
-        </Button>
-      </div>
-
-      <section
-        aria-labelledby="nf-work"
-        className="mt-16 border-t border-border pt-8"
+    <PageTransition>
+      <main
+        id="main"
+        tabIndex={-1}
+        className="flex mx-auto w-full max-w-page flex-1 flex-col justify-center px-6 py-20 sm:px-10"
       >
-        <Eyebrow asChild>
-          <h2 id="nf-work">{t.work}</h2>
-        </Eyebrow>
+        <Eyebrow tone="primary">{t.eyebrow}</Eyebrow>
 
-        <ul className="mt-4 space-y-1">
-          {caseStudies.map((study) => (
-            <li key={study.slug}>
-              <Link
-                href={localizePath(locale, `/work/${study.slug}`)}
-                className="inline-flex min-h-tap items-center rounded-sm text-pretty text-foreground underline decoration-input underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                {study.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </main>
+        <PageTitle className="mt-3">{t.title}</PageTitle>
+
+        <p className="mt-5 max-w-measure text-pretty text-muted-foreground">
+          {t.body}
+        </p>
+
+        <div className="mt-8">
+          <Button asChild size="lg">
+            <Link
+              href={localizePath(locale, "/")}
+              transitionTypes={["nav-back"]}
+            >
+              {t.home}
+              <Icon name="arrow-right" />
+            </Link>
+          </Button>
+        </div>
+
+        <section
+          aria-labelledby="nf-work"
+          className="mt-16 border-t border-border pt-8"
+        >
+          <Eyebrow asChild>
+            <h2 id="nf-work">{t.work}</h2>
+          </Eyebrow>
+
+          <ul className="mt-4 space-y-1">
+            {caseStudies.map((study) => (
+              <li key={study.slug}>
+                <Link
+                  href={localizePath(locale, `/work/${study.slug}`)}
+                  className="inline-flex min-h-tap items-center rounded-sm text-pretty text-foreground underline decoration-input underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  {study.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+    </PageTransition>
   );
 }

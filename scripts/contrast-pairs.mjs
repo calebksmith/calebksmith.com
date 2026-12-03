@@ -18,6 +18,12 @@
 export const PAIRS = [
   ["background", "foreground"],
   ["card", "card-foreground"],
+  // The raised surface: menus, panels, and every hover. It carries whatever
+  // the surface beneath it carried, so it is measured with each of those.
+  ["raised", "raised-foreground"],
+  ["raised", "foreground"],
+  ["raised", "muted-foreground"],
+  ["raised", "primary"],
   ["muted", "muted-foreground"],
   ["primary", "primary-foreground"],
   ["accent", "accent-foreground"],

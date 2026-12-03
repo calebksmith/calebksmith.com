@@ -31,7 +31,7 @@ import { useHeroReveal } from "./hero-reveal";
  * overrides, which opacity on its own could not express.
  */
 export const REVEAL_TRANSITION =
-  "transition-[opacity,transform,visibility] duration-500 ease-out";
+  "transition-[opacity,transform,visibility] duration-(--ck-duration-slow) ease-(--ck-ease)";
 
 export const revealState = (shown: boolean) =>
   shown

@@ -1,12 +1,12 @@
 ---
 title: Design guardrails: Keeping AI-written code on the design system
-role: Design systems, AI tooling
+role: Agentic workflows, design systems
 year: 2025–2026
 stack: [Claude Code Skills, ESLint]
 summary: One design standard, checked by the coding agent, on demand, and before merge, so review stopped waiting on me.
 user: One consistent, accessible product, no matter who built the page.
 business: A team that ships without waiting on a designer for every change.
-connects: [vimui, platform-rebuild]
+connects: [vimui, platform-rebuild, review-loop]
 area: platform
 medal: rails
 order: 2
@@ -45,17 +45,26 @@ an agent did.
   generated and hand-written code alike, and check tokens, breakpoints, loading
   states, and reuse. A local component that gets reused is flagged for the
   library.
+- **Moved the design rules into the team’s review rules.** In each pilot
+  repository, design, engineering, and QA rules now live in one AGENTS.md, and
+  [AI code review](/work/review-loop) has an agent check every
+  pull request against it. A design catch the agent missed becomes a new rule.
 
 ## Outcome
 
 <Stats>
   <Stat value="Every sprint" label="ships a release, a cadence the old setup couldn’t hold" />
-  <Stat value="Same output" label="from a leaner team, with one design engineer designing and building the frontend" />
+  <Stat value="Same output" label="from a leaner team, with one designer who also builds the frontend" />
 </Stats>
 
 Review no longer takes four steps and two people, and anyone on the team can
 build a page that meets the standard. That’s what made
-[rebuilding the web portal](/work/platform-rebuild) possible at that speed.
+[rebuilding the web portal](/work/platform-rebuild) possible at that speed,
+and it became the first piece of how the team reviews AI-written code.
+
+<Figure caption="The three agentic workflow case studies, on one cycle. This one is the first stage: the rules every change is written against.">
+  <AgentWorkflow current="guardrails" />
+</Figure>
 
 **Who did what:** I wrote the agent rules, the design-audit skill, and the lint
 checks, for both the web portal and [VimUI](/work/vimui). The whole team builds

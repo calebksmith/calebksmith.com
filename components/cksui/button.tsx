@@ -11,7 +11,10 @@ import { cn } from "./lib/cn";
 const button = cva(
   [
     "inline-flex items-center justify-center gap-2 whitespace-nowrap",
-    "rounded-md font-medium transition-colors",
+    "rounded-md font-medium",
+    // Press: a small scale-down while held, back on release. Transform is
+    // named with the colors so both ease on the site curve.
+    "transition-[color,background-color,border-color,box-shadow,transform] active:scale-97",
     // 44px minimum target, enforced here rather than remembered at call sites.
     "min-h-tap",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
@@ -24,12 +27,16 @@ const button = cva(
         // Opacity is not one of the properties `transition-colors` animates, so
         // the old `hover:opacity-90` snapped rather than faded — and it dimmed
         // the label along with the fill, giving up contrast at the one moment
-        // someone is definitely looking.
+        // someone is definitely looking. The label never changes shade on
+        // hover either: a lighter label reads as disabled. Outline adds a
+        // primary edge instead, and ghost a hairline: in light mode `raised` is
+        // only a step from the page, too faint to carry hover by itself.
         primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
         secondary: "bg-accent text-accent-foreground hover:bg-accent-hover",
         outline:
-          "border border-input bg-background text-foreground hover:bg-muted hover:text-muted-foreground",
-        ghost: "text-foreground hover:bg-muted hover:text-muted-foreground",
+          "border border-input bg-background text-foreground hover:border-primary hover:bg-raised",
+        ghost:
+          "text-foreground hover:bg-raised hover:ring-1 hover:ring-inset hover:ring-border",
       },
       size: {
         // Padding varies; the 44px floor above does not.

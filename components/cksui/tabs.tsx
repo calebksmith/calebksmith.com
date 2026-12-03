@@ -100,11 +100,11 @@ export function Tabs({
                 onClick={() => setSelected(item.value)}
                 onKeyDown={(event) => onKeyDown(event, index)}
                 className={cn(
-                  "inline-flex min-h-tap items-center gap-2 rounded-sm px-4 text-sm transition-colors",
+                  "inline-flex min-h-tap items-center gap-2 rounded-sm px-4 text-sm transition-[color,background-color,border-color,box-shadow]",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                   isSelected
                     ? "bg-accent font-medium text-accent-foreground"
-                    : "text-foreground hover:bg-muted hover:text-muted-foreground",
+                    : "text-foreground hover:bg-raised hover:ring-1 hover:ring-inset hover:ring-border",
                 )}
               >
                 {item.icon}

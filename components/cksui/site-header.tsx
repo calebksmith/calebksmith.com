@@ -190,6 +190,8 @@ export function SiteHeader({
     <header
       data-slot="site-header"
       className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm"
+      // Held still during page transitions; see globals.css.
+      style={{ viewTransitionName: "site-header" }}
     >
       {/* Height is pinned to --ck-header-height so anything docking beneath the
           header stays flush with it. The row is tap-sized either way; making it
@@ -215,6 +217,7 @@ export function SiteHeader({
                 {crumb.kind === "mark" ? (
                   <Link
                     href={crumb.href}
+                    transitionTypes={["nav-back"]}
                     aria-label={labels.home}
                     aria-current={path === "/" ? "page" : undefined}
                     className="inline-flex min-h-tap items-center rounded-sm transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -224,12 +227,13 @@ export function SiteHeader({
                 ) : crumb.kind === "link" ? (
                   <Link
                     href={crumb.href}
+                    transitionTypes={["nav-back"]}
                     className={cn(
                       CRUMB,
-                      "text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline",
+                      "text-muted-foreground transition-colors hover:text-foreground",
                     )}
                   >
-                    {crumb.label}
+                    <span className="ck-link">{crumb.label}</span>
                   </Link>
                 ) : crumb.kind === "menu" ? (
                   <WorkMenu
@@ -301,12 +305,12 @@ function WorkMenu({
         // crumb going solid is what tells you which control the panel came from.
         className={cn(
           CRUMB,
-          "gap-1 rounded-sm px-1.5 underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "gap-1 rounded-sm px-1.5 underline-offset-4 transition-[color,background-color,border-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           open
             ? "bg-muted text-foreground"
             : label !== labels.work
-              ? "text-foreground hover:bg-muted"
-              : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              ? "text-foreground hover:bg-raised hover:ring-1 hover:ring-inset hover:ring-border"
+              : "text-muted-foreground hover:bg-raised hover:text-foreground hover:ring-1 hover:ring-inset hover:ring-border",
         )}
       >
         {/* On a case study the trigger shows its name, so the button says
@@ -323,7 +327,7 @@ function WorkMenu({
         popover="auto"
         data-slot="work-menu-panel"
         aria-label={labels.workMenu}
-        className="w-[min(22rem,calc(100vw-2rem))] rounded-lg border border-input bg-card p-2 text-card-foreground shadow-lg"
+        className="w-[min(22rem,calc(100vw-2rem))] rounded-lg border border-input bg-raised p-2 text-raised-foreground shadow-lg"
       >
         {/* An arrow on every row, not only the hovered one. Five wrapped titles
             with nothing between them read as a paragraph; a repeated glyph at a
@@ -345,13 +349,14 @@ function WorkMenu({
               <li key={item.slug}>
                 <Link
                   href={localizePath(locale, `/work/${item.slug}`)}
+                  transitionTypes={["nav-forward"]}
                   aria-current={current ? "page" : undefined}
                   onClick={closeOnFollow("ck-work-menu")}
                   className={cn(
-                    "group flex min-h-tap items-center justify-between gap-3 rounded-md px-3 py-2 text-sm text-pretty transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                    "group flex min-h-tap items-center justify-between gap-3 rounded-md px-3 py-2 text-sm text-pretty transition-[color,background-color,border-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                     current
                       ? "bg-muted font-medium text-foreground"
-                      : "hover:bg-muted hover:text-muted-foreground",
+                      : "hover:ring-1 hover:ring-inset hover:ring-border",
                   )}
                 >
                   <Medal name={item.medal} size="sm" />
@@ -429,7 +434,7 @@ function AppearanceMenu({
         popover="auto"
         data-slot="settings-panel"
         aria-label={labels.appearanceSettings}
-        className="w-[min(20rem,calc(100vw-2rem))] rounded-lg border border-input bg-card p-5 text-card-foreground shadow-lg"
+        className="w-[min(20rem,calc(100vw-2rem))] rounded-lg border border-input bg-raised p-5 text-raised-foreground shadow-lg"
       >
         <h2 className="mb-4 font-display text-sm font-semibold tracking-[-0.01em]">
           {labels.appearance}
@@ -444,9 +449,10 @@ function AppearanceMenu({
           <Link
             href={localizePath(locale, "/style-guide#contrast")}
             onClick={closeOnFollow("ck-settings")}
-            className="underline decoration-input underline-offset-4 transition-colors hover:text-foreground hover:decoration-primary"
+            className="inline-flex items-center gap-1 underline decoration-input underline-offset-4 transition-colors hover:text-foreground hover:decoration-primary"
           >
             {labels.styleGuideLink}
+            <Icon name="arrow-right" className="size-3.5" />
           </Link>
         </p>
       </div>

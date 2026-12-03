@@ -1,6 +1,6 @@
 # calebksmith.com
 
-Personal site for Caleb Smith — design engineer. It is also the work sample: the
+Personal site for Caleb Smith — senior product designer. It is also the work sample: the
 component library, the token system, and the checks that hold them are the point,
 not the decoration.
 

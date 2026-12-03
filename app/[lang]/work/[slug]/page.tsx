@@ -14,10 +14,11 @@ import {
 import { Mdx } from "@/components/mdx";
 import { getCaseStudies, getCaseStudy } from "@/lib/content/work";
 import { LOCALES, isLocale, localizePath } from "@/lib/i18n/config";
-import { alternates } from "@/lib/i18n/metadata";
+import { pageMetadata, withName } from "@/lib/i18n/metadata";
 import { messages } from "@/lib/i18n/messages";
 
-import { CaseStudyCard } from "../../_components/case-study-card";
+import { CaseStudyCard, MEDAL_MORPH } from "../../_components/case-study-card";
+import { PageTransition } from "../../_components/page-transition";
 import { CaseStudyTags } from "../../_components/case-study-chips";
 import { Reveal } from "../../_components/reveal";
 
@@ -42,8 +43,10 @@ export async function generateMetadata({
   return {
     title: study.title,
     description: study.summary,
-    alternates: alternates(lang, `/work/${slug}`),
-    openGraph: { title: study.title, description: study.summary },
+    ...pageMetadata(lang, `/work/${slug}`, {
+      title: withName(study.title),
+      description: study.summary,
+    }),
   };
 }
 
@@ -73,7 +76,7 @@ export default async function CaseStudyPage({
     /* Pairs with loading.tsx's `reveal-out`: the skeleton yields downward and
        the real content arrives from below, rather than one popping in where
        the other was. */
-    <ViewTransition enter="reveal-in" default="none">
+    <PageTransition key={study.slug} enter="reveal-in">
       {/* The container centres on a wide screen, and the header row uses the
           same container, so the page, the logo, and every heading still share
           one left edge. Content inside it stays left-aligned. */}
@@ -94,11 +97,21 @@ export default async function CaseStudyPage({
                 starts higher; on a narrower screen they drop under it. */}
             <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-                <Medal name={study.medal} size="lg" />
+                <ViewTransition
+                  name={`medal-${study.slug}`}
+                  share={MEDAL_MORPH}
+                  default="none"
+                >
+                  <Medal name={study.medal} size="lg" />
+                </ViewTransition>
                 <PageTitle>
                   {study.name}
                   <span className="sr-only">: </span>
-                  <span className="mt-2 block text-xl font-normal tracking-[-0.01em] text-muted-foreground sm:text-2xl">
+                  {/* Pretty, not the title's balance: balancing a long
+                      descriptor splits it into two half-width lines under a
+                      title that runs the full width. Pretty fills each line to
+                      the title's edge and only guards the last one. */}
+                  <span className="mt-2 block text-xl font-normal tracking-[-0.01em] text-pretty text-muted-foreground sm:text-2xl">
                     {study.descriptor}
                   </span>
                 </PageTitle>
@@ -168,14 +181,15 @@ export default async function CaseStudyPage({
                   label={t.caseStudy.connects}
                   className="sm:grid-cols-[12rem_1fr] sm:items-baseline"
                 >
-                  <ul className="flex flex-wrap gap-x-4">
+                  <ul data-interface className="flex flex-wrap gap-x-4">
                     {connected.map((other) => (
                       <li key={other.slug}>
                         <Link
                           href={localizePath(lang, `/work/${other.slug}`)}
-                          className="inline-flex min-h-tap items-center rounded-sm text-sm text-primary underline underline-offset-4 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                          transitionTypes={["nav-forward"]}
+                          className="inline-flex min-h-tap items-center rounded-sm text-sm text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                         >
-                          {other.name}
+                          <span className="ck-link-rest">{other.name}</span>
                         </Link>
                       </li>
                     ))}
@@ -212,6 +226,6 @@ export default async function CaseStudyPage({
           </section>
         ) : null}
       </main>
-    </ViewTransition>
+    </PageTransition>
   );
 }

@@ -55,7 +55,7 @@ export function ScrollCue({ label }: { label: string }) {
     >
       <a
         href="#work"
-        className="group inline-flex min-h-tap flex-col items-center gap-2 rounded-md px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="group inline-flex min-h-tap flex-col items-center gap-2 rounded-md px-4 py-2 text-sm text-muted-foreground transition-[color,background-color,border-color,box-shadow] hover:bg-raised hover:text-foreground hover:ring-1 hover:ring-inset hover:ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         {label}
         <Icon name="arrow-down" className="ck-scroll-cue" />

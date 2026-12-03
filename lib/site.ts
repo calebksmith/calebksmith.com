@@ -13,6 +13,8 @@ export const site = {
 
   links: {
     linkedin: "https://www.linkedin.com/in/calebksmith",
+    /** The profile, for structured data. The code itself is `source`. */
+    github: "https://github.com/calebksmith",
     vimui: "https://vimui.vimocity.com/main/",
     practice: "https://www.moderntrailhead.com",
     /** A public snapshot of the code, part of the work sample. */

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 
 import {
@@ -11,6 +11,7 @@ import { Document } from "@/components/document";
 import { getCaseStudies } from "@/lib/content/work";
 import { LOCALES, isLocale } from "@/lib/i18n/config";
 import { messages } from "@/lib/i18n/messages";
+import { homeText } from "@/lib/i18n/metadata";
 import { site } from "@/lib/site";
 
 import { PageViewBeacon } from "./_components/page-view-beacon";
@@ -18,7 +19,7 @@ import { SmoothAnchors } from "./_components/smooth-anchors";
 
 /** The footer's two links: contact, and the public source. Tap-sized. */
 const FOOTER_LINK =
-  "inline-flex min-h-tap items-center rounded-sm underline decoration-input underline-offset-4 transition-colors hover:text-foreground hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex min-h-tap items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 /** Every enabled locale is prerendered; anything else is not a page. */
 export function generateStaticParams() {
@@ -28,19 +29,32 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 
 /**
- * Title and description are assembled from the locale's dictionary. The
- * description borrows the Focus row so search results carry a little more than
- * the single line the page itself shows.
+ * The mobile browser's address bar, in the default theme's page ground, so it
+ * reads as part of the page rather than a white strip above it. These are the
+ * no-JavaScript fallback, by system setting; `ThemeScript` puts a meta ahead
+ * of them that matches the theme and mode chosen on the site. The values mirror
+ * `--ck-background` in `app/globals.css`.
+ */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbf6ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#101512" },
+  ],
+};
+
+/**
+ * The site's defaults: the homepage's title and description (see `homeText`),
+ * and the template every other page's title fills.
+ *
+ * Each page sets its own preview through `pageMetadata`, so the Open Graph and
+ * Twitter objects here only reach pages that set none, like the 404.
  */
 export async function generateMetadata({
   params,
 }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const t = messages[lang].site;
-
-  const title = `${site.name} — ${t.role}`;
-  const description = `${t.lede} ${t.spec[0].value}.`;
+  const { title, description } = homeText(lang);
 
   return {
     metadataBase: new URL(site.url),
@@ -104,11 +118,11 @@ export default async function SiteLayout({
           <SiteFooter>
             © {site.name} · {t.chrome.footer} ·{" "}
             <a href={site.links.linkedin} className={FOOTER_LINK}>
-              {t.chrome.contact}
+              <span className="ck-link-rest">{t.chrome.contact}</span>
             </a>{" "}
             ·{" "}
             <a href={site.links.source} className={FOOTER_LINK}>
-              {t.chrome.source}
+              <span className="ck-link-rest">{t.chrome.source}</span>
             </a>
           </SiteFooter>
         </div>

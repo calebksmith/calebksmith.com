@@ -79,7 +79,7 @@ export function TokenTable({
         <Eyebrow asChild>
           <h3>{labels.pairs}</h3>
         </Eyebrow>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+        <ul data-interface className="mt-3 grid gap-3 sm:grid-cols-2">
           {PAIRS.map((pair) => (
             <li
               key={pair.surface}
@@ -122,7 +122,7 @@ export function TokenTable({
         <Eyebrow asChild>
           <h3>{labels.structure}</h3>
         </Eyebrow>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+        <ul data-interface className="mt-3 grid gap-3 sm:grid-cols-3">
           {SINGLES.map((single) => (
             <li
               key={single.token}

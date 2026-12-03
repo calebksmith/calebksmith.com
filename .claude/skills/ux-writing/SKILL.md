@@ -76,7 +76,7 @@ Generic copy is the copy a reader skims, and none of it is fixed by a word swap.
 
 - Every name matches CLAUDE.md's list: his title, Vimocity, the web portal,
   V-minder, the people, the studio, the Daily 5 verbs.
-- "About 80%" is always the share of prototyped frontend code that reaches
+- "Over 95%" is always the share of prototyped frontend code that reaches
   production. Every other figure is approved, with its caveat beside it.
 
 **Shape** (case studies)

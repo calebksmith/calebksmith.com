@@ -240,7 +240,8 @@ function InspectorOverlay({ labels }: { labels: InspectorLabels }) {
                       label={labels.family}
                       value={
                         inspection.type.family === "display" ||
-                        inspection.type.family === "body"
+                        inspection.type.family === "body" ||
+                        inspection.type.family === "mono"
                           ? labels.faces[inspection.type.family]
                           : inspection.type.family
                       }

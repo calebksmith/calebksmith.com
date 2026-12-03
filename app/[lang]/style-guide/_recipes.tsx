@@ -22,7 +22,6 @@ import {
   Medal,
   Monogram,
   PageTitle,
-  PrintButton,
   Skeleton,
   SpecList,
   SpecRow,
@@ -98,7 +97,6 @@ const REGISTRY: Record<string, ElementType> = {
   Medal,
   Monogram,
   PageTitle,
-  PrintButton,
   Skeleton,
   SpecList,
   SpecRow,
@@ -616,16 +614,6 @@ export function makeRecipes(copy: RecipeCopy): Recipe[] {
       }),
     },
     {
-      id: "print-button",
-      slot: "print-button",
-      ...text(copy["print-button"]),
-      controls: [],
-      build: () => ({
-        tag: "PrintButton",
-        props: { label: copy["print-button"].sample },
-      }),
-    },
-    {
       id: "page-title",
       slot: "page-title",
       ...text(copy["page-title"]),
@@ -732,6 +720,9 @@ export function makeRecipes(copy: RecipeCopy): Recipe[] {
             "components",
             "rails",
             "bell",
+            "loop",
+            "terminal",
+            "inbox",
           ],
         },
         {

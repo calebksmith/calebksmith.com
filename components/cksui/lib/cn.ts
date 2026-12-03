@@ -16,7 +16,7 @@ const twMerge = extendTailwindMerge({
     theme: {
       text: ["label", "label-sm"],
       tracking: ["label"],
-      shadow: ["lift"],
+      shadow: ["lift", "rest"],
       container: ["measure", "measure-wide", "page"],
       // `h-tap`, `min-h-tap`, `min-w-tap`, `size-tap`: sizes, not spacing
       // tokens, but tailwind-merge sorts sizes by the spacing scale.

@@ -15,7 +15,9 @@
 
 export const en = {
   site: {
-    role: "Product design manager",
+    role: "Senior product designer",
+    /** The role with the city, for the homepage's title and search snippet. */
+    headline: "Senior product designer in Seattle",
     lede: "I design products and write the frontend code they’re built from.",
     /** Rendered in order, as written. */
     spec: [
@@ -59,7 +61,7 @@ export const en = {
     controls: "Site controls",
     appearance: "Appearance",
     appearanceSettings: "Appearance settings",
-    styleGuideLink: "Style guide: tokens, type, and contrast →",
+    styleGuideLink: "See contrast in the style guide",
     inspect: "Inspect",
     /** The language toggle. Its own label is written in the target language. */
     language: "Language",
@@ -88,7 +90,11 @@ export const en = {
     rule: "Rule",
     empty: "Hover or tab to any element to inspect it.",
     exit: "Esc to exit",
-    faces: { display: "Archivo — display", body: "IBM Plex Mono — body" },
+    faces: {
+      display: "Archivo — display",
+      body: "Inter Tight — body",
+      mono: "IBM Plex Mono — interface",
+    },
     properties: {
       "background-color": "Surface",
       color: "Text",
@@ -176,11 +182,11 @@ export const en = {
           // side. The second sentence keeps the working method concrete
           // without making the title the point.
           //
-          // The 80% is the share of the frontend code he prototypes that reaches
+          // The 95% is the share of the frontend code he prototypes that reaches
           // production, in the same words as the résumé. One number, one meaning:
           // see CLAUDE.md.
           answer:
-            "I lead design at Vimocity, talking with customers and deciding what we build with our developers and business managers. All of our features are designed in real components, so developers get working code instead of a spec to rebuild. About 80% of the frontend code I prototype reaches production.",
+            "I lead design at Vimocity, talking with customers and deciding what we build with our developers and business managers. All of our features are designed in real components, so developers get production-quality code instead of a spec to rebuild. Over 95% of the frontend code I prototype reaches production.",
           link: {
             href: "/work/guardrails",
             kind: "Case study",
@@ -264,10 +270,10 @@ export const en = {
     tldr: {
       heading: "How I got here",
       paragraphs: [
-        "I started out designing and building websites, and shooting the photos and video for them. At Vimocity, I began in design, video, and motion graphics, then moved into designing and building the platform itself.",
+        "My first work was designing and building websites for clients. I also shot their photos and video. At Vimocity, I began in design, video, and motion graphics, then moved into designing and building the platform itself.",
         "Outside work, I’m a dog and human dad in Seattle, and I love coffee, breweries, and travel. Our last trip was Greece and Turkey; Scotland is next.",
       ],
-      cta: "My experience →",
+      cta: "Check out my resume",
     },
   },
 
@@ -339,6 +345,257 @@ export const en = {
       ],
       error: "Error: blocks merge",
       warning: "Warning: flags for review",
+    },
+    reviewLoop: {
+      label:
+        "A pull request from ticket to merge, in eight steps. A ticket sets the acceptance criteria. The code is built on a branch named after it, and the agentic PR workflow checks every push and proves the change when it’s ready. Required checks must pass, and then the PR gets a testbed. An agent reviews it against the repository’s rules, and each finding is fixed or answered, for up to three rounds. A person reads one summary and judges fit and risk, and then the PR merges. A finding the agent missed becomes a new rule, and the rules guide the next agent review.",
+      title: "EVERY PR REACHES A PERSON ALREADY CHECKED",
+      /** Each `note` is drawn as two lines, about 20 characters each at most. */
+      steps: [
+        { name: "Ticket", note: ["Acceptance criteria", "and testing steps"] },
+        { name: "Build", note: ["On a branch named", "after the ticket"] },
+        {
+          name: "PR workflow",
+          note: ["Checks every push,", "proves it when ready"],
+        },
+        {
+          name: "Required checks",
+          note: ["Must pass to merge,", "then a testbed"],
+        },
+        { name: "Agent review", note: ["Against the", "repository’s rules"] },
+        { name: "Triage", note: ["Fix or answer each,", "3 rounds, then ask"] },
+        {
+          name: "Human review",
+          note: ["Reads one summary,", "judges fit and risk"],
+        },
+        { name: "Merge", note: ["Then the release", "pipeline"] },
+      ],
+      rules: "Review rules in AGENTS.md",
+      rulesNote: "Written by the whole team, changed in their own PRs",
+      missed: "A missed finding becomes a rule",
+      guides: "Guides the agent",
+    },
+    agentWorkflow: {
+      label:
+        "Three case studies on one cycle. Design guardrails covers writing the code: agent rules, a design audit, and lint. The agentic PR workflow covers opening a PR: checks, proof, and a summary. AI code review covers getting it merged: an agent review, then a person. A finding the review missed becomes a new rule for the next change.",
+      title: "WHERE EACH CASE STUDY SITS",
+      current: "This case study",
+      stages: {
+        guardrails: {
+          when: "Writing the code",
+          name: "Design guardrails",
+          note: "Agent rules, audit, lint",
+        },
+        "pr-workflow": {
+          when: "Opening the PR",
+          name: "Agentic PR workflow",
+          note: "Checks, proof, summary",
+        },
+        "review-loop": {
+          when: "Getting it merged",
+          name: "AI code review",
+          note: "An agent, then a person",
+        },
+      },
+      loop: "A missed finding becomes a new rule",
+    },
+    reviewDeskIterations: {
+      label:
+        "Review Desk in three iterations over five weeks. First, one list of every PR across repositories, sorted by whose turn it is: testers used it to open a chat with their agent and stayed in the chat. Second, a briefing page that sorted what needs you from what agents handled: a plain agent chat answered the same PR more cleanly. Third, a checklist per PR with work linked across repositories and one button that opens a chat: testers drifted away and forgot to come back. Where the list belongs: inside the agent tool, where the work happens.",
+      title: "THREE ITERATIONS, ONE ANSWER",
+      /** Each `built` and `result` is drawn as two lines, about 26 characters each at most. */
+      iterations: [
+        {
+          when: "Oct 30 to Nov 11",
+          name: "One prioritized list",
+          built: ["Every PR across repos,", "sorted by whose turn"],
+          result: ["Used to open a chat,", "then left for the chat"],
+        },
+        {
+          when: "Nov 12 to 17",
+          name: "A briefing page",
+          built: ["What needs you, apart", "from what’s handled"],
+          result: ["A plain chat answered", "the same PR more cleanly"],
+        },
+        {
+          when: "Nov 18 to Dec 3",
+          name: "A linked checklist",
+          built: ["GitHub’s status per PR,", "one button opens a chat"],
+          result: ["Testers drifted away", "and forgot to come back"],
+        },
+      ],
+      kept: "Kept: the list",
+      answer:
+        "Where the list belongs: inside the agent tool, where the work happens",
+    },
+    reviewDeskOverlap: {
+      label:
+        "What each part of Review Desk offered, and where the team already had it. Only the one list of PRs across repositories was something testers valued in the extension itself.",
+      columns: {
+        offered: "Review Desk offered",
+        existing: "Where the team already had it",
+      },
+      rows: [
+        {
+          offered: "One list of your PRs across repositories, sorted by status",
+          existing: "Nowhere yet. Testers valued it in both rounds.",
+        },
+        {
+          offered: "Diff, comments, approve, and merge in the editor",
+          existing: "GitHub, which updates live",
+        },
+        {
+          offered: "What’s needed from me on this PR",
+          existing: "An agent chat: “Look at this PR. What do I need to do?”",
+        },
+        {
+          offered: "Which review findings are real and which are noise",
+          existing: "The same chat, plus the review rules in each repository",
+        },
+        {
+          offered: "A record of what was fixed, ruled out, or deferred",
+          existing: "The findings table in each PR’s summary",
+        },
+        {
+          offered: "PRs for one feature, linked across repositories",
+          existing: "The related PRs section, found by ticket number",
+        },
+      ],
+    },
+    agentStartConcept: {
+      label:
+        "A concept, not a built product: a new conversation in an AI coding agent opens on today’s suggestions from GitHub and Linear, sorted by what needs you. Review the fixes on a PR where it’s your turn, answer two review comments on a PR with changes requested, and start a ticket planned for this sprint. A text box below says Ask anything.",
+      title: "CONCEPT",
+      heading: "New conversation",
+      intro: "Three things need you today:",
+      suggestions: [
+        {
+          action: "Review the fixes on “Cache product images”",
+          why: "Your turn",
+        },
+        {
+          action: "Answer 2 comments on “Tidy the checkout copy”",
+          why: "Changes requested",
+        },
+        {
+          action: "Start the product search ticket",
+          why: "Planned for this sprint",
+        },
+      ],
+      input: "Ask anything",
+    },
+    prWorkflow: {
+      label:
+        "Two levels of checking in the agentic PR workflow. On every push, the agent checks the branch is up to date, runs the fast checks (lint, formatting, types, and unit tests), and writes or refreshes the PR summary. When the developer says the PR is ready, the agent also runs the change and attaches the evidence, a second agent reviews only the diff, the ticket, and the rules, a security review runs when auth or the backend changes, and the developer is asked whether to request an agent review. A hook holds the PR until the workflow passes for the current commit.",
+      title: "WHAT GETS CHECKED, AND WHEN",
+      /** Each `note` is drawn as lines, about 22 characters each at most. */
+      lanes: [
+        {
+          name: "Every push",
+          steps: [
+            { what: "Up to date", note: ["Synced with main"] },
+            {
+              what: "Fast checks",
+              note: ["Lint, formatting,", "types, unit tests"],
+            },
+            {
+              what: "PR summary",
+              note: ["Written, or refreshed", "on the open PR"],
+            },
+          ],
+        },
+        {
+          name: "Marked ready",
+          steps: [
+            {
+              what: "Proof it works",
+              note: ["Screenshots, or", "calls and responses"],
+            },
+            {
+              what: "Fresh review",
+              note: ["A second agent", "reads only the diff"],
+            },
+            {
+              what: "Security review",
+              note: ["When auth or the", "backend changes"],
+            },
+            {
+              what: "Agent review",
+              note: ["When the developer", "asks for it"],
+            },
+          ],
+        },
+      ],
+      hook: "A hook holds the PR until these pass for the current commit",
+    },
+    findingsTable: {
+      label:
+        "A sample findings table from a PR summary. Five findings, each with a priority from P1 to P3 and its outcome: fixed in a commit, deferred to a follow-up, or not fixed, with the reason.",
+      columns: { priority: "Priority", finding: "Finding", outcome: "Outcome" },
+      rows: [
+        {
+          priority: "P1",
+          finding:
+            "Changing the ID in the URL loads another organization’s records",
+          outcome: "Fixed in 4e1c9a2",
+        },
+        {
+          priority: "P2",
+          finding: "Chart labels fall below 3:1 contrast in dark mode",
+          outcome: "Fixed in 7b20d5f",
+        },
+        {
+          priority: "P2",
+          finding: "A failed save shows no error",
+          outcome: "Fixed in 7b20d5f",
+        },
+        {
+          priority: "P3",
+          finding: "A new helper repeats one that already exists",
+          outcome: "Deferred to a follow-up ticket",
+        },
+        {
+          priority: "P3",
+          finding: "The retry can run after the request is cancelled",
+          outcome: "Won’t fix: the request is safe to repeat",
+        },
+      ],
+    },
+    prSummary: {
+      label:
+        "A sample PR summary in the shape the agent writes it: intent, changes, related PRs, test plan, review findings, validation, risk, and how to revert.",
+      sections: [
+        {
+          heading: "Intent",
+          body: "Adds a filter for inactive users, so admins can find accounts to clean up.",
+        },
+        {
+          heading: "Changes",
+          body: "Added: an Inactive filter. Changed: the empty state names the filter that’s on.",
+        },
+        {
+          heading: "Related PRs",
+          body: "One backend PR for the same ticket. Deploy it first.",
+        },
+        {
+          heading: "Test plan",
+          body: "Filter by inactive, clear the filter, and check the count matches.",
+        },
+        {
+          heading: "Review findings",
+          body: "Three findings: two fixed, one deferred.",
+        },
+        {
+          heading: "Validation",
+          body: "Build passed. Screenshots in light and dark mode, and a testbed link.",
+        },
+        { heading: "Risk", body: "Low. A read-only change to one table." },
+        {
+          heading: "How to revert",
+          body: "Revert this PR. No migration to undo.",
+        },
+      ],
+      footer: "Summary generated from 4e1c9a2",
     },
     challengeRun: {
       label:
@@ -417,6 +674,8 @@ export const en = {
 
   caseStudy: {
     moreWork: "More of my work",
+    /** The lead card's visible call to action. The whole card is the link. */
+    readCaseStudy: "Read the case study",
     loading: "Loading case study",
     /** The why, in product terms: one line each, from the frontmatter. */
     userValue: "User value",
@@ -440,12 +699,12 @@ export const en = {
 
   experience: {
     title: "Experience",
-    print: "Print / Save as PDF",
     sections: {
       summary: "Summary",
       skills: "Skills",
       experience: "Experience",
-      selectedWork: "Selected work",
+      earlier: "Earlier and concurrent",
+      selectedWork: "Selected work at Vimocity",
       education: "Education",
     },
   },
@@ -454,7 +713,7 @@ export const en = {
     eyebrow: "404",
     title: "That page doesn’t exist",
     body: "The link may be out of date, or I may have moved something. Neither is your fault.",
-    home: "Back to the homepage →",
+    home: "Go to the homepage",
     work: "Or see my work",
   },
 
@@ -504,7 +763,7 @@ export const en = {
     contrastNote:
       "The same math runs at build time in <code>npm run check:contrast</code>, reading <code>globals.css</code> directly, so this page and the gate cannot disagree. Note that <code>--ck-border</code> is not held to 3:1: WCAG 1.4.11 governs control boundaries, not decorative hairlines, which is why <code>--ck-input</code> exists separately.",
     typography:
-      "Archivo carries display type — headings and the name. IBM Plex Mono carries everything else: body copy, labels, tables, UI. The inversion of the usual serif-on-cream portfolio is deliberate.",
+      "Archivo carries display type: headings and the name. Inter Tight carries reading text. IBM Plex Mono carries the interface: labels, tables, navigation and code.",
     typeSamples: {
       display: {
         label: "Display · Archivo 600",
@@ -515,7 +774,7 @@ export const en = {
         sample: "VimUI: Vimocity’s design system, built in code",
       },
       body: {
-        label: "Body · IBM Plex Mono 400",
+        label: "Body · Inter Tight 400",
         sample:
           "I design products and write the frontend code they’re built from.",
       },
@@ -597,7 +856,7 @@ export const en = {
     ],
     rulesReview:
       "What a machine cannot judge is a checklist the design-review skill walks through before a change ships: whether a token is the right one, whether a layout holds at a breakpoint, and whether the empty and error states exist. The ux-writing skill does the same for copy: voice, length, and one name per thing.",
-    rulesSource: "Read the rules and the lint plugin on GitHub →",
+    rulesSource: "Read the rules and the lint plugin on GitHub",
 
     tokenTable: {
       pairs: "Surface and foreground pairs",
@@ -641,6 +900,34 @@ export const en = {
       fail: "Fail · needs {floor}:1",
     },
 
+    /**
+     * The four moves. Described, not demonstrated: the components on this
+     * page and across the site are the specimens, the same rule the duration
+     * scale follows.
+     */
+    moves: {
+      heading: "Four moves",
+      intro:
+        "Everything interactive answers with one of these, and nothing static moves. All four ease on the same curve.",
+      items: [
+        {
+          name: "Underline draw",
+          use: "Links. A line draws in from the left and leaves toward the right.",
+        },
+        {
+          name: "Arrow nudge",
+          use: "Anything with an arrow. The arrow moves toward where it goes; the label stays put.",
+        },
+        {
+          name: "Press",
+          use: "Buttons and controls. A small scale-down while held.",
+        },
+        {
+          name: "Lift",
+          use: "Cards. Up on hover, back down to the page while pressed.",
+        },
+      ],
+    },
     motionPanel: {
       durations: {
         fast: {
@@ -873,15 +1160,6 @@ export const en = {
           "The 22% radius is shared with the favicon and the link preview image, so the three read as one object.",
         ],
         controls: { size: "Size" },
-      },
-      "print-button": {
-        name: "Print button",
-        description:
-          "Opens the browser’s print dialog, which is also how the experience page saves as a PDF. Printing reads from the same data as the page, so the two can’t disagree.",
-        notes: [
-          "It hides itself in print: a Print button in a printout reads as carelessness on a résumé.",
-        ],
-        sample: "Print / Save as PDF",
       },
       "page-title": {
         name: "Page title",

@@ -29,7 +29,6 @@ export { Inspector, type InspectorLabels } from "./inspector";
 export { Medal, MEDALS, type MedalName } from "./medal";
 export { Monogram } from "./monogram";
 export { PageTitle } from "./page-title";
-export { PrintButton } from "./print-button";
 export { SiteFooter } from "./site-footer";
 export { Skeleton } from "./skeleton";
 export { SkipLink } from "./skip-link";

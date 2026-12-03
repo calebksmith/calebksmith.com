@@ -1,0 +1,113 @@
+---
+title: Review Desk: Finding where PR review belongs when an agent writes the code
+role: Developer tools, agentic workflows
+year: 2026
+stack: [VS Code, TypeScript, GitHub API, Claude Code, Codex]
+summary: A VS Code extension that put every PR in one list, sorted by what needs you. Testers used it to start a conversation with their coding agent, then stayed in the conversation, which showed the list belongs inside the agent tool.
+user: Every PR that needs you, in one place, without opening each repository.
+business: A tested answer on where developer tooling should live, before building more of it.
+connects: [review-loop, pr-workflow]
+area: platform
+medal: inbox
+order: 5
+impact: 3 iterations, then a clear answer
+---
+
+## Problem
+
+The Vimocity product team had more PRs open at once than anyone could keep
+track of. Each sat in its own repository, and the only sign that a review was
+done or a fix was needed was a Slack message. Our goal was one place to see
+every PR that needs you, inside the editor, as the dashboard for
+[AI code review](/work/review-loop).
+
+> **Design challenge:** designing for where developers already work, not
+> adding one more place to check. I tested each iteration on live PRs and
+> asked one question every time: did testers go back to GitHub or to their
+> agent chat instead?
+
+<Figure caption="Three iterations in five weeks. Each kept what testers used and dropped what they skipped. The list survived every round.">
+  <ReviewDeskIterations />
+</Figure>
+
+## What I did
+
+- **Put every PR in one list, sorted by what needs you.** It covered every
+  repository, grouped by whose turn it is, and flagged conflicts, failing
+  checks, and stacked PRs. Testers used it, but only to start: they opened a
+  conversation with their coding agent and stayed in it until the PR merged.
+
+<ScreenFigure
+  src="/media/review-desk/list.webp"
+  dark="/media/review-desk/list-dark.webp"
+  width={1600}
+  height={1000}
+  alt="Review Desk’s queue in VS Code, on sample data: filters for All, Needs you, Your PRs, Waiting on others, Approved, and Merged, then a Your turn group of PRs across two repositories, each with its status, such as Review requested, Has conflicts, or 1 check failing."
+  caption="The first iteration, on sample data. Every PR across repositories in one list, with the ones waiting on you at the top."
+/>
+
+- **Tried a briefing in place of the PR page.** I designed a page that set
+  what needs you apart from what agents had already handled, and built it on
+  live repositories. Then I ran the same PR through a plain agent chat, asking
+  for each comment’s context, my options, and a recommendation. The chat’s
+  answer was cleaner than the page.
+
+<ScreenFigure
+  src="/media/review-desk/briefing.webp"
+  dark="/media/review-desk/briefing-dark.webp"
+  width={1600}
+  height={1000}
+  alt="The briefing page for a sample PR: a verdict line reading 1 blocker: the access token is still logged. 1 question needs your call. Below it, a Needs your call section with one product question, whether the weekly report should use Pacific time for every customer, and five options to choose from, one marked Claude leans this way."
+  caption="The second iteration, on sample data. A verdict first, then only the questions the reviewer has to answer. A plain chat gave the same answer with nothing new to learn."
+/>
+
+- **Stripped it to a checklist with linked work.** Each PR became a checklist
+  of its status on GitHub, branches for one feature were linked across
+  repositories, and one button opened an agent chat with the facts filled in.
+  Two testers connected their repositories and worked through PRs with it.
+
+<ScreenFigure
+  src="/media/review-desk/checklist.webp"
+  dark="/media/review-desk/checklist-dark.webp"
+  width={1600}
+  height={1000}
+  alt="Review Desk 2.0 on sample data: a table of PRs grouped under Needs you, with columns for Next step, Checks, Conflicts, Codex review, Reviewer, and Comments. One row is open, listing where the PR stands on GitHub beside the message Claude will be asked, and an Ask Claude about #102 button."
+  caption="The third iteration, on sample data. GitHub’s facts for each PR, the next step, and one button that starts an agent chat with those facts written in."
+/>
+
+- **Stopped it.** Each tester drifted away from the extension while working
+  and forgot to come back when moving on to the next PR. The list matters, but
+  an extension sits too far from the conversation where the work happens.
+
+## Outcome
+
+<Stats>
+  <Stat value="3 iterations" label="a prioritized list, a briefing page, and a checklist with linked work" />
+  <Stat value="3 testers" label="two developers and a designer, on live PRs" />
+  <Stat value="5 weeks" label="from the first build to the decision to stop" />
+</Stats>
+
+Most of what Review Desk offered, the team already had somewhere else. The one
+exception is the list, and it belongs in the agent tool.
+
+<Figure caption="What each part of Review Desk offered, and where the team already had it. Only the first row was something testers valued in the extension itself.">
+  <ReviewDeskOverlap />
+</Figure>
+
+**Who did what:** I designed Review Desk end to end, ran the tests, and made
+the calls. An AI coding agent wrote most of the code.
+
+## See the code
+
+There’s no product to try, but the code is public:
+[calebksmith/review-desk](https://github.com/calebksmith/review-desk). Each
+iteration is tagged with release notes, and every version runs in a browser
+on sample data.
+
+> **What I’d change:** put the list inside the agent tool. A new conversation
+> would open on today’s suggestions from GitHub and Linear, sorted by what
+> needs you, so nobody has to remember to check anywhere else.
+
+<Figure caption="A concept, not a built product: the list as the first thing a new agent conversation shows.">
+  <AgentStartConcept />
+</Figure>

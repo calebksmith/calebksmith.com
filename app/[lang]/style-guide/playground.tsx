@@ -333,10 +333,10 @@ function RadioRow({
               prominent
                 ? // The component picker: a real control boundary and full
                   // strength text, so it reads as the primary choice.
-                  "border-input px-4 text-sm font-medium text-foreground hover:bg-muted hover:text-muted-foreground has-[:checked]:bg-accent has-[:checked]:text-accent-foreground"
+                  "border-input px-4 text-sm font-medium text-foreground hover:border-primary hover:bg-raised has-[:checked]:bg-accent has-[:checked]:text-accent-foreground"
                 : // Its variables: a hairline and quieter type. Same mechanism,
                   // visibly subordinate to the thing it configures.
-                  "border-border px-3 text-xs tracking-[0.06em] text-muted-foreground hover:bg-muted has-[:checked]:border-input has-[:checked]:bg-accent has-[:checked]:text-accent-foreground",
+                  "border-border px-3 text-xs tracking-[0.06em] text-muted-foreground hover:border-input hover:bg-raised has-[:checked]:border-input has-[:checked]:bg-accent has-[:checked]:text-accent-foreground",
             ].join(" ")}
           >
             {/* The real control, kept in the accessibility tree and in the tab

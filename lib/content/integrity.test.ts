@@ -230,6 +230,13 @@ const PUBLIC_MEDIA = [
   "login/web-login-wide.webp",
   "playlists/shared-page.webp",
   "playlists/shared-page-dark.webp",
+  // Review Desk is my own extension, shown on its sample data, not Vimocity's app.
+  "review-desk/list.webp",
+  "review-desk/list-dark.webp",
+  "review-desk/briefing.webp",
+  "review-desk/briefing-dark.webp",
+  "review-desk/checklist.webp",
+  "review-desk/checklist-dark.webp",
   "vimui/media-card.webp",
 ];
 

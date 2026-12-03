@@ -89,7 +89,7 @@ export function Motion({
           <Eyebrow>{labels.scale}</Eyebrow>
         </div>
 
-        <ul className="divide-y divide-border">
+        <ul data-interface className="divide-y divide-border">
           {DURATIONS.map((step) => (
             <li
               key={step.token}
@@ -105,7 +105,7 @@ export function Motion({
                 <code className="text-label-sm text-muted-foreground">
                   {step.token}
                 </code>
-                <p className="mt-1 text-sm text-pretty text-muted-foreground">
+                <p className="mt-1 font-sans text-sm text-pretty text-muted-foreground">
                   {labels.durations[step.key].use}
                 </p>
               </div>

@@ -30,6 +30,8 @@ const COLOR_TOKENS = [
   "primary-foreground",
   "accent",
   "accent-foreground",
+  "raised",
+  "raised-foreground",
   "border",
   "input",
   "ring",
@@ -82,8 +84,8 @@ export type ResolvedToken = {
 };
 
 export type TypeFacts = {
-  /** Which of the site's two faces, or the raw family name for anything else. */
-  family: "display" | "body" | string;
+  /** Which of the site's three faces, or the raw family name for anything else. */
+  family: "display" | "body" | "mono" | string;
   size: string;
   weight: string;
   lineHeight: string;
@@ -136,7 +138,8 @@ const TEXT_TAGS = new Set([
 function familyName(fontFamily: string): string {
   const head = fontFamily.split(",")[0]?.replace(/["']/g, "").trim() ?? "";
   if (/archivo/i.test(head)) return "display";
-  if (/plex mono/i.test(head)) return "body";
+  if (/inter tight/i.test(head)) return "body";
+  if (/plex mono/i.test(head)) return "mono";
   return head || "unknown";
 }
 

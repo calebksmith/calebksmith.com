@@ -9,14 +9,14 @@ import { Reveal } from "./reveal";
  *
  * The section opens by saying what Vimocity is and what the team is working
  * toward, so the reader has context before the cards. The cards arrive in the
- * hand-picked order set by each study's `order`, and each one names who the
- * work serves in a small label, so the grouping shows without headings
- * breaking up the grid.
+ * hand-picked order set by each study's `order`: the first is the lead, at
+ * full width with more to read, and the rest follow as compact cards. Which
+ * study leads is a frontmatter edit (`order: 1`), never a component change.
  */
 export async function WorkList() {
   const locale = await getLocale();
   const t = (await getMessages()).home.work;
-  const studies = getCaseStudies(locale);
+  const [lead, ...rest] = getCaseStudies(locale);
 
   return (
     <>
@@ -32,11 +32,18 @@ export async function WorkList() {
         {t.intro}
       </p>
 
-      {/* Two across at most: the descriptor is a full phrase in a wide
-          monospace face, and four across cut it to a few words a line. */}
-      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {studies.map((study, index) => (
-          <Reveal key={study.slug} index={index}>
+      {lead ? (
+        <Reveal index={0} className="mt-8">
+          <CaseStudyCard {...lead} size="lead" />
+        </Reveal>
+      ) : null}
+
+      {/* Three across on a wide screen, two on a tablet: compact cards carry
+          a medal, a name, a descriptor and one chip, which holds at a third of
+          the container now that the descriptor is set in Inter Tight. */}
+      <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {rest.map((study, index) => (
+          <Reveal key={study.slug} index={index + 1}>
             <CaseStudyCard {...study} />
           </Reveal>
         ))}

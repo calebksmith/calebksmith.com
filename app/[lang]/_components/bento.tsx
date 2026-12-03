@@ -6,7 +6,7 @@ import type { Messages } from "@/lib/i18n/messages";
 import { getLocale, getMessages } from "@/lib/i18n/server";
 import { site } from "@/lib/site";
 
-import { STRETCH } from "./case-study-card";
+import { LIFT, STRETCH } from "./case-study-card";
 import { WorkList } from "./work-list";
 import { HeroPrompt } from "./hero-prompt";
 import { HeroRevealProvider } from "./hero-reveal";
@@ -32,68 +32,99 @@ import { ScrollCue } from "./scroll-cue";
  */
 
 /**
- * A pointer to somewhere else — a utility page on this site, or an outside
- * example. No fill and no read affordance, so it reads as navigation rather
- * than as work.
+ * The pointers: utility pages on this site and outside proof. They are
+ * navigation, not work, so they are not a grid of cards. One leads as a tile
+ * (the style guide, the live proof of the design system), and the rest are a
+ * plain list of links. No fill on hover anywhere here: the tile shows hover
+ * with its glow, its edge and its lift, and the links draw an underline.
  */
-function PointerCard({
-  href,
-  eyebrow,
-  title,
-  description,
-  external = false,
-  opensInNewTab,
-  className,
-}: {
+type Pointer = {
   href: string;
   eyebrow: string;
   title: string;
   description: string;
-  external?: boolean;
+  external: boolean;
+};
+
+function PointerTitle({
+  href,
+  title,
+  external,
+  opensInNewTab,
+  className,
+}: Pick<Pointer, "href" | "title" | "external"> & {
   opensInNewTab: string;
   className?: string;
+}) {
+  const inner = (
+    <>
+      <span className="ck-link">{title}</span>
+      {external ? <span className="sr-only"> {opensInNewTab}</span> : null}
+    </>
+  );
+  return external ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer noopener"
+      className={className}
+    >
+      {inner}
+    </a>
+  ) : (
+    <Link href={href} transitionTypes={["nav-forward"]} className={className}>
+      {inner}
+    </Link>
+  );
+}
+
+function PointerTile({
+  pointer,
+  opensInNewTab,
+}: {
+  pointer: Pointer;
+  opensInNewTab: string;
 }) {
   return (
     <div
       data-slot="pointer-card"
       data-glow=""
       className={cn(
-        "group relative flex h-full cursor-pointer flex-col gap-2 rounded-lg border border-border bg-background p-6",
-        "transition-[color,background-color,border-color,transform,box-shadow] hover:-translate-y-0.5 hover:shadow-lift focus-within:-translate-y-0.5 focus-within:shadow-lift",
-        "hover:border-input hover:bg-muted focus-within:border-input focus-within:bg-muted",
-        "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
-        className,
+        "group relative flex h-full cursor-pointer flex-col gap-2 rounded-lg border border-border bg-background p-6 sm:p-8",
+        "hover:border-input focus-within:border-input",
+        LIFT,
       )}
     >
-      <Eyebrow>{eyebrow}</Eyebrow>
-
-      <h3 className="flex items-center gap-1.5 font-display text-base font-semibold tracking-[-0.01em] text-balance text-foreground">
-        {external ? (
-          <a
-            href={href}
-            target="_blank"
-            rel="noreferrer noopener"
-            className={STRETCH}
-          >
-            {title}
-            <span className="sr-only"> {opensInNewTab}</span>
-          </a>
-        ) : (
-          <Link href={href} className={STRETCH}>
-            {title}
-          </Link>
-        )}
-        {external ? <Icon name="external" className="size-3.5" /> : null}
+      <Eyebrow>{pointer.eyebrow}</Eyebrow>
+      <h3 className="flex items-center gap-2 font-display text-xl font-semibold tracking-[-0.01em] text-balance text-foreground">
+        <PointerTitle
+          {...pointer}
+          opensInNewTab={opensInNewTab}
+          className={STRETCH}
+        />
+        <Icon
+          name="arrow-right"
+          className="size-4 text-primary transition-transform duration-(--ck-duration-base) group-hover:translate-x-1 group-focus-within:translate-x-1"
+        />
       </h3>
-
-      <p className="text-sm text-pretty text-muted-foreground">{description}</p>
+      <p className="max-w-measure text-pretty text-muted-foreground">
+        {pointer.description}
+      </p>
     </div>
   );
 }
 
 /** The non-case-study tiles: utility pages on this site, and outside proof. */
-function pointers(locale: Locale, t: Messages["home"]["pointers"]) {
-  return [
+function pointers(
+  locale: Locale,
+  t: Messages["home"]["pointers"],
+): { lead: Pointer; list: Pointer[] } {
+  const lead: Pointer = {
+    href: localizePath(locale, "/style-guide"),
+    external: false,
+    ...t.styleGuide,
+  };
+  const list: Pointer[] = [
     { href: site.links.vimui, external: true, ...t.vimui },
     { href: site.links.practice, external: true, ...t.practice },
     {
@@ -101,19 +132,16 @@ function pointers(locale: Locale, t: Messages["home"]["pointers"]) {
       external: false,
       ...t.colophon,
     },
-    {
-      href: localizePath(locale, "/style-guide"),
-      external: false,
-      ...t.styleGuide,
-    },
     { href: site.links.source, external: true, ...t.source },
     { href: site.links.linkedin, external: true, ...t.linkedin },
   ];
+  return { lead, list };
 }
 
 export async function Bento() {
   const locale = await getLocale();
   const t = await getMessages();
+  const { lead, list } = pointers(locale, t.home.pointers);
 
   return (
     /* No content container. Pages run the full width of the window and the
@@ -183,18 +211,50 @@ export async function Bento() {
           {/* The case studies, as cards, grouped by who each one serves. */}
           <WorkList />
 
-          {/* Everything that isn't a case study: utility pages and outside
-              proof. Three to a row, so six tiles fill two rows exactly. */}
-          <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-4 lg:grid-cols-6">
-            {pointers(locale, t.home.pointers).map((card, index) => (
-              <Reveal
-                key={card.href}
-                index={index}
-                className="sm:col-span-2 lg:col-span-2"
-              >
-                <PointerCard {...card} opensInNewTab={t.chrome.opensInNewTab} />
-              </Reveal>
-            ))}
+          {/* Everything that isn't a case study: one lead tile, then the rest
+              as a list of links. Side by side on a wide screen, stacked on a
+              phone with the tile first. */}
+          <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
+            <Reveal index={0} className="lg:self-start">
+              <PointerTile
+                pointer={lead}
+                opensInNewTab={t.chrome.opensInNewTab}
+              />
+            </Reveal>
+
+            <Reveal index={1}>
+              <ul className="divide-y divide-border border-y border-border">
+                {list.map((pointer) => (
+                  <li
+                    key={pointer.href}
+                    className="group relative grid gap-1 py-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6"
+                  >
+                    <Eyebrow className="sm:pt-0.5">{pointer.eyebrow}</Eyebrow>
+                    <div>
+                      <p className="flex items-center gap-1.5 font-display font-semibold text-foreground">
+                        <PointerTitle
+                          {...pointer}
+                          opensInNewTab={t.chrome.opensInNewTab}
+                          className={STRETCH}
+                        />
+                        <Icon
+                          name={pointer.external ? "external" : "arrow-right"}
+                          className={cn(
+                            "size-3.5 text-primary transition-transform duration-(--ck-duration-base)",
+                            pointer.external
+                              ? "group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-within:translate-x-0.5 group-focus-within:-translate-y-0.5"
+                              : "group-hover:translate-x-1 group-focus-within:translate-x-1",
+                          )}
+                        />
+                      </p>
+                      <p className="mt-1 text-sm text-pretty text-muted-foreground">
+                        {pointer.description}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </section>
       </HeroRevealProvider>
@@ -226,13 +286,17 @@ export async function Bento() {
           </p>
         ))}
 
-        {/* Names the destination rather than its size. "The long version" was
+        {/* Names the action and what it opens. "The long version" was
             the other half of the TL;DR joke, but it prices the click — telling
             someone a page is long is a reason not to open it. */}
         <div className="mt-8 flex justify-center">
           <Button asChild size="lg">
-            <Link href={localizePath(locale, "/experience")}>
+            <Link
+              href={localizePath(locale, "/experience")}
+              transitionTypes={["nav-forward"]}
+            >
               {t.home.tldr.cta}
+              <Icon name="arrow-right" />
             </Link>
           </Button>
         </div>

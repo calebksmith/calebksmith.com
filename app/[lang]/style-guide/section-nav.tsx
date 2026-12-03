@@ -74,10 +74,10 @@ export function SectionNav({
                 // "location", not "page" — this marks a position within the
                 // document, which is exactly the case the value exists for.
                 aria-current={current ? "location" : undefined}
-                className={`inline-flex min-h-tap items-center rounded-sm px-2 text-label uppercase tracking-label underline-offset-4 transition-colors ${
+                className={`inline-flex min-h-tap items-center rounded-sm px-2 text-label uppercase tracking-label underline-offset-4 transition-[color,background-color,border-color,box-shadow] ${
                   current
                     ? "bg-muted text-foreground"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    : "text-muted-foreground hover:bg-raised hover:text-foreground hover:ring-1 hover:ring-inset hover:ring-border"
                 }`}
               >
                 {section.label}

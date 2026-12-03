@@ -2,7 +2,7 @@
 
 # calebksmith.com
 
-Personal portfolio for Caleb Smith — product designer and design engineer.
+Personal portfolio for Caleb Smith — senior product designer.
 Positioning: design systems, production frontend, and AI guardrails for
 design-to-code.
 
@@ -63,6 +63,10 @@ These are the same kind of guardrails I maintain on VimUI at work. Follow them.
 - WCAG AA contrast in every theme and both modes.
 - Touch targets ≥ 44px — use `min-h-tap` / `min-w-tap`.
 - Honor `prefers-reduced-motion` for every animation and transition.
+- Every transition and animation eases on `--ck-ease` with a `--ck-duration-*`
+  token. No linear motion and no other curves. Looping ambient animations
+  (pulse, skeleton, thinking dots) set their own cycle length, but still ease
+  on `--ck-ease`.
 - `eslint-plugin-jsx-a11y` (strict) runs on lint; do not disable rules to pass.
 
 ### Content
@@ -204,8 +208,8 @@ the real figure, the real name, the detail only Caleb would know.
 `check:copy` catches the stock words, the formula, and doubled em dashes; the
 rhythm is the `ux-writing` skill's job. Don't swap one formula for another.
 
-**One name per thing.** Caleb is a product design manager and design engineer; his title at Vimocity is
-Product Design Manager, Design Engineer. Vimocity is a workplace health and
+**One name per thing.** Caleb is a senior product designer; his title at Vimocity is
+Senior Product Designer. Vimocity is a workplace health and
 safety platform for utility companies. Its web app is the **web portal** (the
 team's word, so it isn't confused with the mobile app); the Windows app is
 **V-minder**, introduced as "V-minder, the Windows app". People are **workers**,
@@ -219,12 +223,13 @@ spec-level terms in user-facing copy — say "style variants," "versioned
 releases."
 
 Metrics in copy are approved and defensible. Do not invent or extrapolate.
-One number, one meaning: "about 80%" is always the share of prototyped frontend
+One number, one meaning: "over 95%" is always the share of prototyped frontend
 code that reaches production, wherever it appears. Product metrics are figures
 Caleb has approved for publication; keep their caveats attached to the numbers.
 No headcounts — not of users, and not of the team.
 
-**This repo is public.** Source material stays out of it: internal reports,
+**This code is published.** The repo is private, but its files are copied to
+the public snapshot (see **Public snapshot**). Source material stays out of it: internal reports,
 analytics exports, raw data, and anything else from an employer. Only the
 approved figures, as they appear in the copy, are committed. Employer product
 metrics appear as percentages, ratios, or multiples — never raw counts of
@@ -240,6 +245,29 @@ Everywhere else the rule above still holds.
 **Frontend is one word.** Not "front-end", not "front end" — in body copy, labels,
 frontmatter, and spec rows alike. No exceptions — `npm run check:copy` enforces
 it across `app`, `components`, `lib`, `src`, and `docs`.
+
+## Public snapshot
+
+This repository is private. `calebksmith/calebksmith.com` is the public copy of
+`main`: one commit per refresh, with no history, branches, or pull requests. The
+footer, the résumé, and the guardrails case study link there. Vercel deploys
+from this repository only, so pushing to the snapshot never changes the site.
+
+The snapshot is refreshed only when Caleb asks. After every merge to `main`,
+the **Public snapshot** workflow (`npm run check:snapshot`) compares `main` with
+the snapshot and comments on the merged pull request:
+
+- **"No snapshot refresh is needed with this merge."**, when only copy (`lib/i18n/messages/`, `lib/content/resume/`,
+  `src/content/`) or upkeep (dependencies, CI, tests) changed. Copy is live on
+  the site the moment it deploys.
+- Otherwise, a **case for refreshing** (pages added or removed, new components,
+  the README or this file, the guardrails, other code) and a **case for
+  waiting** (a small code change with nothing new), so Caleb can decide.
+
+When you merge a PR or see that comment, tell Caleb the verdict in one line. To
+refresh: check the files that changed since the snapshot for anything from an
+employer, then push one commit holding `main`'s tree to the snapshot's `main`,
+with the snapshot's current commit as its parent.
 
 ## Before opening a PR
 

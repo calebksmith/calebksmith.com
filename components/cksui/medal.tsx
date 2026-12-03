@@ -69,6 +69,30 @@ const GLYPHS = {
   bell: (
     <path d="M24 39v-8a8 8 0 0 1 16 0v8l3 4H21ZM29 46a3 3 0 0 0 6 0M17 30a15 15 0 0 1 4-9M47 30a15 15 0 0 0-4-9" />
   ),
+  // Heroicons' arrow-path, on the medal grid: a loop that feeds back.
+  loop: (
+    <path
+      transform="translate(14 14) scale(1.5)"
+      strokeWidth="2"
+      d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
+    />
+  ),
+  // Heroicons' command-line, on the medal grid: a prompt in a window.
+  terminal: (
+    <path
+      transform="translate(14 14) scale(1.5)"
+      strokeWidth="2"
+      d="m6.75 7.5 3 2.25-3 2.25m4.5 0h3m-9.75 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z"
+    />
+  ),
+  // Heroicons' inbox-stack, on the medal grid: every PR in one tray.
+  inbox: (
+    <path
+      transform="translate(14 14) scale(1.5)"
+      strokeWidth="2"
+      d="m7.875 14.25 1.214 1.942a2.25 2.25 0 0 0 1.908 1.058h2.006c.776 0 1.497-.4 1.908-1.058l1.214-1.942M2.41 9h4.636a2.25 2.25 0 0 1 1.872 1.002l.164.246a2.25 2.25 0 0 0 1.872 1.002h2.092a2.25 2.25 0 0 0 1.872-1.002l.164-.246A2.25 2.25 0 0 1 16.954 9h4.636M2.41 9a2.25 2.25 0 0 0-.16.832V12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 12V9.832c0-.287-.055-.57-.16-.832M2.41 9a2.25 2.25 0 0 1 .382-.632l3.285-3.832a2.25 2.25 0 0 1 1.708-.786h8.43c.657 0 1.281.287 1.709.786l3.284 3.832c.163.19.291.404.382.632M4.5 20.25h15A2.25 2.25 0 0 0 21.75 18v-2.625c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125V18a2.25 2.25 0 0 0 2.25 2.25Z"
+    />
+  ),
 } satisfies Record<string, ReactNode>;
 
 /** Every medal a case study can name. */
@@ -81,6 +105,9 @@ export const MEDALS = {
   components: "components",
   rails: "rails",
   bell: "bell",
+  loop: "loop",
+  terminal: "terminal",
+  inbox: "inbox",
 } as const satisfies Record<string, keyof typeof GLYPHS>;
 
 export type MedalName = keyof typeof MEDALS;

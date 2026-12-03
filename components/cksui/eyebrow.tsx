@@ -18,7 +18,7 @@ import { cn } from "./lib/cn";
  * argument is design systems. One definition now; the values live in
  * `--ck-label-*` and reach here as `text-label` and `tracking-label`.
  */
-const eyebrow = cva("uppercase", {
+const eyebrow = cva("font-mono uppercase", {
   variants: {
     tone: {
       /** The default. Labels are secondary to what they label. */

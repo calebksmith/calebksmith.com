@@ -18,6 +18,8 @@ import { en } from "./en";
 
 export type ResumeSection = {
   heading: string;
+  /** The case study this heading names, when it names one. */
+  slug?: string;
   bullets: string[];
 };
 
@@ -47,8 +49,14 @@ export type Resume = {
   /** A few words per skill, shown as pills: scannable, not a sentence. */
   skills: { label: string; items: string[] }[];
   experience: Position[];
-  /** Ships alongside the Vimocity entry; kept separate so it can be reordered. */
-  selectedWork: { title: string; detail: string; slug?: string }[];
+  /** Earlier and concurrent positions, listed after Selected work. */
+  earlier: Position[];
+  /**
+   * The rest of the Vimocity work, right after Experience. The Vimocity
+   * entry itself holds only the hand-picked work, so tailoring a résumé to a
+   * job means moving sections between the two.
+   */
+  selectedWork: ResumeSection[];
   education: { school: string; detail: string }[];
 };
 

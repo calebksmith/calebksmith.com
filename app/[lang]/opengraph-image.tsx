@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 
 import { DEFAULT_LOCALE, LOCALES, isLocale } from "@/lib/i18n/config";
 import { messages } from "@/lib/i18n/messages";
+import { OG_IMAGE_SIZE } from "@/lib/i18n/metadata";
 import { site } from "@/lib/site";
 
 /**
@@ -25,19 +26,19 @@ import { site } from "@/lib/site";
  * in the image itself, in the locale's words.
  */
 export const alt = site.name;
-export const size = { width: 1200, height: 630 };
+export const size = { ...OG_IMAGE_SIZE };
 export const contentType = "image/png";
 
-// A dark card, so it carries the mark's dark form: purple tile, ink letters.
+// A dark card, so it carries the mark’s dark form: green tile, ink letters.
 // The ink tile it used first was 1.05:1 against this ground — invisible — and
 // briefly wore a ring to compensate. Inverting is the real fix, and it is the
 // same inversion the header and the favicon make.
-const GROUND = "#0e1013";
-const TILE = "#a78bfa";
-const TILE_INK = "#14161b";
-const MARK = "#a78bfa";
-const FG = "#e9ebee";
-const MUTED = "#9aa2ac";
+const GROUND = "#101512";
+const TILE = "#8fcf9f";
+const TILE_INK = "#101512";
+const MARK = "#8fcf9f";
+const FG = "#ede7da";
+const MUTED = "#a6ad9f";
 
 /** One card per locale, rendered at build time. */
 export function generateStaticParams() {

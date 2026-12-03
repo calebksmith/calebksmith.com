@@ -61,6 +61,9 @@ Mark each pass, fail, or not applicable, with one plain sentence.
 
 - Checked in all three themes, light and dark, with the theme flipped from the
   Appearance menu — not only in the theme it was built in.
+- Every animation and transition eases on `--ck-ease` and a `--ck-duration-*`
+  token. Nothing moves linearly. Looping ambient animations set their own
+  cycle length but still ease on `--ck-ease`.
 - Every animation and transition is off under `prefers-reduced-motion`, and
   nothing is hidden behind an animation that will not run.
 

@@ -11,9 +11,17 @@ import {
 import { cn, Eyebrow, Figure, Stat, StatGroup, Tabs } from "@/components/cksui";
 import { GatedFigure } from "@/components/gated-figure";
 import { ScreenFigureClient } from "@/components/screen-figure";
+import { AgentWorkflow } from "@/components/diagrams/agent-workflow";
 import { ChallengeRun } from "@/components/diagrams/challenge-run";
 import { DeviceHandoff } from "@/components/diagrams/device-handoff";
 import { Enforcement } from "@/components/diagrams/enforcement";
+import { PrWorkflow } from "@/components/diagrams/pr-workflow";
+import { ReviewLoop } from "@/components/diagrams/review-loop";
+import { ReviewDeskIterations } from "@/components/diagrams/review-desk-iterations";
+import { AgentStartConcept } from "@/components/diagrams/agent-start-concept";
+import { ReviewDeskOverlap } from "@/components/tables/review-desk-overlap";
+import { FindingsTable } from "@/components/tables/findings-table";
+import { PrSummary } from "@/components/tables/pr-summary";
 import { LoginEverywhere } from "@/components/diagrams/login-everywhere";
 import { PageByPage } from "@/components/diagrams/page-by-page";
 import { SystemReach } from "@/components/tables/system-reach";
@@ -230,9 +238,17 @@ const available = {
   Segment,
   Stats,
   Stat,
+  AgentWorkflow,
   ChallengeRun,
   DeviceHandoff,
   Enforcement,
+  FindingsTable,
+  PrSummary,
+  PrWorkflow,
+  ReviewLoop,
+  ReviewDeskIterations,
+  ReviewDeskOverlap,
+  AgentStartConcept,
   LoginEverywhere,
   PageByPage,
   SystemReach,
@@ -253,7 +269,7 @@ function linkFor(locale: Locale) {
   }: React.ComponentProps<"a">) {
     return (
       <a
-        className="text-primary underline underline-offset-4 hover:opacity-80"
+        className="ck-link-rest text-primary"
         href={localizePath(locale, href)}
         {...props}
       >

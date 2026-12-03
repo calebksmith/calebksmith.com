@@ -6,6 +6,7 @@ import { signIn } from "@/lib/auth";
 import { showLetters } from "@/lib/flags";
 import { alternates } from "@/lib/i18n/metadata";
 import { getLocale, getMessages } from "@/lib/i18n/server";
+import { PageTransition } from "../_components/page-transition";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -29,29 +30,31 @@ export default async function SignInPage() {
   const t = (await getMessages()).signIn;
 
   return (
-    <main
-      id="main"
-      tabIndex={-1}
-      className="flex flex-1 items-center px-6 py-20"
-    >
-      <div className="mx-auto w-full max-w-sm">
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground">
-          {t.title}
-        </h1>
-        <p className="mt-3 text-muted-foreground">{t.body}</p>
+    <PageTransition>
+      <main
+        id="main"
+        tabIndex={-1}
+        className="flex flex-1 items-center px-6 py-20"
+      >
+        <div className="mx-auto w-full max-w-sm">
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground">
+            {t.title}
+          </h1>
+          <p className="mt-3 text-muted-foreground">{t.body}</p>
 
-        <form
-          className="mt-8"
-          action={async () => {
-            "use server";
-            await signIn("github", { redirectTo: "/admin" });
-          }}
-        >
-          <Button type="submit" className="w-full">
-            {t.github}
-          </Button>
-        </form>
-      </div>
-    </main>
+          <form
+            className="mt-8"
+            action={async () => {
+              "use server";
+              await signIn("github", { redirectTo: "/admin" });
+            }}
+          >
+            <Button type="submit" className="w-full">
+              {t.github}
+            </Button>
+          </form>
+        </div>
+      </main>
+    </PageTransition>
   );
 }

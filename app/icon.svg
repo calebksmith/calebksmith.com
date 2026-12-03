@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <!-- The mark, drawn without assuming a font is available. An SVG favicon can
        follow the reader's colour scheme, so it inverts the same way the header
-       does: ink tile on light chrome, purple tile on dark. -->
+       does: ink tile on light chrome, green tile on dark. -->
   <style>
-    .ground { fill: #14161b }
-    .ink    { fill: #a78bfa }
+    .ground { fill: #1a1f1b }
+    .ink    { fill: #8fcf9f }
     @media (prefers-color-scheme: dark) {
-      .ground { fill: #a78bfa }
-      .ink    { fill: #14161b }
+      .ground { fill: #8fcf9f }
+      .ink    { fill: #1a1f1b }
     }
   </style>
   <rect class="ground" width="64" height="64" rx="14"/>

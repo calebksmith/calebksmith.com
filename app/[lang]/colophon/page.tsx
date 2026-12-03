@@ -5,10 +5,11 @@ import { Badge, Eyebrow, PageTitle } from "@/components/cksui";
 import { Mdx } from "@/components/mdx";
 import { getPageSource } from "@/lib/content/pages";
 import { isLocale } from "@/lib/i18n/config";
-import { alternates } from "@/lib/i18n/metadata";
+import { pageMetadata, withName } from "@/lib/i18n/metadata";
 import { messages } from "@/lib/i18n/messages";
 import { getMessages } from "@/lib/i18n/server";
 import { site } from "@/lib/site";
+import { PageTransition } from "../_components/page-transition";
 
 export async function generateMetadata({
   params,
@@ -20,7 +21,10 @@ export async function generateMetadata({
   return {
     title: t.metaTitle,
     description: t.metaDescription,
-    alternates: alternates(lang, "/colophon"),
+    ...pageMetadata(lang, "/colophon", {
+      title: withName(t.metaTitle),
+      description: t.metaDescription,
+    }),
   };
 }
 
@@ -227,7 +231,7 @@ function NodeRow({ children }: { children: React.ReactNode }) {
 
 function Pending({ items }: { items: { thing: string; why: string }[] }) {
   return (
-    <ul>
+    <ul data-interface>
       {items.map((item) => (
         <li
           key={item.thing}
@@ -293,34 +297,36 @@ export default async function ColophonPage({
   const t = messages[lang].colophon;
 
   return (
-    <main
-      id="main"
-      tabIndex={-1}
-      className="mx-auto w-full max-w-page px-6 py-14 sm:px-10"
-    >
-      <header className="border-b border-border pb-8">
-        <Eyebrow className="mb-5">
-          {t.eyebrow} · {site.name}
-        </Eyebrow>
-        <PageTitle>{t.title}</PageTitle>
-        <p className="mt-5 max-w-measure-wide text-pretty text-muted-foreground">
-          {t.intro}
-        </p>
-        <ul className="mt-7 flex flex-wrap gap-1.5">
-          {stack.map((item) => (
-            <li key={item}>
-              <Badge>{item}</Badge>
-            </li>
-          ))}
-        </ul>
-      </header>
+    <PageTransition>
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-page px-6 py-14 sm:px-10"
+      >
+        <header className="border-b border-border pb-8">
+          <Eyebrow className="mb-5">
+            {t.eyebrow} · {site.name}
+          </Eyebrow>
+          <PageTitle>{t.title}</PageTitle>
+          <p className="mt-5 max-w-measure-wide text-pretty text-muted-foreground">
+            {t.intro}
+          </p>
+          <ul className="mt-7 flex flex-wrap gap-1.5">
+            {stack.map((item) => (
+              <li key={item}>
+                <Badge>{item}</Badge>
+              </li>
+            ))}
+          </ul>
+        </header>
 
-      <Mdx
-        source={getPageSource(lang, "colophon")}
-        locale={lang}
-        extra={colophonComponents}
-        trusted
-      />
-    </main>
+        <Mdx
+          source={getPageSource(lang, "colophon")}
+          locale={lang}
+          extra={colophonComponents}
+          trusted
+        />
+      </main>
+    </PageTransition>
   );
 }

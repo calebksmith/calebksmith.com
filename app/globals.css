@@ -18,6 +18,19 @@
      data-theme  default (absent) | ember | contrast
      data-mode   system (absent)  | light | dark
 
+   Elevation follows one light, in front of the screen: the closer a surface
+   is to the reader, the lighter it is, in light and dark mode alike.
+     muted       recessed: set into the page (code, chips, wells, the
+                 current item in a list, skeletons)
+     background  the page
+     card        cards, tables, figures
+     raised      menus and panels, and every hover — a surface the pointer
+                 is on comes toward the reader, so it gets lighter, never
+                 darker
+   High contrast is the one exception: its page is pure white, so its raised
+   surface is a visible grey instead, because a hover nobody can see is worse
+   than a broken metaphor.
+
    Every pair in every theme/mode combination is verified by
    `npm run check:contrast`. The high-contrast theme is held to AAA.
    Do not edit a value here without re-running it.
@@ -26,36 +39,39 @@
 /* --- default · light (the baseline) --------------------------------------- */
 
 :root {
-  --ck-background: #eef0f2;
-  --ck-foreground: #14161b;
-  --ck-card: #f9fafb;
-  --ck-card-foreground: #14161b;
-  --ck-muted: #dde1e6;
-  --ck-muted-foreground: #4c535c;
-  --ck-primary: #4a2ce0;
-  --ck-primary-hover: #3d21c4;
-  --ck-accent-hover: #d7d0fb;
-  --ck-primary-foreground: #ffffff;
-  --ck-accent: #e5e0fd;
-  --ck-accent-foreground: #2c1a8c;
-  --ck-mark-ground: #14161b;
-  --ck-mark-ink: #a78bfa;
+  --ck-background: #fbf6ea;
+  --ck-foreground: #1a1f1b;
+  --ck-card: #fffcf5;
+  --ck-card-foreground: #1a1f1b;
+  --ck-raised: #fffefb;
+  --ck-raised-foreground: #1a1f1b;
+  --ck-muted: #f0e8d6;
+  --ck-muted-foreground: #5b5547;
+  --ck-primary: #2d5b41;
+  --ck-primary-hover: #234a34;
+  --ck-accent-hover: #cddfc5;
+  --ck-primary-foreground: #fbf8f1;
+  --ck-accent: #dce8d6;
+  --ck-accent-foreground: #1f4630;
+  --ck-mark-ground: #1a1f1b;
+  --ck-mark-ink: #8fcf9f;
   --ck-positive: #d9f0e1;
   --ck-positive-foreground: #0d5129;
   --ck-destructive: #fbe1e1;
   --ck-destructive-foreground: #8a1c1c;
-  --ck-gradient-from: #4a2ce0;
-  --ck-gradient-to: #c026a8;
 
   /* Decorative hairline. Not held to 3:1 — WCAG 1.4.11 governs control
      boundaries, not rules between rows. That is what --ck-input is for. */
-  --ck-border: #c9ced4;
+  --ck-border: #e4dac6;
   /* Control boundary. Held to 3:1 against the background. */
-  --ck-input: #6f767e;
-  --ck-ring: #4a2ce0;
+  --ck-input: #7d7665;
+  --ck-ring: #2d5b41;
 
   /* --- Non-color tokens. Theme-independent. --- */
   --ck-shadow-lift: 0 6px 20px -6px rgb(0 0 0 / 0.18);
+  /* A pressed card: back on the page, with only a contact shadow. The light
+     sits in front of the screen, so shadows fall straight down. */
+  --ck-shadow-rest: 0 1px 2px 0 rgb(0 0 0 / 0.08);
 
   --ck-radius-sm: 2px;
   --ck-radius-md: 4px;
@@ -127,58 +143,58 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode="light"]) {
-    --ck-background: #0e1013;
+    --ck-background: #101512;
     --ck-shadow-lift: 0 10px 28px -8px rgb(0 0 0 / 0.55);
-    --ck-foreground: #e9ebee;
-    --ck-card: #171a1f;
-    --ck-card-foreground: #e9ebee;
-    --ck-muted: #232830;
-    --ck-muted-foreground: #9aa2ac;
-    --ck-primary: #a78bfa;
-    --ck-primary-hover: #b9a3fb;
-    --ck-accent-hover: #2e2456;
-    --ck-primary-foreground: #14161b;
-    --ck-accent: #241c46;
-    --ck-accent-foreground: #c9b8fd;
-    --ck-mark-ground: #a78bfa;
-    --ck-mark-ink: #14161b;
+    --ck-foreground: #ede7da;
+    --ck-card: #18201b;
+    --ck-card-foreground: #ede7da;
+    --ck-raised: #212a24;
+    --ck-raised-foreground: #ede7da;
+    --ck-muted: #0a0d0b;
+    --ck-muted-foreground: #a6ad9f;
+    --ck-primary: #8fcf9f;
+    --ck-primary-hover: #a6dab3;
+    --ck-accent-hover: #264332;
+    --ck-primary-foreground: #101512;
+    --ck-accent: #1d3325;
+    --ck-accent-foreground: #b3e0bf;
+    --ck-mark-ground: #8fcf9f;
+    --ck-mark-ink: #101512;
     --ck-positive: #12291c;
     --ck-positive-foreground: #7fd9a3;
     --ck-destructive: #2e1517;
     --ck-destructive-foreground: #f2a1a1;
-    --ck-gradient-from: #a78bfa;
-    --ck-gradient-to: #f2a8e4;
-    --ck-border: #2a3038;
-    --ck-input: #6b737d;
-    --ck-ring: #a78bfa;
+    --ck-border: #2b352e;
+    --ck-input: #6f7a70;
+    --ck-ring: #8fcf9f;
   }
 }
 
 :root[data-mode="dark"] {
-  --ck-background: #0e1013;
+  --ck-background: #101512;
   --ck-shadow-lift: 0 10px 28px -8px rgb(0 0 0 / 0.55);
-  --ck-foreground: #e9ebee;
-  --ck-card: #171a1f;
-  --ck-card-foreground: #e9ebee;
-  --ck-muted: #232830;
-  --ck-muted-foreground: #9aa2ac;
-  --ck-primary: #a78bfa;
-  --ck-primary-hover: #b9a3fb;
-  --ck-accent-hover: #2e2456;
-  --ck-primary-foreground: #14161b;
-  --ck-accent: #241c46;
-  --ck-accent-foreground: #c9b8fd;
-  --ck-mark-ground: #a78bfa;
-  --ck-mark-ink: #14161b;
+  --ck-foreground: #ede7da;
+  --ck-card: #18201b;
+  --ck-card-foreground: #ede7da;
+  --ck-raised: #212a24;
+  --ck-raised-foreground: #ede7da;
+  --ck-muted: #0a0d0b;
+  --ck-muted-foreground: #a6ad9f;
+  --ck-primary: #8fcf9f;
+  --ck-primary-hover: #a6dab3;
+  --ck-accent-hover: #264332;
+  --ck-primary-foreground: #101512;
+  --ck-accent: #1d3325;
+  --ck-accent-foreground: #b3e0bf;
+  --ck-mark-ground: #8fcf9f;
+  --ck-mark-ink: #101512;
   --ck-positive: #12291c;
   --ck-positive-foreground: #7fd9a3;
   --ck-destructive: #2e1517;
   --ck-destructive-foreground: #f2a1a1;
-  --ck-gradient-from: #a78bfa;
-  --ck-gradient-to: #f2a8e4;
-  --ck-border: #2a3038;
-  --ck-input: #6b737d;
-  --ck-ring: #a78bfa;
+  --ck-border: #2b352e;
+  --ck-input: #6f7a70;
+  --ck-ring: #8fcf9f;
 }
 
 /* --- ember · light -------------------------------------------------------- */
@@ -188,6 +204,8 @@
   --ck-foreground: #1a1614;
   --ck-card: #fbfaf9;
   --ck-card-foreground: #1a1614;
+  --ck-raised: #fffefd;
+  --ck-raised-foreground: #1a1614;
   --ck-muted: #e3dedb;
   --ck-muted-foreground: #57504b;
   --ck-primary: #b03a10;
@@ -202,8 +220,6 @@
   --ck-positive-foreground: #14512a;
   --ck-destructive: #fbe0da;
   --ck-destructive-foreground: #8f2415;
-  --ck-gradient-from: #b03a10;
-  --ck-gradient-to: #d98014;
   --ck-border: #d5cec9;
   --ck-input: #78716c;
   --ck-ring: #b03a10;
@@ -218,6 +234,8 @@
     --ck-foreground: #ece8e6;
     --ck-card: #1c1917;
     --ck-card-foreground: #ece8e6;
+    --ck-raised: #26221f;
+    --ck-raised-foreground: #ece8e6;
     --ck-muted: #292421;
     --ck-muted-foreground: #a89f99;
     --ck-primary: #f08a5d;
@@ -232,8 +250,6 @@
     --ck-positive-foreground: #8fd49b;
     --ck-destructive: #331814;
     --ck-destructive-foreground: #f3ac9c;
-    --ck-gradient-from: #f08a5d;
-    --ck-gradient-to: #f5c46b;
     --ck-border: #332c28;
     --ck-input: #7a726c;
     --ck-ring: #f08a5d;
@@ -246,6 +262,8 @@
   --ck-foreground: #ece8e6;
   --ck-card: #1c1917;
   --ck-card-foreground: #ece8e6;
+  --ck-raised: #26221f;
+  --ck-raised-foreground: #ece8e6;
   --ck-muted: #292421;
   --ck-muted-foreground: #a89f99;
   --ck-primary: #f08a5d;
@@ -260,8 +278,6 @@
   --ck-positive-foreground: #8fd49b;
   --ck-destructive: #331814;
   --ck-destructive-foreground: #f3ac9c;
-  --ck-gradient-from: #f08a5d;
-  --ck-gradient-to: #f5c46b;
   --ck-border: #332c28;
   --ck-input: #7a726c;
   --ck-ring: #f08a5d;
@@ -274,6 +290,8 @@
   --ck-foreground: #000000;
   --ck-card: #fbfbfc;
   --ck-card-foreground: #000000;
+  --ck-raised: #f0f0f0;
+  --ck-raised-foreground: #000000;
   --ck-muted: #ebebeb;
   --ck-muted-foreground: #1a1a1a;
   --ck-primary: #00006b;
@@ -288,8 +306,6 @@
   --ck-positive-foreground: #00380f;
   --ck-destructive: #fdeaea;
   --ck-destructive-foreground: #660000;
-  --ck-gradient-from: #00006b;
-  --ck-gradient-to: #00006b;
   /* In high contrast the hairline stops being decorative and carries
      structure, so it matches the control boundary. */
   --ck-border: #000000;
@@ -306,6 +322,8 @@
     --ck-foreground: #ffffff;
     --ck-card: #0a0a0c;
     --ck-card-foreground: #ffffff;
+    --ck-raised: #1c1c1e;
+    --ck-raised-foreground: #ffffff;
     --ck-muted: #141414;
     --ck-muted-foreground: #ededed;
     --ck-primary: #eaeaff;
@@ -320,8 +338,6 @@
     --ck-positive-foreground: #baf5c9;
     --ck-destructive: #1a0a0a;
     --ck-destructive-foreground: #ffc9c9;
-    --ck-gradient-from: #eaeaff;
-    --ck-gradient-to: #eaeaff;
     --ck-border: #ffffff;
     --ck-input: #ffffff;
     --ck-ring: #eaeaff;
@@ -334,6 +350,8 @@
   --ck-foreground: #ffffff;
   --ck-card: #0a0a0c;
   --ck-card-foreground: #ffffff;
+  --ck-raised: #1c1c1e;
+  --ck-raised-foreground: #ffffff;
   --ck-muted: #141414;
   --ck-muted-foreground: #ededed;
   --ck-primary: #eaeaff;
@@ -348,8 +366,6 @@
   --ck-positive-foreground: #baf5c9;
   --ck-destructive: #1a0a0a;
   --ck-destructive-foreground: #ffc9c9;
-  --ck-gradient-from: #eaeaff;
-  --ck-gradient-to: #eaeaff;
   --ck-border: #ffffff;
   --ck-input: #ffffff;
   --ck-ring: #eaeaff;
@@ -367,6 +383,8 @@
   --color-foreground: var(--ck-foreground);
   --color-card: var(--ck-card);
   --color-card-foreground: var(--ck-card-foreground);
+  --color-raised: var(--ck-raised);
+  --color-raised-foreground: var(--ck-raised-foreground);
   --color-muted: var(--ck-muted);
   --color-muted-foreground: var(--ck-muted-foreground);
   --color-primary: var(--ck-primary);
@@ -390,6 +408,7 @@
   --color-ring: var(--ck-ring);
 
   --shadow-lift: var(--ck-shadow-lift);
+  --shadow-rest: var(--ck-shadow-rest);
 
   --radius-sm: var(--ck-radius-sm);
   --radius-md: var(--ck-radius-md);
@@ -425,7 +444,7 @@
 
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
-  --font-sans: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ===========================================================================
@@ -541,6 +560,24 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Reading text is set in Inter Tight; the interface stays in IBM Plex Mono.
+   In the base layer, so a `font-mono` or `font-display` utility still wins
+   (unlayered rules beat every layer). */
+@layer base {
+  :where(main p, main li, main blockquote, main figcaption) {
+    font-family: var(--font-sans);
+  }
+
+  /* Navigation, buttons, and lists marked `data-interface` (spec rows, token
+     values, timelines) keep the interface face. Not zero specificity, so this
+     beats the prose rule and preflight's `font: inherit` on buttons. */
+  main nav li,
+  main [data-interface] :is(li, p),
+  main button {
+    font-family: var(--font-mono);
+  }
+}
+
 /* Visible focus is non-negotiable. Never set outline:none without an equally
    visible replacement. --ck-ring clears 3:1 against the background in every
    theme; the offset keeps it legible on top of a filled control. */
@@ -551,8 +588,8 @@ body {
 }
 
 ::selection {
-  background-color: var(--ck-primary);
-  color: var(--ck-primary-foreground);
+  background-color: var(--ck-accent);
+  color: var(--ck-accent-foreground);
 }
 
 /* ===========================================================================
@@ -833,6 +870,145 @@ body {
     var(--ck-duration-base) var(--ck-ease) var(--ck-duration-fast) both
       ck-reveal-fade,
     var(--ck-duration-slow) var(--ck-ease) both ck-reveal-slide;
+}
+
+/* --- underline draw ------------------------------------------------------ */
+
+/* One of the site's four moves. A 2px primary line draws in from the left on
+   hover and focus, and leaves toward the right when the pointer does, so it
+   reads as a sweep rather than a blink: the line's anchor flips sides between
+   the two states, so growing and shrinking happen from opposite ends.
+
+   Drawn with background-size rather than a pseudo-element, so it follows the
+   text across a line break. It is a solid line, not a gradient: the gradient
+   syntax is only how CSS paints a solid line that can grow.
+
+   `.ck-link` has no line at rest (navigation, list titles). `.ck-link-rest`
+   keeps a thin resting underline in the control-boundary color, for links
+   inside prose, which must be told apart from text by more than color. */
+.ck-link,
+.ck-link-rest {
+  background-image: linear-gradient(var(--ck-primary), var(--ck-primary));
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0% 2px;
+  padding-bottom: 2px;
+  text-decoration: none;
+  transition: background-size var(--ck-duration-base) var(--ck-ease);
+}
+
+.ck-link-rest {
+  background-image:
+    linear-gradient(var(--ck-primary), var(--ck-primary)),
+    linear-gradient(var(--ck-input), var(--ck-input));
+  background-size:
+    0% 2px,
+    100% 1px;
+}
+
+:where(a, button):hover > .ck-link,
+:where(a, button):focus-visible > .ck-link,
+.group:hover .ck-link,
+.group:focus-within .ck-link,
+a.ck-link:hover,
+a.ck-link:focus-visible {
+  background-position: 0% 100%;
+  background-size: 100% 2px;
+}
+
+:where(a):hover > .ck-link-rest,
+:where(a):focus-visible > .ck-link-rest,
+a.group:hover .ck-link-rest,
+a.group:focus-visible .ck-link-rest,
+a.ck-link-rest:hover,
+a.ck-link-rest:focus-visible {
+  background-position:
+    0% 100%,
+    0% 100%;
+  background-size:
+    100% 2px,
+    100% 1px;
+}
+
+/* Forced colors drop gradient backgrounds, which would take every drawn line
+   with them. Fall back to a plain underline: always on links in prose, on
+   hover for the rest. */
+@media (forced-colors: active) {
+  .ck-link,
+  .ck-link-rest {
+    background-image: none;
+  }
+
+  .ck-link-rest,
+  :where(a, button):hover > .ck-link,
+  :where(a, button):focus-visible > .ck-link,
+  .group:hover .ck-link,
+  .group:focus-within .ck-link,
+  a.ck-link:hover,
+  a.ck-link:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+/* --- page transitions ---------------------------------------------------- */
+
+/* Between pages the header holds still and the content changes under it: the
+   old page fades and sinks a little, quickly, and the new one rises into place
+   once it has gone. Back navigation runs the same motion reversed, so
+   direction means something: forward rises from below, back settles from
+   above. A link opts in with `transitionTypes`; anything untyped (the
+   browser's own back button) gets the plain fade-and-rise. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@keyframes ck-page-rise {
+  from {
+    transform: translateY(var(--ck-page-offset, 0.5rem));
+  }
+}
+
+::view-transition-old(.page-forward),
+::view-transition-old(.page-back) {
+  animation: var(--ck-duration-fast) var(--ck-ease) both ck-reveal-fade reverse;
+}
+
+::view-transition-new(.page-forward) {
+  --ck-page-offset: 0.5rem;
+  animation:
+    var(--ck-duration-base) var(--ck-ease) var(--ck-duration-fast) both
+      ck-reveal-fade,
+    var(--ck-duration-base) var(--ck-ease) var(--ck-duration-fast) both
+      ck-page-rise;
+}
+
+::view-transition-new(.page-back) {
+  --ck-page-offset: -0.5rem;
+  animation:
+    var(--ck-duration-base) var(--ck-ease) var(--ck-duration-fast) both
+      ck-reveal-fade,
+    var(--ck-duration-base) var(--ck-ease) var(--ck-duration-fast) both
+      ck-page-rise;
+}
+
+/* The medal on a case study card becomes the medal on its page. The browser
+   moves and scales it; this only sets the pace to the site's own. */
+::view-transition-group(.morph) {
+  animation-duration: var(--ck-duration-base);
+  animation-timing-function: var(--ck-ease);
 }
 
 @media (prefers-reduced-motion: reduce) {

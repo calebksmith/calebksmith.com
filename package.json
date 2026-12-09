@@ -46,7 +46,7 @@
   "devDependencies": {
     "@lhci/cli": "^0.16.1",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^25.9.12",
+    "@types/node": "^26.6.11",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dotenv": "^18.0.10",

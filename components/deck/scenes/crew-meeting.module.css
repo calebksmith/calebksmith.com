@@ -1,0 +1,381 @@
+.crew {
+  justify-content: flex-end;
+}
+
+.tablet {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  flex: none;
+  width: min(100cqw, 112cqh);
+  height: min(57cqh, 62cqw);
+  overflow: hidden;
+  border: clamp(0.5rem, 1.5cqw, 1rem) solid var(--ck-device);
+  border-radius: clamp(1rem, 3cqw, 2rem);
+  box-shadow:
+    0 0 0 1px var(--ck-device-metal),
+    0 2cqmin 5cqmin color-mix(in srgb, var(--ck-shade) 20%, transparent);
+  font-size: clamp(0.6875rem, min(1.85cqw, 2.35cqh), 1.25rem);
+  line-height: 1.35;
+}
+
+.board {
+  padding: 1.3em;
+  border-right: 1px solid var(--ck-border);
+}
+
+.board b {
+  display: block;
+  margin-bottom: 0.6em;
+  font-size: 1.1em;
+}
+
+.board p {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7em;
+  padding: 0.7em 0;
+  border-top: 1px solid var(--ck-border);
+}
+
+/* Checked off: a tint inside the row's own lines. */
+.board p::before {
+  content: "";
+  position: absolute;
+  inset: 0.2em -0.5em;
+  border-radius: 0.5em;
+  background: var(--ck-accent);
+  opacity: 0;
+  transition: opacity var(--ck-duration-base) var(--ck-ease);
+}
+
+.board p > * {
+  position: relative;
+}
+
+.board small {
+  display: block;
+  color: var(--ck-muted-foreground);
+  font-size: 0.9em;
+}
+
+.board i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  border: var(--ck-control-edge) solid var(--ck-input);
+  border-radius: 0.35em;
+  color: transparent;
+}
+
+.board i svg {
+  width: 80%;
+  height: 80%;
+  stroke-width: 3;
+}
+
+.board [data-done]::before {
+  opacity: 1;
+}
+
+.board [data-done] i {
+  border-color: var(--ck-primary);
+  background: var(--ck-primary);
+  color: var(--ck-primary-foreground);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1.3em;
+}
+
+.group b {
+  font-size: 1.1em;
+}
+
+.count {
+  margin-top: 0.15em;
+  color: var(--ck-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.clip {
+  flex: 1;
+  margin-top: 0.6em;
+}
+
+/* --- The crew. Below the tablet, never in front of it. ---------------------- */
+
+.people {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  height: min(38cqh, 34cqw);
+  margin-top: 3cqh;
+}
+
+.people > span {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 152 / 270;
+}
+
+.people svg:not(.earned svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 100%;
+  scale: var(--height);
+}
+
+.earned {
+  position: absolute;
+  left: 50%;
+  top: calc((1 - var(--height) * 0.955) * 100%);
+  width: clamp(1.125rem, 3.2cqw, 1.75rem);
+  height: auto;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  box-shadow:
+    0 0 0 2.5px var(--ck-screen),
+    0 0.3em 0.9em color-mix(in srgb, var(--ck-shade) 40%, transparent);
+}
+
+.joint > path {
+  stroke: var(--shirt);
+}
+
+:is(.leftLeg, .rightLeg, .leftLegBend, .rightLegBend) > path {
+  stroke: var(--pants);
+}
+
+.joint > .shoe {
+  stroke: var(--boot);
+  stroke-width: 13;
+}
+
+.joint > .vest {
+  fill: var(--gear);
+  stroke: none;
+}
+
+.joint > .collar {
+  fill: var(--shirt);
+  stroke: var(--shirt);
+  stroke-width: 3;
+}
+
+.joint > .stripes {
+  stroke: var(--stripe);
+  stroke-width: 4;
+}
+
+.skin {
+  fill: var(--skin);
+}
+
+.joint > .hair {
+  fill: var(--locks);
+  stroke: none;
+}
+
+.joint > .tail {
+  stroke: var(--locks);
+  stroke-width: 8;
+}
+
+.joint > .hat {
+  fill: var(--gear);
+  stroke: none;
+}
+
+.joint > .ridge {
+  stroke: var(--ridge);
+  stroke-width: 6;
+}
+
+.joint > .brim {
+  stroke: var(--brim);
+  stroke-width: 5.5;
+}
+
+.shadow {
+  fill: color-mix(in srgb, var(--ck-shade) 14%, transparent);
+}
+
+/* --- Poses, one for each move ------------------------------------------------- */
+
+.joint,
+.body {
+  transition:
+    rotate 620ms var(--ck-ease-move) var(--late),
+    translate 620ms var(--ck-ease-move) var(--late);
+}
+
+.body {
+  translate: var(--x, 0) var(--y, 0);
+}
+
+.torso {
+  rotate: var(--torso, 0deg);
+}
+.head {
+  rotate: var(--head, 0deg);
+}
+.leftArm {
+  rotate: var(--left-arm, 9deg);
+}
+.leftArmBend {
+  rotate: var(--left-elbow, 0deg);
+}
+.rightArm {
+  rotate: var(--right-arm, -9deg);
+}
+.rightArmBend {
+  rotate: var(--right-elbow, 0deg);
+}
+.leftLeg {
+  rotate: var(--left-leg, 2deg);
+}
+.rightLeg {
+  rotate: var(--right-leg, -2deg);
+}
+.rightLegBend {
+  rotate: var(--right-knee, 0deg);
+}
+
+/* Side stretch */
+.crew[data-move="0"] {
+  --torso: -27deg;
+  --head: -8deg;
+  --left-arm: 20deg;
+  --right-arm: -168deg;
+  --right-elbow: -30deg;
+  --left-leg: 17deg;
+  --right-leg: -17deg;
+  --y: 4px;
+}
+
+/* The other side */
+.crew[data-move="1"] {
+  --torso: 27deg;
+  --head: 8deg;
+  --right-arm: -20deg;
+  --left-arm: 168deg;
+  --left-elbow: 30deg;
+  --left-leg: 17deg;
+  --right-leg: -17deg;
+  --y: 4px;
+}
+
+/* Overhead reach */
+.crew[data-move="2"] {
+  --left-arm: 158deg;
+  --left-elbow: 42deg;
+  --right-arm: -158deg;
+  --right-elbow: -42deg;
+  --left-leg: 6deg;
+  --right-leg: -6deg;
+}
+
+/* Arm circles: once around from the reach */
+.crew[data-move="3"] {
+  --left-arm: 488deg;
+  --left-elbow: 8deg;
+  --right-arm: -488deg;
+  --right-elbow: -8deg;
+  --left-leg: 6deg;
+  --right-leg: -6deg;
+}
+
+.crew[data-move="3"] :is(.leftArm, .rightArm) {
+  transition-duration: 1050ms;
+}
+
+/* Lunge */
+.crew[data-move="4"] {
+  --x: 12px;
+  --y: 33px;
+  --torso: 5deg;
+  --left-arm: 330deg;
+  --left-elbow: -22deg;
+  --right-arm: -385deg;
+  --right-elbow: -10deg;
+  --left-leg: 50.7deg;
+  --right-leg: -75deg;
+  --right-knee: 75deg;
+}
+
+/* Done, hands on hips */
+.crew[data-move="5"] {
+  --left-arm: 400deg;
+  --left-elbow: -88deg;
+  --right-arm: -400deg;
+  --right-elbow: 88deg;
+  --left-leg: 5deg;
+  --right-leg: -5deg;
+}
+
+.crew[data-move="-1"] :is(.joint, .body) {
+  transition: none;
+}
+
+/* Without motion, or on the page, only the finished picture shows. */
+
+@container (max-width: 34rem) {
+  .tablet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    width: 100%;
+    height: 60cqh;
+    font-size: 0.78rem;
+  }
+
+  .board {
+    padding: 0.6em 1em 0.5em;
+    border: 0;
+    border-bottom: 1px solid var(--ck-border);
+  }
+
+  .board > b,
+  .board p:nth-of-type(n + 2),
+  .group > :is(b, .count) {
+    display: none;
+  }
+
+  .board p {
+    padding: 0.2em 0;
+    border: 0;
+  }
+
+  .group {
+    padding: 0.6em 1em 1em;
+  }
+
+  .clip {
+    margin: 0;
+  }
+
+  .people {
+    height: min(36cqh, 36cqw);
+  }
+}
+
+/* A short phone: the video and the crew following it. */
+@container (max-width: 34rem) and (max-height: 18rem) {
+  .board {
+    display: none;
+  }
+
+  .tablet {
+    grid-template-rows: minmax(0, 1fr);
+  }
+}

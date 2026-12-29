@@ -1,0 +1,116 @@
+.brief {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2cqw, 2rem);
+  height: 100%;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--ck-border);
+  border-radius: var(--ck-radius-panel);
+  background: var(--ck-card);
+  color: var(--ck-card-foreground);
+  box-shadow: 0 1cqmin 3cqmin
+    color-mix(in srgb, var(--ck-shade) 12%, transparent);
+  transition:
+    translate var(--ck-duration-base) var(--ck-ease),
+    box-shadow var(--ck-duration-base) var(--ck-ease);
+}
+
+.card:hover {
+  box-shadow: 0 2cqmin 5cqmin
+    color-mix(in srgb, var(--ck-shade) 20%, transparent);
+  translate: 0 -0.3rem;
+}
+
+.card:active {
+  translate: 0;
+}
+
+.card:has(button:focus-visible) {
+  outline: 3px solid var(--ck-ring);
+  outline-offset: 3px;
+}
+
+/* The one "Pick for me" chose. */
+.card[data-taken] {
+  box-shadow:
+    0 0 0 4px var(--ck-primary),
+    0 2cqmin 5cqmin color-mix(in srgb, var(--ck-shade) 20%, transparent);
+  translate: 0 -0.3rem;
+}
+
+.picture {
+  --ck-muted-foreground: var(--ck-sky-muted-foreground);
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  padding: 4%;
+  background: var(--ck-sky-clear);
+  color: var(--ck-sky-foreground);
+  font-size: clamp(0.5rem, min(1.17cqw, 2.9cqh), 1.125rem);
+}
+
+.name {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  min-height: clamp(4.375rem, 19cqh, 7.5rem);
+  padding: 0.75rem clamp(0.875rem, 1.6cqw, 1.625rem);
+}
+
+.name button {
+  font-family: inherit;
+  font-size: clamp(1.0625rem, min(1.9cqw, 4.7cqh), 1.875rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-align: left;
+  outline: none;
+}
+
+/* The whole card is the button. */
+.name button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+@container (max-width: 34rem) {
+  .brief {
+    grid-template: repeat(3, minmax(0, 1fr)) / minmax(0, 1fr);
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+  }
+
+  .picture {
+    font-size: min(0.36rem, 1.5cqh);
+  }
+
+  .name {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    min-height: 0;
+  }
+
+  .shipped {
+    justify-self: start;
+  }
+}
+
+@container (max-height: 22rem) and (min-width: 40rem) {
+  .picture {
+    font-size: 2.7cqh;
+  }
+}

@@ -1,6 +1,11 @@
 # 0003 — Auth.js with GitHub OAuth and database sessions
 
-**Status:** accepted · **Date:** 2026-08-10
+**Status:** retired 2026-12-22 · **Date:** 2026-08-10
+
+> **Retired.** Sign-in existed for the admin area, and the admin area existed
+> for cover letters (ADR 0005). Letters go out as PDFs instead, so all three
+> were removed. The tables may still be in the live database. Nothing reads them,
+> and dropping them is a separate step, after a look at what they hold.
 
 ## Context
 

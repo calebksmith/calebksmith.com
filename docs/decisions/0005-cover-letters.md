@@ -1,7 +1,11 @@
 # 0005 — Cover letters, shared by capability URL
 
-**Status:** accepted · **Date:** 2026-08-12
+**Status:** retired 2026-12-22 · **Date:** 2026-08-12
 **Supersedes:** 0005 — Tailored CVs, which solved the wrong problem.
+
+> **Retired.** Letters go out as PDFs with the application, so the pages, the
+> admin area and sign-in (ADR 0003) were removed. The rules for the view log carried over to the visitor log (ADR
+> 0008).
 
 ## Context
 

@@ -2,8 +2,8 @@
 
 The component library this site is built from.
 
-Built on shadcn/ui's patterns — copied-in source, Radix primitives for behavior,
-`cva` for variants — but every visual value resolves to a `--ck-*` token from
+Built on shadcn/ui's patterns — copied-in source, `cva` for variants, the
+browser's own popover and dialog for behavior — but every visual value resolves to a `--ck-*` token from
 `app/globals.css`. It is not an installed dependency and it is not a theme layer
 over someone else's components. It is this site's own library, in this
 repository, editable in place.

@@ -16,11 +16,16 @@ const twMerge = extendTailwindMerge({
     theme: {
       text: ["label", "label-sm"],
       tracking: ["label"],
-      shadow: ["lift", "rest"],
+      shadow: ["rest", "float", "panel"],
+      radius: ["control", "panel"],
       container: ["measure", "measure-wide", "page"],
       // `h-tap`, `min-h-tap`, `min-w-tap`, `size-tap`: sizes, not spacing
       // tokens, but tailwind-merge sorts sizes by the spacing scale.
       spacing: ["tap"],
+    },
+    classGroups: {
+      // A width, though it reads like a color.
+      "border-w": [{ border: ["control"] }],
     },
   },
 });

@@ -79,7 +79,7 @@ export const en: Resume = {
       sections: [
         {
           heading: "Movement challenges",
-          slug: "challenges",
+          slug: "daily-movement",
           bullets: [
             "Leaderboard and individual target challenges across mobile, web, and desktop.",
             "Daily 5 completions increased 65% among participants.",
@@ -87,7 +87,7 @@ export const en: Resume = {
         },
         {
           heading: "Challenge admin",
-          slug: "challenge-admin",
+          slug: "daily-movement",
           bullets: [
             "A self-serve tool for running challenges: setup, the raffle draw, and every email in the admin’s hands.",
             "Monthly admin users increased 143%, January to September 2026.",
@@ -95,7 +95,7 @@ export const en: Resume = {
         },
         {
           heading: "Login and account creation",
-          slug: "login",
+          slug: "design-system",
           bullets: [
             "One sign-in for web, mobile, and desktop, with multi-factor authentication.",
             "Login and account-access support tickets fell 80%.",
@@ -103,7 +103,7 @@ export const en: Resume = {
         },
         {
           heading: "Design guardrails",
-          slug: "guardrails",
+          slug: "design-system",
           bullets: [
             "One design standard for people and AI agents, checked by the coding agent, on demand, and before every merge.",
             "The team ships a release every sprint, with the same output from a leaner team.",
@@ -140,7 +140,7 @@ export const en: Resume = {
   selectedWork: [
     {
       heading: "Design system",
-      slug: "vimui",
+      slug: "design-system",
       bullets: [
         "Built VimUI and lead its growth: 50+ web components on shared tokens, documented in Storybook, with color and type tokens shared across iOS, Android, and Windows.",
         "Raised reusable component use from about 10% to 80–90% of frontend code, and design token use from 0% to 99%.",
@@ -164,7 +164,7 @@ export const en: Resume = {
     },
     {
       heading: "Web portal rebuild",
-      slug: "platform-rebuild",
+      slug: "design-system",
       bullets: [
         "Rebuilt every page of the live web portal from a legacy codebase onto Next.js, TypeScript, and Tailwind, on VimUI, with Claude Code reading the legacy logic page by page.",
         "Week-1 return went from 74% to 75%, and weekly web users held steady.",
@@ -172,7 +172,7 @@ export const en: Resume = {
     },
     {
       heading: "V-minder",
-      slug: "v-minder",
+      slug: "daily-movement",
       bullets: [
         "A Windows app with movement breaks on a schedule people set themselves.",
         "Its users are 1.3x as likely to complete the Daily 5.",
@@ -180,7 +180,7 @@ export const en: Resume = {
     },
     {
       heading: "Playlists",
-      slug: "playlists",
+      slug: "content-sharing",
       bullets: [
         "Shareable, embeddable video collections, also used by sales to pitch prospects.",
         "Saves grew more than 4x from launch to peak.",

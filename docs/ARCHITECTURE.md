@@ -8,156 +8,109 @@ codebase is held to: [`CLAUDE.md`](../CLAUDE.md).
 
 ---
 
-## Three surfaces
-
-| Surface          | Audience                    | Requirement                           |
-| ---------------- | --------------------------- | ------------------------------------- |
-| Public portfolio | Anyone                      | Fast, static, indexable               |
-| Admin            | Me                          | Authenticated, write-heavy            |
-| Cover letters    | One hiring manager, by link | Private, unguessable, one per opening |
-
-The third one shaped most of what follows.
-
 ## Shape
 
 ```
-Visitor       Hiring mgr (link)      Me (admin)
-   │                   │                   │
-[lang]         /letter/[token]        (letters)/admin
-static           per request,          gated per route
-                   noindex                 │
-   │                   │            requireAdmin()
-   └───────────────────┴───────────────────┘
-                       ↓
-              lib/repositories/
-        every query lives here — nothing
-        above writes SQL, nothing below
-             knows what a route is
-                       ↓
-         Neon Postgres  ·  GitHub OAuth
+Visitor                              Someone with an access link
+   │                                             │
+   │                                    /access/[token] sets a cookie
+   │                                             │
+[lang]: every page is static HTML                │
+   /                 the map                     │
+   /work/[slug]      a case study as slides ─────┤ the same page, with a
+   /about            résumé                      │ "See the real screen" button
+   /style-guide      tokens and components       │
+   │                                             ↓
+   │                                   /api/media/[...path]
+   ↓                                   checks the token, then reads
+/api/view                              the private Blob store
+one row per page view → lib/repositories/ → Neon Postgres
 ```
+
+Nothing a visitor sees depends on the database. If it's down, a visit goes
+uncounted.
 
 ## Decisions
 
-**Server Components by default.** Nearly every page is a read of content the
-visitor didn't personalize, so pages render on the server. Client components go
-at the leaf, only where an interaction needs one: the hero that types its
-answers, the header's controls, the inspector.
+**Server Components by default.** Pages are read, not personalized, so they're
+rendered when the site is built. Client components go where an interaction
+needs one: the map, the slides, the header's settings, the inspector. Both big
+ones render complete HTML on the server first, and only then wake up.
+
+**A picture first, then 3D.** The homepage works as HTML and a still picture.
+The 3D map is a separate download that starts after the page has finished, and
+only on a device that can draw it. [ADR 0011](./decisions/0011-map-and-decks.md)
+has the limits it's held to and what happens on a slow phone.
+
+**three.js, used directly.** React Three Fiber would let the scene be written as
+components. The scene is built once and then mostly merged into a few large
+pieces, so there'd be little left for React to manage, and it would add to the
+download. The scene is plain TypeScript in `components/map/scene/`, behind a
+small interface (`stage.ts`) that the React side talks to.
+
+**One source for a case study.** The interactive version and the readable one
+are the same HTML with a different stylesheet. Two versions would drift, and
+the one nobody opens would be the one that's wrong.
 
 **Tailwind v4, configured in CSS.** Tokens and the utility namespace sit in one
-file, twelve lines apart, so they can't drift. Every color, radius, and duration
-resolves to a token — a hex value in a component is a reviewable error. Dark
-mode is defined per token, not retrofitted. Focus rings always visible.
-Animations no-op under `prefers-reduced-motion`.
+file, so they can't drift. Every color, radius, and duration resolves to a
+token. Dark mode is defined per token. The map and the slides use CSS modules
+instead, because they're sized in container units and state queries that read
+badly as a string of classes. A test holds those files to the same tokens.
 
 **A component library I own, not one I installed.** cksUI lives in this repo,
-built on shadcn/ui's patterns — copied-in source, Radix for behavior — with
-every visual value rewritten onto the `--ck-*` pairs. shadcn isn't a library you
-install; it's source you copy in and own, which is what makes it compatible with
-the constraint that I build the UI here. Radix stays a justified dependency: it
-handles focus management, keyboard interaction, and ARIA, where a subtle mistake
-is invisible until it reaches someone using a screen reader.
+built on shadcn/ui's patterns, with every visual value rewritten onto the
+`--ck-*` pairs. shadcn isn't a library you install. It's source you copy in and
+own, which is what makes it compatible with building the UI here.
 
 `/style-guide` documents it by importing the real components and rendering them
 live, with every measured value read off the running page. A broken component
-breaks visibly there, and documentation that keeps its own copy of the values is
-documentation that can lie.
+breaks visibly there.
 
-**Neon over Supabase.** Supabase's real advantage is Auth + row-level security,
-unused here since auth is Auth.js. And free-tier Supabase pauses after ~a week
-idle — the worst possible failure for a hiring manager opening a letter three
-days late. Gave up: a table-editing UI and file storage.
+**Neon over Supabase.** Supabase's real advantage is auth and row-level
+security, and this site has no accounts. Free-tier Supabase also pauses after
+about a week idle. Gave up: a table-editing UI and file storage.
 
 **Drizzle over Prisma.** Lighter runtime, no codegen in the deploy path,
-migrations as plain SQL committed and reviewable. Postgres doesn't index foreign
-keys automatically, so the first migration adds them explicitly.
+migrations as plain SQL committed and reviewable. One file knows the database is
+Neon. Switching is that file plus a driver swap.
 
-One file knows the database is Neon. Switching is that file plus a driver swap.
+**The link is the credential.** Real screens from Vimocity's app are shown to
+people I've sent a personal link. The link is a signed token with a name and an
+expiry, so there's no account to make and nothing to look up. Anyone holding it
+can use it, which is why links run out after 30 days and each one can be
+revoked. The server checks the token on every image, and a refusal looks the
+same as a missing file.
 
-**OAuth, where a password would have done.** For one user, a hashed password in
-an env var would be adequate security in eighty lines. I chose OAuth because
-OIDC is how modern auth actually works and every enterprise SSO product is the
-same flow with a different issuer — I wanted to build it, not read about it.
-Auth.js over Clerk because Clerk's value proposition is hiding the mechanics.
+**A visitor log, minimal on purpose.** "Did they open it" is useful, but the
+visitor is often someone in a hiring process who consented to nothing. No
+cookies, no fingerprinting, no third-party analytics. A daily salted hash
+instead of an IP, and the location Vercel's edge already infers. It's read from
+the terminal with `npm run analytics:report`, never from a page on the site
+(ADR 0008).
 
-**Database sessions over JWTs.** Every leg of the authorization-code exchange
-leaves an inspectable row, and deleting a session row ends the session
-immediately — a signed JWT stays valid until it expires no matter what you
-delete. Costs one read per authenticated request.
+## Taken out
 
-> Authentication is not authorization. GitHub will prove the identity of any of
-> its users; it has no opinion on who may edit my portfolio.
-
-A sign-in callback checks the login against an allowlist, so an unauthorized
-account never gets a session. No proxy-level guard: Next's docs say that layer
-suits optimistic checks and real authorization belongs next to the data, so
-every admin route calls the guard itself.
-
-**Deleting six tables when the requirement changed.** The database was built for
-"tailored CVs" — a CV assembled per opening from reusable parts. That was a
-misreading of the requirement, and it survived long enough to become a schema:
-positions, achievement bullets, skills, tags, and case studies, all joined per
-opening with overrides.
-
-The actual need was cover letters. A CV is a document assembled from parts; a
-letter is prose addressed to one reader. There is nothing to select and reorder,
-so all of that machinery was elaborate infrastructure around a `text` column.
-
-So six tables were deleted rather than migrated. Case studies are files (ADR 0004) and the résumé is structured data, so none of them had a reader left.
-Unused schema is a claim about the future that has to be maintained and
-explained. Sixteen tables became seven.
-
-> The most useful thing I did to this database was take most of it out.
-
-**The URL is the credential.** No login, because asking a hiring manager to
-register to read a cover letter is a good way to not have it read. The boundary
-is token entropy: 32 bytes from a CSPRNG, generated in the repository layer,
-never accepted as an argument.
-
-Accepted honestly: anyone with the link can read and forward it. It's a letter
-written to be handed to someone I have never met, so exposure is bounded by what
-it already is. It is also HTML only — a downloadable copy would be a second
-artifact of the same content, stale the moment a sentence changes. Mitigations:
-revoke, rotate, expire, `noindex`, and an **identical 404** for revoked,
-expired, draft, and nonexistent alike, so a recipient can't learn a link was
-turned off or that a company was ever written to.
-
-**View logging, minimal on purpose.** "Did they open it" is useful, but the
-visitor is a counterparty in a hiring process who consented to nothing. No
-cookies, no fingerprinting, no third-party analytics. IP stored only as a salted
-hash; rotating the salt severs the link to everything logged. Hashing an IP
-isn't strong anonymisation — which is why the salt is secret. The write happens
-after the response is sent and swallows its errors.
-
-The portfolio's own visitor log follows the same rules (ADR 0008): a beacon
-per page, a daily salted hash instead of an IP, the location Vercel's edge
-already infers, and access link opens counted by link id. It is read from the
-terminal with `npm run analytics:report`, never from a page on the site.
+- **Cover letters, sign-in, and an admin area** (ADR 0003 and 0005). Letters go
+  out as PDFs with the application. The code is in the history, and the tables
+  may still be in the live database, unread.
+- **The colophon.** The About page has a short note in its place.
+- **Most of the style guide.** It documented components that left with the old
+  pages.
 
 ## Deliberately not built
 
-Stated explicitly, because unfinished and overlooked look identical from
-outside.
-
-- **Admin editing screens for cover letters** — schema, repositories, and the
-  auth gate exist; each screen is a form wired to a server action.
-- **The inspector overlay** — the toggle, its slot in the header, and the
-  `data-slot` convention every component follows are all in place; what is
-  missing is the overlay and the element walker.
-- **Cache Components** — off until DB-backed routes exist and can be verified
-  against it. The code is already written in the shape it wants.
+- **Cache Components.** Every page is static, so there's nothing to cache by
+  hand (ADR 0001).
+- **A frame rate test.** CI has no graphics chip, so a number from it would be
+  about the test machine. The number of drawing steps is tested instead, and a
+  real phone is the last check.
 
 ## Running it
 
 ```bash
 npm install
-cp .env.example .env.local   # Neon + GitHub OAuth credentials
-npm run db:migrate
 npm run dev
 ```
 
-Verification is three commands; a passing build alone doesn't count:
-
-```bash
-npm run typecheck && npm run lint && npm run build
-```
+The checks, and what each is for, are in the [README](../README.md#checks).

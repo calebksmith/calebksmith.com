@@ -4,16 +4,15 @@ import { fileURLToPath } from "node:url";
 /**
  * Unit tests only, in Node.
  *
- * There is deliberately no jsdom and no component rendering. The components on
- * this site are already checked by things that check them better than a
- * render assertion would: `check:contrast` measures every token pair in every
- * theme, `eslint-plugin-jsx-a11y` runs strict, and Lighthouse scores
- * accessibility at 100. A test asserting that a button renders the word
- * "Submit" would add a maintenance cost and catch nothing those three miss.
+ * There is deliberately no jsdom and no component rendering. Whether a page
+ * works is a question for a browser, and `npm run e2e` asks three of them.
+ * `check:contrast` measures every token pair in every theme, and
+ * `eslint-plugin-jsx-a11y` runs strict.
  *
- * What is tested here is the logic those tools cannot see: colour math,
- * a hand-written frontmatter parser, the content's own integrity, and the
- * class merging every component's overrides depend on.
+ * What is tested here is the logic those tools can't see: color math, a
+ * hand-written frontmatter parser, when the map lowers its quality, the
+ * content's own integrity, and the class merging every component's overrides
+ * depend on.
  */
 export default defineConfig({
   test: {

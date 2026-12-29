@@ -37,6 +37,7 @@ const eslintConfig = defineConfig([
       "ck/no-raw-color": "error",
       "ck/no-arbitrary-px": "error",
       "ck/paired-surface": "error",
+      "ck/transition-names-movement": "error",
       "no-console": "error",
     },
   },

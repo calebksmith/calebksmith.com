@@ -68,3 +68,7 @@ layout in `app/(letters)`. A letter is written for one reader in one language.
 - `next-mdx-remote` blocks JavaScript expressions in MDX by default. Content
   committed to the repo opts out (`trusted`) so the colophon can pass arrays as
   props; cover letters from the database keep the default.
+
+**Amended 2026-12-22:** the colophon became a short note on the About page, so
+`src/content/pages/` is gone. So is the letters system, and with it the second
+root layout. Every page is under `app/[lang]`.

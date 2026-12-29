@@ -7,6 +7,9 @@
 > deletion of six tables. The database and ORM choices here still stand; only
 > what is stored in them changed.
 
+> **Amended 2026-12-22.** Cover letters and sign-in were removed (ADR 0003 and
+> 0005). What the database holds now is the visitor log (ADR 0008).
+
 ## Context
 
 The site needs durable, relational, runtime-writable data: case studies, job

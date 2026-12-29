@@ -32,17 +32,70 @@ export const PAIRS = [
   // unreadable exactly when someone is trying to read it.
   ["primary-hover", "primary-foreground"],
   ["accent-hover", "accent-foreground"],
-  // Verdict surfaces on the colophon. Gated like any other pair — a green that
-  // reads as "good" is worth nothing if the text on it cannot be read, and the
-  // Chosen/Rejected labels stay precisely because colour is never the only
-  // signal.
-  // The mark's own pair. A logo is exempt from WCAG, but a mark whose letters
-  // stop reading on its own tile is a broken mark regardless of what the spec
-  // requires — and this is the one asset that appears on every page.
-  ["mark-ground", "mark-ink"],
-  ["positive", "positive-foreground"],
-  ["destructive", "destructive-foreground"],
+  // What powers the pipeline, in the colors those things have on the map.
+  ["tool-system", "tool-foreground"],
+  ["tool-between", "tool-foreground"],
+  ["tool-agents", "tool-foreground"],
+  // The people in the case studies: a shade each, one dark text for all five.
+  ["person-field", "person-foreground"],
+  ["person-lead", "person-foreground"],
+  ["person-desk", "person-foreground"],
+  ["person-admin", "person-foreground"],
+  ["person-safety", "person-foreground"],
+  // An interactive case study's sky, at the top and at the horizon: its text
+  // sits anywhere between the two.
+  ["sky-dawn", "sky-foreground"],
+  ["sky-dawn", "sky-muted-foreground"],
+  ["sky-dawn-low", "sky-foreground"],
+  ["sky-dawn-low", "sky-muted-foreground"],
+  ["sky-morning", "sky-foreground"],
+  ["sky-morning", "sky-muted-foreground"],
+  ["sky-morning-low", "sky-foreground"],
+  ["sky-morning-low", "sky-muted-foreground"],
+  ["sky-noon", "sky-foreground"],
+  ["sky-noon", "sky-muted-foreground"],
+  ["sky-noon-low", "sky-foreground"],
+  ["sky-noon-low", "sky-muted-foreground"],
+  ["sky-dusk", "sky-foreground"],
+  ["sky-dusk", "sky-muted-foreground"],
+  ["sky-dusk-low", "sky-foreground"],
+  ["sky-dusk-low", "sky-muted-foreground"],
+  ["sky-clear", "sky-foreground"],
+  ["sky-clear", "sky-muted-foreground"],
+  ["sky-clear-low", "sky-foreground"],
+  ["sky-clear-low", "sky-muted-foreground"],
+  ["sky-plain", "sky-foreground"],
+  ["sky-plain", "sky-muted-foreground"],
+  ["sky-plain-low", "sky-foreground"],
+  ["sky-plain-low", "sky-muted-foreground"],
+  ["sun", "sky-foreground"],
+  ["sun", "sky-muted-foreground"],
+  ["sky-night", "sky-night-foreground"],
+  ["sky-night-low", "sky-night-foreground"],
+  // The product's own screens, redrawn. Same in every mode. Inside a screen
+  // the page's tokens are remapped to these (parts.module.css), so a button or
+  // a card drawn there is measured here too.
+  ["screen", "screen-foreground"],
+  ["screen", "screen-muted-foreground"],
+  ["screen", "screen-primary"],
+  ["screen", "screen-input"],
+  ["screen-muted", "screen-foreground"],
+  ["screen-muted", "screen-muted-foreground"],
+  ["screen-primary", "screen-primary-foreground"],
+  ["screen-accent", "screen-foreground"],
+  ["screen-accent", "screen-muted-foreground"],
+  ["screen-accent", "screen-accent-foreground"],
+  ["screen-positive", "screen-positive-foreground"],
+  ["screen-negative", "screen-negative-foreground"],
+  ["screen-warning", "screen-warning-foreground"],
+  ["screen-accent-foreground", "screen"],
+  ["screen-negative-foreground", "screen"],
+  // The controls drawn on a dark video frame.
+  ["device", "screen-primary-foreground"],
   ["background", "muted-foreground"],
+  // The accent as text on the page: links, eyebrows, and the current item.
+  ["background", "primary"],
+  ["muted", "primary"],
   ["background", "input"],
   ["background", "ring"],
   ["background", "border"],
@@ -61,14 +114,17 @@ export const PAIRS = [
   // assumed, without a token that exists only to be paired.
   ["card", "foreground"],
 
-  // The current item in a list of links — the section index, the header's
-  // menus — and inline code. Muted fill, full-strength text: the emphasis is
+  // The current item in the style guide's section index, and inline code. Muted fill, full-strength text: the emphasis is
   // the point, so it is measured rather than swapped for the muted foreground.
   ["muted", "foreground"],
+];
 
-  // Diagrams sit on the figure's card surface and draw their verdicts in the
-  // verdict foregrounds directly — the code that reaches the other device, the
-  // link that doesn't. Text, so it is held to AA like any other text.
-  ["card", "positive-foreground"],
-  ["card", "destructive-foreground"],
+/**
+ * Text on glass: a see-through surface over the map, which is always moving.
+ * Each is measured on the pane over pure black and pure white, the darkest and
+ * lightest things that could pass behind it.
+ */
+export const GLASS_PAIRS = [
+  ["glass", "glass-foreground"],
+  ["glass-hover", "glass-foreground"],
 ];

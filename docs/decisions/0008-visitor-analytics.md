@@ -55,3 +55,7 @@ The site has no page that shows the numbers.
   open. A page view carrying the link's id is the stronger sign a person
   arrived.
 - My own visits count too. Filtering them out isn't worth building yet.
+
+**Amended 2026-12-22:** `lib/flags.ts` went with the cover letters. The visitor
+log is on wherever `DATABASE_URL` is set. Moving between slides isn't a page
+view, so a case study counts once however far someone gets.

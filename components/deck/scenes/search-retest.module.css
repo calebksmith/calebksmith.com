@@ -1,0 +1,314 @@
+.retest {
+  font-size: clamp(0.75rem, min(1.45cqw, 3.4cqh), 1.1875rem);
+}
+
+.title {
+  padding: 1.1em 1.1em 0;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.search {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0.8em 1.1em 0;
+}
+
+.search > :first-child > div {
+  display: flex;
+  align-items: center;
+}
+
+.search > :first-child i {
+  width: 2px;
+  height: 1.3em;
+  margin: 0 1px;
+  background: var(--ck-primary);
+}
+
+.hint {
+  color: var(--ck-muted-foreground);
+}
+
+.kinds,
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 0.8em;
+}
+
+.kinds button {
+  min-height: var(--ck-tap);
+  padding: 0 0.875rem;
+  border: var(--ck-control-edge) solid var(--ck-input);
+  border-radius: var(--ck-radius-control);
+  background: var(--ck-card);
+  font-family: inherit;
+  font-size: max(1em, 0.875rem);
+  font-weight: 600;
+  transition:
+    background-color var(--ck-duration-fast) var(--ck-ease),
+    border-color var(--ck-duration-fast) var(--ck-ease);
+}
+
+.kinds button:hover {
+  border-color: var(--ck-foreground);
+  background: var(--ck-accent);
+}
+
+.kinds [aria-pressed="true"] {
+  border-color: var(--ck-primary);
+  background: var(--ck-accent);
+  color: var(--ck-accent-foreground);
+}
+
+.kinds [data-stuck] {
+  border-color: var(--ck-screen-negative-foreground);
+  background: var(--ck-screen-negative);
+  color: var(--ck-screen-negative-foreground);
+  animation: nag var(--ck-duration-slow) var(--ck-ease) 2;
+}
+
+@keyframes nag {
+  50% {
+    scale: 1.08;
+  }
+}
+
+.filters {
+  min-height: 2rem;
+}
+
+.filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2rem;
+  padding: 0 0.8em;
+  border-radius: var(--ck-radius-lg);
+  background: var(--ck-screen-muted);
+  font-family: inherit;
+  font-size: max(1em, 0.8125rem);
+  font-weight: 500;
+}
+
+.filters button:hover {
+  background: var(--ck-accent);
+  color: var(--ck-accent-foreground);
+}
+
+.filters svg {
+  width: 0.9em;
+  height: 0.9em;
+  stroke-width: 2.4;
+}
+
+@media (pointer: coarse) {
+  .filters button {
+    min-height: var(--ck-tap);
+  }
+}
+
+.found {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0.9em;
+  min-height: 0;
+  max-height: 13em;
+  margin-top: 0.7em;
+}
+
+.found li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  min-height: 0;
+  font-weight: 600;
+  line-height: 1.25;
+  animation: turn-up var(--ck-duration-moderate) var(--ck-ease) backwards;
+}
+
+.found li:nth-child(2) {
+  animation-delay: 110ms;
+}
+
+.found li:nth-child(3) {
+  animation-delay: 220ms;
+}
+
+.found :is(img, .document) {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border-radius: var(--ck-radius-control);
+  object-fit: cover;
+}
+
+.document {
+  display: grid;
+  place-items: center;
+  background: var(--ck-screen-muted);
+  color: var(--ck-muted-foreground);
+}
+
+.document svg {
+  width: 2.6em;
+  height: 2.6em;
+}
+
+.nothing {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  gap: 0.6em;
+  color: var(--ck-muted-foreground);
+  text-align: center;
+}
+
+.nothing b {
+  color: var(--ck-foreground);
+  font-size: 1.35em;
+  letter-spacing: -0.01em;
+  animation: turn-up var(--ck-duration-moderate) var(--ck-ease);
+}
+
+@keyframes turn-up {
+  from {
+    opacity: 0;
+    translate: 0 0.6rem;
+  }
+}
+
+.learned {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 3.4em;
+  margin: 0.8em 1.1em 1.1em;
+  padding: 0.6em 0.9em;
+  border-radius: var(--ck-radius-control);
+  background: var(--ck-screen-positive);
+  color: var(--ck-screen-positive-foreground);
+  font-weight: 600;
+  opacity: 0;
+  translate: 0 0.625rem;
+  transition:
+    opacity var(--ck-duration-moderate) var(--ck-ease),
+    translate var(--ck-duration-moderate) var(--ck-ease);
+}
+
+.learned[data-tone="tested"] {
+  background: var(--ck-screen-negative);
+  color: var(--ck-screen-negative-foreground);
+}
+
+.learned[data-on] {
+  opacity: 1;
+  translate: 0;
+}
+
+.testers {
+  display: flex;
+  gap: 0.25em;
+}
+
+.testers svg {
+  width: 1.6em;
+  height: 1.6em;
+  padding: 0.3em;
+  border: var(--ck-control-edge) solid currentColor;
+  border-radius: 50%;
+  background: var(--ck-screen);
+  stroke-width: 2.6;
+}
+
+/* On a phone the switch above already names the version. */
+@container (max-width: 34rem) {
+  .title {
+    display: none;
+  }
+
+  .search {
+    padding-top: 1.1em;
+  }
+
+  .found {
+    max-height: 15em;
+  }
+
+  /* A name can take two lines, and the pictures still line up. */
+  .found li {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) 2.5em;
+  }
+
+  .found :is(img, .document) {
+    height: 100%;
+  }
+
+  .found li:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* A short, wide window. */
+@container (max-height: 22rem) and (min-width: 40rem) {
+  .filters {
+    display: none;
+  }
+
+  .kinds {
+    margin-top: 0.4em;
+  }
+
+  .title {
+    padding-top: 0.6em;
+  }
+
+  .search {
+    padding-top: 0.3em;
+  }
+
+  .learned {
+    min-height: 0;
+    margin: 0.5em 1.1em 0.6em;
+  }
+}
+
+/* A phone with a short screen. */
+@container (max-width: 34rem) and (max-height: 21rem) {
+  .search {
+    padding-top: 0.6em;
+  }
+
+  .kinds {
+    margin-top: 0.5em;
+  }
+
+  /* The search box above says the same. */
+  .filters {
+    display: none;
+  }
+
+  .found li {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .found li > span {
+    display: none;
+  }
+
+  .nothing {
+    gap: 0.2em;
+  }
+
+  .learned {
+    min-height: 0;
+    margin: 0.4em 1.1em 0.7em;
+  }
+}

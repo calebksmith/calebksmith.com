@@ -144,10 +144,11 @@ function InspectorOverlay({ labels }: { labels: InspectorLabels }) {
         Sticky rather than fixed, so it holds position while the page scrolls
         without leaving the flow.
 
-        On the left, and last in the DOM. Those are not in conflict: `order`
-        places it visually first while the tab order still runs through the page
-        before reaching the panel, which is the right sequence — the site is the
-        content and this is a tool for looking at it.
+        On the right, and last in the DOM, so what you see and the tab order
+        agree: the page first, then the panel. Tools sit on the right, as in a
+        browser's devtools, and the eye starts reading on the left, so the
+        content's left edge is the part that stays put. The view transition name
+        is what lets it slide in and out (see InspectToggle in site-header.tsx).
 
         `min()` rather than a breakpoint. On a wide screen 50vw is larger than
         the token, so the token wins; on a phone the viewport wins and the panel
@@ -164,9 +165,9 @@ function InspectorOverlay({ labels }: { labels: InspectorLabels }) {
            tracks the header if its height ever changes. */
         style={{
           width: "min(var(--ck-inspector-width), 50vw)",
-          order: -1,
+          viewTransitionName: "ck-inspector",
         }}
-        className="sticky top-0 z-30 h-svh shrink-0 overflow-y-auto border-r border-input bg-card p-5 text-card-foreground shadow-lg"
+        className="sticky top-0 z-30 h-svh shrink-0 overflow-y-auto border-l border-input bg-card p-5 text-card-foreground shadow-lg"
       >
         <header className="mb-5 border-b border-border pb-3">
           <h2

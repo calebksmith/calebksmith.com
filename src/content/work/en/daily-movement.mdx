@@ -1,0 +1,175 @@
+---
+title: Daily movement: Getting workers to move every day
+role: Design lead, 0→1
+platform: Mobile, web portal, Windows
+timeline: 2023–2026
+outcome: +65% Daily 5 completions
+summary: One habit, built into every kind of workday, for field crews, desk workers, and the admins who run the program.
+order: 1
+---
+
+<Slides start="Start the day" daylight>
+
+<Slide id="overview" name="Overview" sky="dawn" layout="hero">
+  <SlideScene>
+    <SlidePicture
+      first
+      src="/media/daily-movement/overview.webp"
+      alt="V-minder on a desktop beside a phone, both queued to the same warm-up video"
+      width={2000}
+      height={1433}
+    />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="problem"
+  name="Problem"
+  sky="dawn"
+  layout="quote"
+  title="“There’s no way I’m doing another stretch and flex.”"
+>
+  Utility workers are wary of wellness programs, and nobody opens an app on
+  their own. They need a reminder, or a routine built into their day.
+</Slide>
+
+<Slide
+  id="reminder"
+  time="6:30 AM"
+  people={["field"]}
+  sky="morning"
+  layout="day"
+  title="A reminder opens straight into the video"
+>
+  One push notification a day, and the Daily 5 is already playing.
+
+  <SlideScene>
+    <SlidePicture
+      src="/media/daily-movement/reminder-phones.webp"
+      alt="A phone lock screen with a Daily 5 notification at 6:30, and beside it the video it opens, already playing a side stretch"
+      width={720}
+      height={660}
+    />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="crew-meeting"
+  time="6:45 AM"
+  people={["lead", "field"]}
+  sky="morning"
+  layout="day"
+  title="The crew meeting starts with the Daily 5"
+>
+  It plays on the tailboard tablet, and the whole crew gets credit at once.
+
+  <SlideScene>
+    <CrewMeeting />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="desk"
+  time="10:28 AM"
+  people={["desk"]}
+  sky="noon"
+  layout="day"
+  title="A move arrives on their own schedule"
+  screen={{
+    src: "v-minder/home.webp",
+    alt: "The V-minder home screen: the next scheduled move with Play Now and New Move buttons, Daily 5 progress at three of four moves, and two challenges receiving Daily 5 credit.",
+    width: 1088,
+    height: 768,
+  }}
+>
+  V-minder, the Windows app, counts every move toward the Daily 5.
+
+  <SlideScene>
+    <DeskBreak />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="leaderboard"
+  time="2:00 PM"
+  people={["field", "desk"]}
+  sky="noon"
+  layout="day"
+  title="Crews and desk teams compete by share of team"
+  screen={{
+    src: "challenges/leaderboard-desktop.webp",
+    alt: "A leaderboard challenge in the Vimocity web portal: the worker’s team ranked first, a warning that a team needs at least five players to earn the full 100 daily points, and today’s progress.",
+    width: 2560,
+    height: 1600,
+  }}
+>
+  Five of five beats forty-five of fifty.
+
+  <SlideScene>
+    <TeamRace />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="prize"
+  time="4:00 PM"
+  people={["admin"]}
+  sky="noon"
+  layout="day"
+  title="An admin awards the prize, no support ticket"
+  screen={{
+    src: "challenge-admin/admin-tasks-desktop.webp",
+    alt: "A leaderboard challenge in the admin view of the Vimocity web portal: tabs for participants, teams, prizes, and support, the prize list, and the Admin tasks checklist at two of three complete.",
+    width: 2560,
+    height: 1600,
+  }}
+>
+  Setting up the challenge and sending the emails happen here too.
+
+  <SlideScene>
+    <AwardPrize />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="iterations"
+  name="Iterations"
+  sky="dusk"
+  layout="wide"
+  title="Three challenge types in, two kept"
+>
+  Team targets were retired after low participation. Leaderboards drew the most
+  engagement.
+
+  <SlideScene>
+    <ChallengeTypes />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="impact"
+  name="Impact"
+  sky="night"
+  layout="stats"
+  title="Helping workforces move better and work safer"
+>
+  <SlideStats>
+    <SlideStat
+      value="+65%"
+      from={0}
+      label="Daily 5 completions among challenge participants"
+    />
+    <SlideStat
+      value="+143%"
+      from={0}
+      label="Monthly admin users, January to September 2026"
+    />
+    <SlideStat
+      value="1.3x"
+      from={1}
+      label="As likely to complete the Daily 5 with V-minder"
+    />
+  </SlideStats>
+</Slide>
+
+</Slides>

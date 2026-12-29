@@ -1,0 +1,116 @@
+---
+title: Design System & AI Guardrails: Keeping every AI-built feature on one standard
+role: Design lead, design system
+platform: Web portal, Storybook, GitHub
+timeline: 2022–2026
+outcome: ~10% → 80–90% component reuse
+summary: One design standard, built into the components and checked on every pull request, so pages match whoever builds them.
+order: 3
+---
+
+<BuildProvider>
+<Slides start="Build a feature">
+
+<Slide id="overview" name="Overview" sky="clear" layout="hero">
+  <SlideScene>
+    <SlidePicture
+      src="/media/design-system/overview.webp"
+      alt="VimUI’s tokens and components at the top, with arrows to a phone, a desktop, and a tablet that show the same video card. Each one has a check mark."
+      width={2000}
+      height={1467}
+      first
+    />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="problem"
+  name="Problem"
+  sky="night"
+  layout="quote-beside"
+  title="Everyone was shipping fast with AI, and nothing matched"
+>
+  The only check was me, reviewing everything, which made design the bottleneck.
+
+  <SlideScene>
+    <MismatchedCards />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="brief"
+  name="Brief"
+  icon="clipboard"
+  sky="clear"
+  layout="stack"
+  title="Pick a feature for the agent to build"
+>
+  <SlideScene clear>
+    <FeatureBrief />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="design-gate"
+  name="Design gate"
+  icon="shield"
+  sky="clear"
+  layout="tool"
+  title="The design gate"
+  live
+>
+  <ChosenFeature />
+
+  The gate checks every pull request, whoever or whatever wrote it. Try breaking a rule.
+
+  <SlideScene>
+    <DesignGate />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="ux-review"
+  name="UX review"
+  icon="eye"
+  sky="clear"
+  layout="tool"
+  title="Does the UX fit the job?"
+  live
+>
+  <ReviewWords />
+
+  <SlideScene>
+    <UxReview />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="impact"
+  name="Impact"
+  sky="night"
+  layout="stats"
+  title="Pages that match, whoever built them"
+>
+  This site runs on the same kind of rules. They’re in its [style guide](/style-guide).
+
+  <SlideStats>
+    <SlideStat
+      value="80–90%"
+      from={10}
+      label="Frontend code built from reusable components, up from about 10%"
+    />
+    <SlideStat
+      value="99%"
+      from={0}
+      label="Token use, up from none. The last 1% is deliberate overrides"
+    />
+    <SlideStat
+      value="−80%"
+      from={0}
+      label="Login and account-access support tickets"
+    />
+  </SlideStats>
+</Slide>
+
+</Slides>
+</BuildProvider>

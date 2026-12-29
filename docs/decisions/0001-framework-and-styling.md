@@ -64,3 +64,7 @@ on speculatively against routes that are still shells.
   hydrate.
 - Two visual idioms will coexist — hand-rolled public pages and a
   library-assisted admin. They share tokens, which is what keeps that honest.
+
+**Amended 2026-12-22:** the database-backed pages are gone (ADR 0005), and every
+page is static, so Cache Components would have nothing to do. The map and the
+case study slides are styled with CSS modules, for the reasons in ADR 0011.

@@ -15,8 +15,7 @@ export type { CaseStudy };
  * Case studies are MDX files in `src/content/work/<locale>/`, one file per
  * study per language, sharing a filename — the filename is the slug, so the
  * same study has the same URL path in every locale. Adding one means adding a
- * file; nothing here or in the bento index needs editing. See
- * docs/decisions/0004-content.md and 0006-localization.md.
+ * file. See docs/decisions/0004-content.md and 0006-localization.md.
  *
  * Files are read at module scope rather than during render. They do not depend
  * on the request and never change between requests, so this resolves during
@@ -45,10 +44,8 @@ function load(locale: Locale): CaseStudy[] {
 
 /**
  * Display order: each study's `order`, then the English title as a tiebreak.
- * One sequence across every study, chosen by hand, rather than grouped by area:
- * the work leads with what says most about the role. Computed once from the
- * default locale and applied to every locale, so a translation can never
- * reshuffle the homepage, the Work menu, or the "more of my work" row.
+ * Computed once from the default locale and applied to every locale, so a
+ * translation can never reshuffle the header or what comes next.
  */
 function order(studies: CaseStudy[]): CaseStudy[] {
   return [...studies].sort(

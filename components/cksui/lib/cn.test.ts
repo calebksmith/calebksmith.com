@@ -60,6 +60,18 @@ describe("cn", () => {
     expect(cn("shadow-sm", `shadow-${name}`)).toBe(`shadow-${name}`);
   });
 
+  it.each(tokens("radius"))("lets rounded-%s replace a radius", (name) => {
+    expect(cn("rounded-full", `rounded-${name}`)).toBe(`rounded-${name}`);
+    expect(cn(`rounded-${name}`, "rounded-full")).toBe("rounded-full");
+  });
+
+  it("keeps a color beside border-control, and lets it replace a width", () => {
+    expect(cn("border-control", "border-input")).toBe(
+      "border-control border-input",
+    );
+    expect(cn("border", "border-control")).toBe("border-control");
+  });
+
   it.each(tokens("container"))("lets max-w-%s replace a width", (name) => {
     expect(cn("max-w-prose", `max-w-${name}`)).toBe(`max-w-${name}`);
   });

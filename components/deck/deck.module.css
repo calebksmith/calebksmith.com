@@ -1,0 +1,1185 @@
+/* A case study, twice over. The first half of this file is the page: every
+   slide one after another, which is what print, a browser without JavaScript,
+   "One page", and a window too small for a slide get. The second half turns
+   the same markup into slides.
+
+   Sizes inside a slide are in container units (`cqw`, `cqh`), so they follow
+   the space the slides have. On the page they fall back to the window's. */
+
+.deck {
+  --ink: var(--ck-sky-foreground);
+  --quiet-ink: var(--ck-sky-muted-foreground);
+  color: var(--ck-foreground);
+  font-family: var(--font-sans);
+}
+
+.deck,
+.slide {
+  --edge: clamp(1.25rem, 5cqw, 6.875rem);
+  --gap: clamp(1rem, 3cqw, 4rem);
+}
+
+/* Registered, so a length measured against the slide is still that length
+   inside a scene, which is a container of its own. */
+@property --edge {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --rise {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* --- Skies ------------------------------------------------------------------ */
+
+.deck [data-sky="dawn"] {
+  --sky: var(--ck-sky-dawn);
+  --low: var(--ck-sky-dawn-low);
+}
+.deck [data-sky="morning"] {
+  --sky: var(--ck-sky-morning);
+  --low: var(--ck-sky-morning-low);
+}
+.deck [data-sky="noon"] {
+  --sky: var(--ck-sky-noon);
+  --low: var(--ck-sky-noon-low);
+}
+.deck [data-sky="dusk"] {
+  --sky: var(--ck-sky-dusk);
+  --low: var(--ck-sky-dusk-low);
+}
+.deck [data-sky="clear"] {
+  --sky: var(--ck-sky-clear);
+  --low: var(--ck-sky-clear-low);
+}
+.deck [data-sky="plain"] {
+  --sky: var(--ck-sky-plain);
+  --low: var(--ck-sky-plain-low);
+}
+.deck [data-sky="night"] {
+  --sky: var(--ck-sky-night);
+  --low: var(--ck-sky-night-low);
+  --ink: var(--ck-sky-night-foreground);
+  --quiet-ink: var(--ck-sky-night-foreground);
+}
+
+/* --- The page ----------------------------------------------------------------- */
+
+.slide {
+  display: grid;
+  gap: 2.5rem;
+  padding: clamp(3rem, 8vw, 6rem) max(var(--edge), 50vw - 36rem);
+  background: linear-gradient(var(--sky), var(--low));
+  color: var(--ink);
+  scroll-margin-top: var(--ck-header-height);
+}
+
+.text {
+  max-width: 44rem;
+}
+
+.text :is(h1, h2) {
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.text h1 {
+  font-size: clamp(1.75rem, min(4.3cqw, 8cqh), 5.25rem);
+}
+
+.text h2 {
+  font-size: clamp(1.5rem, min(3.2cqw, 6cqh), 4rem);
+}
+
+.text p {
+  max-width: 36em;
+  margin-top: clamp(0.5rem, 2cqh, 1.25rem);
+  font-size: clamp(1rem, min(1.5cqw, 2.9cqh), 1.625rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: clamp(0.75rem, 3cqh, 1.75rem);
+}
+
+.people > :is(li, button) {
+  max-width: 100%;
+}
+
+.logo {
+  width: clamp(5rem, 15.2cqh, 9rem);
+  aspect-ratio: 107 / 24;
+  margin-bottom: clamp(0.75rem, 3cqh, 2rem);
+  background: var(--ck-tool-system);
+  mask: url("/media/vimocity.svg") left / contain no-repeat;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  gap: clamp(0.5rem, 2cqh, 1.25rem) clamp(1.5rem, 4cqw, 4rem);
+  margin-top: clamp(0.875rem, 3.4cqh, 2.25rem);
+}
+
+.facts dt {
+  font-size: 0.875rem;
+  color: var(--quiet-ink);
+}
+
+.facts dd {
+  font-size: clamp(0.9375rem, 1.3cqw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.button.screen {
+  display: none;
+  margin-top: clamp(0.75rem, 3cqh, 1.75rem);
+}
+
+:global([data-access="granted"]) .button.screen {
+  display: inline-flex;
+}
+
+.text .clock {
+  height: 1em;
+  margin-top: 0;
+  margin-bottom: clamp(0.625rem, 2.4cqh, 1.625rem);
+  font-family: var(--font-archivo), sans-serif;
+  font-size: clamp(3rem, min(7.6cqw, 15cqh), 9.375rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.text .clock small {
+  margin-left: 0.25em;
+  font-size: 0.36em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.scene {
+  position: relative;
+  height: min(38rem, 80vw);
+  container-type: size;
+}
+
+/* A picture brings its own height. */
+.scene:has(> .picture) {
+  height: auto;
+  container-type: normal;
+}
+
+@media (max-width: 34rem) {
+  .scene {
+    height: 30rem;
+  }
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Without script, a button inside a picture wouldn't do anything. */
+@media (scripting: none) {
+  .scene .button {
+    visibility: hidden;
+  }
+
+  .scene button {
+    pointer-events: none;
+  }
+}
+
+.picture {
+  position: relative;
+}
+
+.picture img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(
+    0 1.25rem 1.75rem color-mix(in srgb, var(--ck-shade) 12%, transparent)
+  );
+}
+
+.photo {
+  height: 100%;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 30%;
+}
+
+/* Every slide's own number of figures, side by side. */
+.stats {
+  display: grid;
+  gap: clamp(1rem, 4cqw, 4.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.stats dd {
+  font-family: var(--font-archivo), sans-serif;
+  font-size: clamp(2.75rem, min(7.4cqw, 19cqh), 9.375rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.stats dt {
+  max-width: 17em;
+  margin-top: clamp(0.5rem, 2cqh, 1.125rem);
+  font-size: clamp(0.9375rem, min(1.5cqw, 2.9cqh), 1.5625rem);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+/* --- Buttons: one shape. Filled is the next thing to do. ------------------------ */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0 1.125rem;
+  border: var(--ck-control-edge) solid var(--ck-input);
+  border-radius: var(--ck-radius-control);
+  background: var(--ck-card);
+  color: var(--ck-card-foreground);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    scale var(--ck-duration-instant) var(--ck-ease),
+    background-color var(--ck-duration-fast) var(--ck-ease),
+    border-color var(--ck-duration-fast) var(--ck-ease),
+    color var(--ck-duration-fast) var(--ck-ease);
+}
+
+.button:active:not(:disabled) {
+  scale: 0.97;
+}
+
+.button svg {
+  transition: translate var(--ck-duration-base) var(--ck-ease);
+}
+
+.main {
+  border-color: var(--ck-primary);
+  background: var(--ck-primary);
+  color: var(--ck-primary-foreground);
+}
+
+.back {
+  width: 3rem;
+  padding: 0;
+}
+
+.back:disabled {
+  opacity: 0.4;
+}
+
+/* Only where there's a pointer. A tap would leave a button looking pressed. */
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    border-color: var(--ck-foreground);
+    background: var(--ck-accent);
+    color: var(--ck-accent-foreground);
+  }
+
+  .main:hover:not(:disabled) {
+    border-color: var(--ck-primary-hover);
+    background: var(--ck-primary-hover);
+    color: var(--ck-primary-foreground);
+  }
+
+  .main:hover svg {
+    translate: 0.2rem;
+  }
+
+  .back:hover:not(:disabled) svg {
+    translate: -0.2rem;
+  }
+}
+
+/* Slides only: on the page there's nothing to turn. */
+.controls,
+.foot,
+.daylight,
+.following,
+.view {
+  display: none;
+}
+
+.onward {
+  padding: 3rem max(var(--edge), 50vw - 36rem);
+}
+
+.onward .button {
+  max-width: 100%;
+  padding-block: 0.5rem;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.onward svg {
+  flex: none;
+}
+
+@media print {
+  .onward,
+  .people,
+  .screen {
+    display: none;
+  }
+
+  .slide {
+    break-inside: avoid;
+    padding: 1.5rem 0;
+    background: none;
+    color: var(--ck-foreground);
+  }
+}
+
+/* === Slides ==================================================================== */
+
+@property --sky {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --low {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@media screen and (scripting: enabled) and (min-width: 22rem) and (min-height: 30rem) {
+  .view {
+    position: fixed;
+    right: clamp(0.75rem, 2vw, 1.75rem);
+    bottom: 1rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: var(--ck-tap);
+    min-height: var(--ck-tap);
+    padding: 0 0.75rem;
+    border: 1px solid var(--ck-border);
+    border-radius: var(--ck-radius-control);
+    background: var(--ck-card);
+    color: var(--ck-card-foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: var(--ck-shadow-float);
+    transition:
+      background-color var(--ck-duration-fast) var(--ck-ease),
+      color var(--ck-duration-fast) var(--ck-ease);
+  }
+
+  .view:hover {
+    background: var(--ck-accent);
+    color: var(--ck-accent-foreground);
+  }
+
+  .deck[data-view="slides"] {
+    --bar: 5.75rem;
+    /* What Back and Next take up at the bottom left of a slide. */
+    --clear: 4.25rem;
+    position: fixed;
+    inset: var(--ck-header-height) 0 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) var(--bar);
+    overflow: hidden;
+    overflow: clip;
+
+    .onward {
+      display: none;
+    }
+
+    .view {
+      position: absolute;
+      bottom: 1.5rem;
+      border-color: transparent;
+      background: var(--ck-background);
+      color: var(--ck-muted-foreground);
+      box-shadow: none;
+    }
+
+    .view:hover {
+      background: var(--ck-accent);
+      color: var(--ck-accent-foreground);
+    }
+
+    .sky {
+      position: relative;
+      overflow: hidden;
+      overflow: clip;
+      container-type: size;
+      background: linear-gradient(var(--sky), var(--low));
+      transition:
+        --sky var(--ck-duration-slow) var(--ck-ease-move),
+        --low var(--ck-duration-slow) var(--ck-ease-move);
+    }
+
+    .slide {
+      /* Above and below what's on a slide. */
+      --rise: clamp(1rem, 4cqh, 3.5rem);
+      /* How far a scene reaches past its place to touch the slide's edges. */
+      --bleed: calc(var(--rise) * -1) calc(var(--edge) * -1)
+        calc(var(--rise) * -1) 0rem;
+      position: absolute;
+      inset: 0;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: minmax(0, 1fr);
+      align-items: center;
+      gap: var(--gap);
+      padding: var(--rise) var(--edge);
+      background: none;
+      visibility: hidden;
+    }
+
+    .slide[data-far] {
+      display: none;
+    }
+
+    /* Until script is ready, only the slide in the address is drawn, so the
+       pictures on the rest don't compete with the first one to download. */
+    &:not([data-ready]) .slide:not([data-state="now"], :target) {
+      display: none;
+    }
+
+    /* Before script has read the address, a link to a slide shows that slide
+       rather than the first. */
+    .slide[data-state="now"] {
+      visibility: visible;
+    }
+
+    &:not([data-ready]):has(.slide:target) .slide[data-state="now"] {
+      visibility: hidden;
+    }
+
+    &:not([data-ready]) .slide:target {
+      visibility: visible;
+      background: linear-gradient(var(--sky), var(--low));
+    }
+
+    .text {
+      padding-bottom: var(--clear);
+    }
+
+    .scene,
+    .scene:has(> .picture) {
+      height: 100%;
+      container-type: size;
+    }
+
+    .scene[data-clear] {
+      height: calc(100% - var(--clear));
+    }
+
+    .picture,
+    .picture img {
+      height: 100%;
+    }
+
+    .picture img {
+      object-fit: contain;
+    }
+
+    /* -- Layouts -- */
+
+    .slide[data-layout="hero"] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+
+    .slide[data-layout="photo"] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+
+      .scene {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 52cqw;
+        container-type: normal;
+      }
+    }
+
+    .slide:is([data-layout="quote"], [data-layout="quote-beside"]) {
+      .text {
+        max-width: min(86cqw, 78rem);
+      }
+
+      h2 {
+        font-size: clamp(2.125rem, min(7.4cqw, 15cqh), 9.375rem);
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .text p {
+        max-width: 32em;
+        margin-top: clamp(1rem, 5cqh, 2.75rem);
+        font-size: clamp(1.0625rem, min(1.9cqw, 3.6cqh), 2rem);
+      }
+    }
+
+    .slide[data-layout="quote"] {
+      grid-template-columns: minmax(0, 62cqw);
+    }
+
+    .slide[data-layout="quote-beside"] {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+
+      h2 {
+        font-size: clamp(1.875rem, min(4.9cqw, 9.6cqh), 6rem);
+      }
+    }
+
+    /* The clock stays put from one hour to the next, whatever's under it. */
+    .slide[data-layout="day"] .words {
+      height: clamp(12.25rem, 40cqh, 27rem);
+    }
+
+    .slide[data-layout="wide"] {
+      grid-template-columns: minmax(0, 3.4fr) minmax(0, 8.6fr);
+    }
+
+    .slide[data-layout="tool"] {
+      grid-template-columns: minmax(0, 3.6fr) minmax(0, 8fr);
+    }
+
+    .slide[data-layout="stack"] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      align-items: stretch;
+      gap: clamp(0.75rem, 3.4cqh, 2.5rem);
+
+      .text {
+        max-width: none;
+        padding: 0;
+      }
+
+      .words {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 0.5rem clamp(1.25rem, 4cqw, 4.5rem);
+        align-items: end;
+      }
+
+      h2 {
+        font-size: clamp(1.5rem, min(3.4cqw, 6.6cqh), 4rem);
+      }
+
+      h2:only-child {
+        grid-column: 1 / -1;
+      }
+
+      .screen {
+        justify-self: start;
+        margin: 0;
+      }
+
+      .text p {
+        margin: 0;
+        font-size: clamp(0.9375rem, min(1.35cqw, 2.7cqh), 1.4375rem);
+      }
+    }
+
+    .slide[data-layout="stats"] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      align-content: center;
+      gap: clamp(1.25rem, 8cqh, 5.625rem);
+      padding-bottom: calc(var(--rise) + var(--clear));
+
+      .text {
+        max-width: none;
+        padding: 0;
+      }
+    }
+
+    .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* -- Controls: one place on every slide -- */
+
+    .controls {
+      position: absolute;
+      left: clamp(1.25rem, 5vw, 6.875rem);
+      bottom: calc(var(--bar) + clamp(1rem, 3vh, 2.25rem));
+      z-index: 2;
+      display: flex;
+      gap: 0.625rem;
+    }
+
+    .controls .main {
+      min-width: 11.5rem;
+    }
+
+    .controls[data-quiet] .main {
+      border-color: var(--ck-input);
+      background: var(--ck-card);
+      color: var(--ck-card-foreground);
+    }
+
+    @media (hover: hover) {
+      .controls[data-quiet] .main:hover {
+        border-color: var(--ck-foreground);
+        background: var(--ck-accent);
+        color: var(--ck-accent-foreground);
+      }
+    }
+
+    /* On a night sky, the same buttons with the light the other way round. */
+    .controls[data-night] {
+      .back {
+        border-color: var(--ck-sky-night-foreground);
+        background: transparent;
+        color: var(--ck-sky-night-foreground);
+      }
+
+      .main {
+        border-color: var(--ck-screen);
+        background: var(--ck-screen);
+        color: var(--ck-screen-foreground);
+      }
+
+      @media (hover: hover) {
+        .back:hover {
+          border-color: var(--ck-screen);
+          background: var(--ck-screen);
+          color: var(--ck-screen-foreground);
+        }
+
+        .main:hover {
+          border-color: var(--ck-screen-accent);
+          background: var(--ck-screen-accent);
+          color: var(--ck-screen-accent-foreground);
+        }
+      }
+    }
+
+    /* The first time, the way in draws a ring around itself. */
+    .controls[data-first] .main {
+      animation: ring 1500ms var(--ck-ease) 1400ms 3;
+    }
+
+    .foot {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      align-items: center;
+      padding: 0 clamp(5rem, 10vw, 8.5rem) 0 clamp(0.75rem, 2vw, 2rem);
+      border-top: 1px solid var(--ck-border);
+      background: var(--ck-background);
+    }
+
+    .following {
+      position: absolute;
+      right: clamp(0.75rem, 2cqw, 1.75rem);
+      bottom: 1rem;
+      z-index: 2;
+      display: inline-flex;
+    }
+
+    /* -- A day going by -- */
+
+    .daylight {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+
+    .daylight i:first-child {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: clamp(4rem, 15cqmin, 9.375rem);
+      aspect-ratio: 1;
+      margin: calc(clamp(4rem, 15cqmin, 9.375rem) / -2);
+      border-radius: 50%;
+      background: var(--ck-sun);
+      box-shadow: 0 0 12cqmin 4cqmin
+        color-mix(in srgb, var(--ck-sun) 45%, transparent);
+      translate: var(--sun-x) var(--sun-y);
+      transition:
+        translate var(--ck-duration-slow) var(--ck-ease-move),
+        opacity var(--ck-duration-slow) var(--ck-ease);
+    }
+
+    .daylight i:last-child {
+      --star: var(--ck-sky-night-foreground), transparent;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background:
+        radial-gradient(1.5px 1.5px at 12% 18%, var(--star)),
+        radial-gradient(2px 2px at 27% 9%, var(--star)),
+        radial-gradient(1.5px 1.5px at 41% 21%, var(--star)),
+        radial-gradient(1.5px 1.5px at 58% 8%, var(--star)),
+        radial-gradient(2px 2px at 71% 17%, var(--star)),
+        radial-gradient(1.5px 1.5px at 84% 11%, var(--star)),
+        radial-gradient(1.5px 1.5px at 93% 27%, var(--star)),
+        radial-gradient(1.5px 1.5px at 6% 38%, var(--star));
+      transition: opacity var(--ck-duration-slow) var(--ck-ease);
+    }
+
+    .daylight[data-night] i:first-child {
+      opacity: 0;
+    }
+
+    .daylight[data-night] i:last-child {
+      opacity: 0.8;
+    }
+  }
+
+  /* -- Arriving and leaving -- */
+
+  .deck[data-view="slides"][data-way] {
+    --from: 6cqw;
+
+    &[data-way="back"] {
+      --from: -6cqw;
+    }
+
+    .slide[data-state="was"] {
+      animation: leave var(--ck-duration-fast) var(--ck-ease) both;
+    }
+
+    .slide[data-state="was"] .clock {
+      visibility: hidden;
+    }
+
+    /* The words arrive a line at a time, then the picture. */
+    .slide[data-state="now"] {
+      .words > *,
+      .stats > div {
+        animation: arrive var(--ck-duration-slow) var(--ck-ease) 80ms backwards;
+      }
+
+      .words > :nth-child(2),
+      .stats > :nth-child(2) {
+        animation-delay: 130ms;
+      }
+
+      .words > :nth-child(n + 3),
+      .stats > :nth-child(n + 3) {
+        animation-delay: 180ms;
+      }
+
+      .scene {
+        animation: arrive var(--ck-duration-slow) var(--ck-ease) 130ms backwards;
+      }
+
+      .photo img {
+        animation: push 9s var(--ck-ease);
+      }
+    }
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: var(--from) 0;
+  }
+}
+
+@keyframes leave {
+  from {
+    visibility: visible;
+  }
+
+  to {
+    opacity: 0;
+    translate: calc(var(--from) * -1) 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes push {
+  from {
+    scale: 1.12;
+  }
+}
+
+@keyframes ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ck-primary) 55%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 0 1rem transparent;
+  }
+}
+
+/* --- Slides on a tall or narrow window ------------------------------------------- */
+
+@media screen and (scripting: enabled) and (min-width: 22rem) and (min-height: 30rem) and (max-width: 820px),
+  screen and (scripting: enabled) and (min-width: 22rem) and (min-height: 30rem) and (max-aspect-ratio: 1 / 1) {
+  .deck[data-view="slides"] {
+    --bar: 8.25rem;
+    --clear: 0rem;
+
+    /* The words and the picture need the whole slide, so the controls join
+       the timeline, which puts them in reach of a thumb. */
+    .controls {
+      bottom: 4.125rem;
+    }
+
+    .controls[data-night] .back {
+      border-color: var(--ck-input);
+      background: var(--ck-card);
+      color: var(--ck-card-foreground);
+    }
+
+    .controls[data-night] .main {
+      border-color: var(--ck-primary);
+      background: var(--ck-primary);
+      color: var(--ck-primary-foreground);
+    }
+
+    .foot {
+      align-items: end;
+      padding-bottom: 0.5rem;
+    }
+
+    .view {
+      bottom: 0.625rem;
+    }
+
+    .slide {
+      --bleed: 0rem calc(var(--edge) * -1) calc(var(--rise) * -1)
+        calc(var(--edge) * -1);
+    }
+
+    .slide:not([data-layout="stats"]) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(0.625rem, 2cqh, 1.5rem);
+    }
+
+    .slide[data-layout="quote"] {
+      grid-template-rows: minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .text {
+      max-width: none;
+    }
+
+    .text h1 {
+      font-size: clamp(1.75rem, min(7.6cqw, 5cqh), 4rem);
+    }
+
+    .text h2 {
+      font-size: clamp(1.375rem, min(6cqw, 3.8cqh), 3rem);
+    }
+
+    .text p {
+      font-size: clamp(0.9375rem, min(4.1cqw, 2.4cqh), 1.5rem);
+    }
+
+    .text .clock {
+      font-size: clamp(2.75rem, min(15cqw, 9cqh), 6.875rem);
+    }
+
+    .slide[data-layout="day"] .words {
+      height: auto;
+      min-height: clamp(9.375rem, 27cqh, 20rem);
+    }
+
+    .slide[data-layout="stack"] .words {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .slide[data-layout="quote"] {
+      h2 {
+        font-size: clamp(2.125rem, min(12.4cqw, 11cqh), 6.875rem);
+      }
+
+      .text p {
+        font-size: clamp(1.0625rem, min(4.6cqw, 2.7cqh), 1.875rem);
+      }
+    }
+
+    .slide[data-layout="quote-beside"] {
+      align-content: center;
+      grid-template-rows: auto auto;
+      gap: 4cqh;
+
+      h2 {
+        font-size: clamp(1.75rem, min(8.6cqw, 6cqh), 4.375rem);
+      }
+
+      .text p {
+        margin-top: clamp(0.5rem, 2.5cqh, 2rem);
+        font-size: clamp(0.9375rem, min(4.4cqw, 2.6cqh), 1.75rem);
+      }
+
+      .scene {
+        height: auto;
+        container-type: inline-size;
+      }
+    }
+
+    .slide[data-layout="photo"] .scene {
+      position: relative;
+      inset: auto;
+      width: auto;
+      height: auto;
+      align-self: stretch;
+      margin: 0 calc(var(--edge) * -1) calc(var(--rise) * -1);
+    }
+
+    .stats {
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(0.875rem, 3.4cqh, 2.5rem);
+    }
+
+    .stats dd {
+      font-size: clamp(2.75rem, min(17cqw, 10cqh), 8.125rem);
+    }
+
+    .stats dt {
+      max-width: 26em;
+      margin-top: 0.25rem;
+      font-size: clamp(0.9375rem, min(4.1cqw, 2.2cqh), 1.5rem);
+    }
+  }
+}
+
+/* A phone. */
+@media screen and (scripting: enabled) and (min-width: 22rem) and (min-height: 30rem) and (max-width: 700px) {
+  .view span {
+    display: none;
+  }
+
+  .people {
+    gap: 0.375rem;
+  }
+
+  .people :is(button, li > span) {
+    gap: 0.375rem;
+    padding-right: 0.625rem;
+    font-size: 0.8125rem;
+  }
+
+  .deck[data-view="slides"] {
+    --bar: 7.5rem;
+
+    /* What a tool does is clearer from using it, and it needs the room. */
+    .slide[data-layout="tool"] .words > p {
+      display: none;
+    }
+
+    .controls {
+      left: 1rem;
+      right: 1rem;
+      bottom: 3.75rem;
+    }
+
+    .controls .main {
+      flex: 1;
+    }
+
+    .foot {
+      padding-inline: 0.75rem 3.5rem;
+    }
+
+    .view {
+      right: 0.5rem;
+      padding: 0;
+    }
+  }
+}
+
+/* A phone with a short screen, or one whose browser bars are showing. */
+@media screen and (scripting: enabled) and (min-width: 22rem) and (min-height: 30rem) and (max-width: 700px) and (max-height: 44rem) {
+  .deck[data-view="slides"] {
+    --bar: 7.125rem;
+
+    .slide {
+      --rise: 0.75rem;
+    }
+
+    .logo {
+      display: none;
+    }
+
+    .text h1 {
+      font-size: 1.5rem;
+    }
+
+    .slide:is([data-layout="stack"], [data-layout="tool"], [data-layout="day"])
+      h2 {
+      font-size: 1.1875rem;
+    }
+
+    .text .clock {
+      margin-bottom: 0.375rem;
+      font-size: 2.5rem;
+    }
+
+    .facts {
+      gap: 0.375rem 1.5rem;
+      margin-top: 0.625rem;
+    }
+
+    .facts :is(dt, dd) {
+      font-size: 0.875rem;
+    }
+
+    .slide[data-layout="quote-beside"] {
+      gap: 1rem;
+
+      h2 {
+        font-size: 1.625rem;
+      }
+
+      .text p {
+        font-size: 0.9375rem;
+      }
+    }
+
+    .slide[data-layout="day"] .words {
+      min-height: 8.5rem;
+    }
+
+    .controls {
+      bottom: 3.5rem;
+    }
+  }
+}
+
+/* The shortest phones, with their browser bars showing. Everything still fits.
+   One narrower than any still sold, or zoomed in that far, gets the page. */
+@media screen and (scripting: enabled) and (min-width: 22rem) and (min-height: 30rem) and (max-width: 700px) and (max-height: 37rem) {
+  .deck[data-view="slides"] {
+    .slide[data-layout="stats"] {
+      gap: 0.875rem;
+    }
+
+    .slide:is([data-layout="stats"], [data-layout="quote-beside"]) {
+      align-content: safe center;
+      overflow-y: auto;
+    }
+
+    .slide:is([data-layout="stats"], [data-layout="quote-beside"]) h2 {
+      font-size: 1.25rem;
+    }
+
+    .slide:is([data-layout="stats"], [data-layout="quote-beside"]) .text p {
+      margin-top: 0.25rem;
+      font-size: 0.875rem;
+    }
+
+    .stats {
+      gap: 0.5rem;
+    }
+
+    .stats dd {
+      font-size: 2rem;
+    }
+
+    .stats dt {
+      font-size: 0.875rem;
+    }
+
+    .slide[data-layout="quote-beside"] {
+      gap: 0.75rem;
+    }
+
+    .text .clock {
+      font-size: 2rem;
+    }
+
+    .slide[data-layout="day"] .words {
+      min-height: 7.75rem;
+    }
+  }
+}
+
+/* A short, wide window. Shorter still, like a phone on its side, is a page. */
+@media screen and (scripting: enabled) and (min-width: 22rem) and (min-height: 30rem) and (max-height: 600px) and (min-width: 821px) {
+  .deck[data-view="slides"] {
+    --bar: 4.75rem;
+
+    .slide {
+      --rise: 0.75rem;
+    }
+
+    .logo {
+      display: none;
+    }
+
+    .facts {
+      gap: 0.25rem 1.75rem;
+      margin-top: 0.625rem;
+    }
+
+    .facts dt {
+      font-size: 0.8125rem;
+    }
+
+    .facts dd {
+      font-size: 0.875rem;
+    }
+
+    .people {
+      gap: 0.375rem;
+      margin-top: 0.625rem;
+    }
+
+    .slide[data-layout="day"] .words {
+      height: 9.375rem;
+    }
+
+    .controls {
+      bottom: calc(var(--bar) + 0.5rem);
+    }
+
+    .view {
+      bottom: 1rem;
+    }
+  }
+}

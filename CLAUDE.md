@@ -2,7 +2,7 @@
 
 # calebksmith.com
 
-Personal portfolio for Caleb Smith — senior product designer.
+Personal portfolio for Caleb Smith — product designer.
 Positioning: design systems, production frontend, and AI guardrails for
 design-to-code.
 
@@ -15,7 +15,19 @@ Architecture: `docs/ARCHITECTURE.md`; rationale per decision: `docs/decisions/`.
 ## Stack
 
 Next.js 16 (App Router) · React 19 · TypeScript strict · Tailwind v4 ·
-deployed on Vercel from `main`.
+three.js for the homepage map · deployed on Vercel from `main`.
+
+## The site
+
+- `/` is a map of the work: an introduction, a still picture, and three areas.
+  Two open a panel, and the studio links to its own site. The 3D version fades
+  in over the picture.
+- `/work/<slug>` is a case study: slides that fill the window, over an ordinary
+  article.
+- `/about` holds the résumé. `/style-guide` documents the tokens and components.
+
+How the first two work, and why, is ADR 0011. Read it before changing
+`components/map/` or `components/deck/`.
 
 ## Rules
 
@@ -34,21 +46,34 @@ These are the same kind of guardrails I maintain on VimUI at work. Follow them.
   just to complete a pair. This is what makes a new theme a value swap.
 - `--ck-border` is the decorative hairline; `--ck-input` is a control boundary
   and is held to 3:1. They are separate tokens for that reason.
-- Themes are alternate value sets for the same names, applied via `data-theme`
-  on `<html>`. Light/dark via `data-mode`, defaulting to `prefers-color-scheme`.
-  Every dark theme is declared twice — in the media query and under
+- Themes are alternate value sets for the same names. The site controls offer
+  light, dark, and high contrast: light and dark set `data-mode` on `<html>`
+  (defaulting to `prefers-color-scheme`), high contrast sets `data-theme`.
+  Every dark set is declared twice — in the media query and under
   `[data-mode="dark"]` — and the two must stay identical.
+- The default theme is neutral. Every case study shares one accent, `blue`,
+  that sets only the accent pairs (`primary`, `accent`, `ring`), never a
+  background. A study page lifts it to `<html>` with `data-surface`; a button
+  that opens a study wears it with `data-palette`. It applies in the default
+  theme only; high contrast keeps its own values.
+- People are one range of blues (`--ck-person-*`), the same in every theme.
+- The map and the case studies are styled with CSS modules, sized in container
+  units. The same rules hold there, checked by `lib/css-modules.test.ts`: colors
+  from tokens, no font size in pixels, no curve of their own. Everything else is
+  Tailwind.
 - `npm run check:contrast` proves every pair clears AA (AAA for high contrast)
-  in all three themes and both modes. It reads `globals.css` directly. Run it
+  in every theme, palette, and mode. It reads `globals.css` directly. Run it
   after touching a color.
 
 ### Components
 
 - **cksUI (`components/cksui/`) is this site's component library.** Built on
-  shadcn/ui patterns — copied-in source, Radix for behavior, `cva` for variants
-  — restyled onto the `--ck-*` pairs. It is source we own, not a dependency.
+  shadcn/ui patterns — copied-in source, `cva` for variants — restyled onto the `--ck-*` pairs. It is source we own, not a dependency.
   See `components/cksui/README.md` before adding to it.
-- Reach for cksUI before writing a one-off. If it isn't there, add it there.
+- Reach for cksUI before writing a one-off. If it isn't there, add it there. A
+  scene drawn for one slide belongs in `components/deck/scenes/`.
+- One main button per screen. A status never looks like a button, and nothing
+  looks clickable unless it is.
 - Function components. Named files in kebab-case.
 - Every component sets `data-slot`, so the inspector overlay can report what it
   is. Same attribute and meaning as the VimUI convention.
@@ -63,10 +88,22 @@ These are the same kind of guardrails I maintain on VimUI at work. Follow them.
 - WCAG AA contrast in every theme and both modes.
 - Touch targets ≥ 44px — use `min-h-tap` / `min-w-tap`.
 - Honor `prefers-reduced-motion` for every animation and transition.
-- Every transition and animation eases on `--ck-ease` with a `--ck-duration-*`
-  token. No linear motion and no other curves. Looping ambient animations
-  (pulse, skeleton, thinking dots) set their own cycle length, but still ease
-  on `--ck-ease`.
+- Every transition and animation uses a `--ck-duration-*` token (instant,
+  fast, base, moderate, slow) and one of two curves: `--ck-ease` for anything
+  arriving or answering the pointer, `--ck-ease-move` for something travelling
+  between two places already on screen (the inspector, a video flying to a
+  phone). No linear motion and no other curves. Exits are shorter than
+  entrances. A scene inside a case study sets its own length, on the same two
+  curves. See `docs/decisions/0009-motion.md`.
+- Tailwind 4 moves elements with the `translate`, `scale`, and `rotate`
+  properties. A hand-written `transition-[…]` list names those, never
+  `transform`, or the movement snaps.
+- Under reduced motion nothing travels; pages and menus keep a short
+  cross-fade. Content never waits on an animation to become visible.
+  Reduced motion comes from the device or from the Appearance menu's switch
+  (`data-motion="reduce"`); the two rule blocks in `globals.css` must stay
+  identical, and `lib/motion.test.ts` checks it. A scene shows its finished
+  picture, which is also what the server renders.
 - `eslint-plugin-jsx-a11y` (strict) runs on lint; do not disable rules to pass.
 
 ### Content
@@ -77,50 +114,42 @@ These are the same kind of guardrails I maintain on VimUI at work. Follow them.
   literal in a page or component. English defines the shape; other locales
   are typed against it. Inline emphasis uses `<code>`, `<strong>`, `<em>` in
   the string, rendered with `<RichText>`.
-- **Long-form copy** is MDX per locale: case studies in
-  `src/content/work/<locale>/`, page bodies in `src/content/pages/<locale>/`.
-  Internal links in MDX are written locale-free (`/work/login`).
+- **Long-form copy** is MDX per locale, in `src/content/work/<locale>/`.
+  Internal links in MDX are written locale-free (`/style-guide`).
 - Internal hrefs go through `localizePath(locale, path)`. Server Components get
   the locale from `getLocale()` / `getMessages()` in `lib/i18n/server.ts`.
 - Only English is enabled. Do not add Spanish until asked — the content is
   being revised first.
-- Case studies have frontmatter — `title`, `role`, `year`, `stack`, `summary`,
-  `user`, `business`, `connects`, `area`, `medal`, `order`, `impact`. `medal` is
-  one of cksUI's medals, and no two studies share one. `order` is the
-  study's place in one hand-picked sequence across all of them. `draft: true`
-  shows a study in development and leaves it out of production builds, for
-  reviewing locally before it's ready. Titles are
-  `Name: What it is` — the second part is its own line under the name, so it
-  starts with a capital. They are written for a hiring manager skimming in about
-  a minute: about 300 words of prose is typical, but it's a guide, not a cap. A
-  study whose argument needs more can have it; one that runs long without
-  needing to is the problem. The header —
-  title, impact, user value, business value — tells the story on its own; the
-  body backs it with one proof per point and leaves the depth for a
-  conversation:
-  - **Problem** — context, then the goal: what the thing is and who it hurt,
-    then "our goal was…". Short.
-  - **Design challenge** — one blockquote right after the problem: the hardest
-    problem, stated plainly, then how we solved it and what was weighed
-    (customer needs first, business needs when they win). This is the one place
-    a trade-off is argued; don't add more callouts.
-  - **What I did** — three to five bullets, each opening with a bold lead-in.
-    Where the work started with research, the first bullet says so in a line
-    or two: what it found, specific to this feature. Most of these case studies
-    started that way, so the process is never boilerplate repeated across them.
-  - **Outcome** — the approved figures as stat tiles (`<Stats>` and `<Stat>`),
-    figure first, with caveats in the label or in one line beneath.
-  - **Who did what** — one bold-labelled line. Every case study has one.
-  - **Visuals** — every case study has at least one that every visitor sees:
-    a diagram, or a screen anyone can open. A gated screenshot doesn't count on
-    its own. Each visual sits right after the sentence that sets it up, and its
-    caption says what to look at. One visual per point, never a walkthrough.
-  - Optional: one "What I'd change" blockquote at the end — the next move, so
-    the page ends looking forward rather than summing up.
+- There are three case studies. Each covers one outcome and the features
+  that delivered it. A new feature joins the study it serves rather than
+  starting a fourth.
+- Case studies have frontmatter: `title`, `role`, `platform`, `timeline`,
+  `outcome`, `summary`, `order`. `draft: true` keeps a study out of production
+  builds. Titles are `Name: What it is`; the second part is the first slide's
+  headline.
+- A case study is a set of `<Slide>`s, and its shape comes from its content:
+  Daily movement follows one day, Content sharing follows one video, and the
+  design system one follows a feature through the build. What they share:
+  - It opens on an **overview** (role, platform, timeline, outcome) and a
+    picture, then the **problem**, and ends on **impact**.
+  - One headline and one or two sentences a slide. Someone who reads only the
+    headlines and looks only at the pictures should still follow it.
+  - A picture that shows a problem is followed by one that shows the solution.
+    Iterations show what failed and why.
+  - The controls are in the same place on every slide. The main button says what
+    it does there, when that isn't "Next".
+  - Impact uses approved figures as `<SlideStat>`s, caveats in the label.
+  - A slide has a finished picture without script, because the server renders
+    it and that's what a reader without JavaScript gets.
+- What a slide shows is a recreation on sample data, a diagram, or a photograph
+  with a license, never a cropped gated screen. Where a real screen exists, give
+  the slide a `screen`, and people with an access link get a button for it.
+- These rules are a starting point. Try a new layout when the story needs it,
+  and rewrite the rule in the open if it works.
 - Structured records — the résumé, skills, selected work — live as typed data
   in `lib/content/resume/<locale>.ts`.
-- Adding a case study should mean adding a file, not editing components.
-- The content layer must accept structured data, not just prose.
+- Adding a case study should mean adding a file, plus a scene for anything that
+  moves in a new way.
 
 ### The gate
 
@@ -137,6 +166,12 @@ change the rule in the open.
   equivalent one instead.
 - `ck/require-data-slot` — exported cksUI components set `data-slot`.
 - `ck/no-literal-copy` — no words written into page or library markup.
+- `ck/transition-names-movement` — transition lists name `translate`, `scale`,
+  or `rotate`, never `transform`.
+
+`npm run e2e` runs the main paths in three browsers, scans every slide with axe,
+and holds the downloads and the map's drawing steps to a budget
+(`e2e/budget.spec.ts`). Don't raise a limit to pass.
 
 What the gate can't judge is the `design-review` skill
 (`.claude/skills/design-review/`), and for copy, the `ux-writing` skill
@@ -158,7 +193,8 @@ This version differs from older App Router code in ways that matter:
 - Use the generated `PageProps<"/route">` and `LayoutProps<"/route">` types
   rather than hand-writing prop types.
 - **Middleware is called Proxy** and lives in `proxy.ts`. There is deliberately
-  no `proxy.ts` here — authorization sits next to the data in `requireAdmin()`.
+  no `proxy.ts` here: every page is static, and the one thing that needs
+  permission, a gated image, is checked in its own route.
 - Cache Components (`use cache`) is **not** enabled. That is considered, not an
   oversight; see `docs/decisions/0001`.
 - Consult `node_modules/next/dist/docs/` before writing framework code. It is
@@ -166,11 +202,14 @@ This version differs from older App Router code in ways that matter:
 
 ## What is published
 
-`lib/flags.ts` decides. The whole portfolio is published. The cover-letter
-system (sign-in, admin, letters) turns on only where `DATABASE_URL` and a
-GitHub OAuth app are set, and in development; elsewhere those routes call
-`notFound()`. Screenshots from inside Vimocity's app are shown only to people with a personal access link
-(`npm run access:link`); everyone else sees a note in their place.
+Everything except case studies with `draft: true`. The visitor log is on where
+`DATABASE_URL` is set. Screens from inside Vimocity's app are shown only to
+people with a personal access link (`npm run access:link`); everyone else sees
+the slide without the button that opens them.
+
+The live database may still hold tables from the cover letter system, which was
+removed in December 2026. Nothing reads them, and `npm run db:generate` will
+want to drop them. Ask before applying a migration that does.
 
 ## Voice
 
@@ -183,9 +222,9 @@ before they feel they've seen everything. A page that leaves a question is one
 that gets a message; a page that answers all of them gets closed. Cut supporting
 detail rather than moving it lower.
 
-**One writer, three registers.** The homepage and 404 are conversational, the
-case studies and résumé talk shop like a product team, and the colophon and
-style guide name the mechanism. The habits are the same in all three:
+**One writer, three registers.** The homepage, About and 404 are conversational,
+the case studies and résumé talk shop like a product team, and the style guide
+names the mechanism. The habits are the same in all three:
 
 - Say it once. An outcome doesn't repeat a bullet; a closing line doesn't
   restate the sentence before it.
@@ -208,8 +247,8 @@ the real figure, the real name, the detail only Caleb would know.
 `check:copy` catches the stock words, the formula, and doubled em dashes; the
 rhythm is the `ux-writing` skill's job. Don't swap one formula for another.
 
-**One name per thing.** Caleb is a senior product designer; his title at Vimocity is
-Senior Product Designer. Vimocity is a workplace health and
+**One name per thing.** The homepage says "Product designer". The Vimocity role on
+the résumé is Senior Product Designer. Vimocity is a workplace health and
 safety platform for utility companies. Its web app is the **web portal** (the
 team's word, so it isn't confused with the mobile app); the Windows app is
 **V-minder**, introduced as "V-minder, the Windows app". People are **workers**,
@@ -236,11 +275,9 @@ metrics appear as percentages, ratios, or multiples — never raw counts of
 users, organizations, or events. The one exception is the company-scale line
 on the résumé (~50,000 users across 75+ organizations).
 
-**Case study badges name the tools and platforms** — `Next.js`, `Storybook`,
-`Web portal`. Not features (SSO, MFA) or concepts (design tokens); those belong
-in the copy. Badges, the colophon, and the style guide are the places
-library-level terms belong, because there naming the tool is the information.
-Everywhere else the rule above still holds.
+**Library-level terms belong in the style guide**, and in About's note on how the
+site is built, because there naming the tool is the information. Everywhere else
+the rule above holds.
 
 **Frontend is one word.** Not "front-end", not "front end" — in body copy, labels,
 frontmatter, and spec rows alike. No exceptions — `npm run check:copy` enforces
@@ -276,9 +313,14 @@ npm run check:contrast
 npm run check:copy
 npm run typecheck
 npm run lint
+npm test
 npm run build
+npm run e2e
 ```
 
+After changing anything in `components/map/scene/`, run `npm run capture:map` and
+commit the pictures. After changing a slide that a homepage feature card flips
+through, do the same with `npm run capture:stops`, which needs the site running.
 Then: dark mode checked with the theme flipped, keyboard pass through every
 interactive element, Lighthouse accessibility and performance ≥ 95.
 
@@ -290,5 +332,5 @@ interactive element, Lighthouse accessibility and performance ≥ 95.
 - Put a screenshot from behind Vimocity's login in the repository. Screens
   anyone can open without an account (the login, a shared playlist, the public
   Storybook at vimui.vimocity.com) are ordinary images, allowlisted in
-  `lib/content/integrity.test.ts`. Everything else is a `<GatedFigure>`, served
+  `lib/content/integrity.test.ts`. Everything else is a slide's `screen`, served
   from the private Blob store. See `docs/decisions/0007-gated-screens.md`.

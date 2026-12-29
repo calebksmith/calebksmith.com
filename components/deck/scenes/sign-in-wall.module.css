@@ -1,0 +1,200 @@
+.wall {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.875rem;
+  height: 100%;
+  font-size: clamp(0.75rem, min(1.3cqw, 3cqh), 1.25rem);
+}
+
+.app {
+  position: relative;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 4.6fr);
+  width: min(66cqw, 135cqh);
+  height: calc(100cqh - var(--clear, 0rem) - 2.625rem);
+  overflow: hidden;
+  border-radius: 0.875rem;
+  box-shadow: 0 1.5cqmin 6cqmin
+    color-mix(in srgb, var(--ck-shade) 40%, transparent);
+}
+
+/* Lines and boxes where the app has words. */
+.top i,
+.side i,
+.videos i {
+  display: block;
+  height: 0.6em;
+  border-radius: 99px;
+  background: var(--ck-screen-blank);
+}
+
+.top {
+  grid-column: 1 / 3;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0.8em 1em;
+  border-bottom: 1px solid var(--ck-border);
+}
+
+.top i:first-child {
+  width: 5.5em;
+  height: 0.8em;
+  background: var(--ck-person-safety);
+}
+
+.top i:nth-child(2) {
+  width: 32%;
+  margin-left: auto;
+}
+
+.top i:last-child {
+  width: 1.6em;
+  height: 1.6em;
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: 1.2em;
+  padding: 1.3em 1em;
+  background: var(--ck-screen-muted);
+}
+
+.side i:first-child {
+  background: var(--ck-person-safety);
+}
+
+.side i:nth-child(even) {
+  width: 74%;
+}
+
+.videos {
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 0.9em;
+  min-height: 0;
+  padding: 1em;
+  transition:
+    filter var(--ck-duration-slow) var(--ck-ease),
+    opacity var(--ck-duration-slow) var(--ck-ease);
+}
+
+.videos span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  min-height: 0;
+}
+
+.videos img {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border-radius: 0.45em;
+  object-fit: cover;
+}
+
+.videos i {
+  width: 62%;
+  height: 0.5em;
+}
+
+.app[data-shut] .videos {
+  filter: blur(5px) saturate(0.4);
+  opacity: 0.5;
+}
+
+.lock {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  display: grid;
+  justify-items: center;
+  gap: 0.6em;
+  width: clamp(9.375rem, 17em, 18.75rem);
+  padding: 1.5em 1.4em;
+  border-radius: 0.875rem;
+  background: var(--ck-card);
+  box-shadow: 0 1cqmin 5cqmin
+    color-mix(in srgb, var(--ck-shade) 35%, transparent);
+  font-size: 1.1em;
+  line-height: 1.2;
+  text-align: center;
+  translate: -50% -50%;
+  opacity: 0;
+  scale: 0.92;
+  transition:
+    opacity var(--ck-duration-base) var(--ck-ease),
+    scale var(--ck-duration-moderate) var(--ck-ease);
+}
+
+.app[data-shut] .lock {
+  opacity: 1;
+  scale: 1;
+}
+
+.lock svg {
+  width: 2.6em;
+  height: 2.6em;
+}
+
+.lock i {
+  width: 100%;
+  height: 1.9em;
+  border: var(--ck-control-edge) solid var(--ck-input);
+  border-radius: 0.4em;
+}
+
+.lock[data-bumped] {
+  animation: bump var(--ck-duration-slow) var(--ck-ease);
+}
+
+@keyframes bump {
+  20% {
+    box-shadow: 0 0 0 4px var(--ck-screen-negative-foreground);
+    translate: calc(-50% + 0.6rem) -50%;
+  }
+
+  55% {
+    box-shadow: 0 0 0 4px var(--ck-screen-negative-foreground);
+    translate: calc(-50% - 0.4rem) -50%;
+  }
+}
+
+@container (max-aspect-ratio: 23 / 20) or (max-width: 32.5rem) {
+  .wall {
+    align-content: center;
+  }
+
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100cqw, 90cqh);
+    height: min(100cqh - 2.875rem, 120cqw);
+  }
+
+  .top {
+    grid-column: 1;
+  }
+
+  .side {
+    display: none;
+  }
+}
+
+/* A short, wide window. */
+@container (max-height: 22rem) and (min-width: 40rem) {
+  .app {
+    height: calc(100cqh - var(--clear, 0rem) + 0.5rem);
+  }
+
+  .lock {
+    gap: 0.4em;
+    padding: 0.8em 1.2em;
+  }
+
+  .wall > :last-child {
+    display: none;
+  }
+}

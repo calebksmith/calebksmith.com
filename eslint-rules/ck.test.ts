@@ -99,3 +99,22 @@ tester.run("no-literal-copy", rule("no-literal-copy"), {
     { code: `<nav aria-label="Breadcrumb" />`, errors: 1 },
   ],
 });
+
+tester.run("transition-names-movement", rule("transition-names-movement"), {
+  valid: [
+    `<div className="transition-[opacity,translate] translate-y-4" />`,
+    `cn("transition-[color,scale] active:scale-97")`,
+    // Tailwind's own utility already lists translate, scale, and rotate.
+    `<div className="transition-transform group-hover:translate-x-1" />`,
+  ],
+  invalid: [
+    {
+      code: `<div className="transition-[opacity,transform] translate-y-3" />`,
+      errors: 1,
+    },
+    {
+      code: `cn("hover:-translate-y-1", "transition-[color,transform,box-shadow]")`,
+      errors: 1,
+    },
+  ],
+});

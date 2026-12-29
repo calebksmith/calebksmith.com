@@ -7,38 +7,22 @@
 
 export { Badge, type BadgeProps } from "./badge";
 export { Button, type ButtonProps } from "./button";
-export {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "./card";
-export {
-  ControlBar,
-  ControlButton,
-  ControlLink,
-  ControlToggle,
-} from "./control-bar";
 export { Eyebrow, type EyebrowProps } from "./eyebrow";
-export { DeviceFigure } from "./device-figure";
-export { Figure } from "./figure";
 export { Icon, type IconName } from "./icon";
+export { InspectToggle } from "./inspect-toggle";
 export { Inspector, type InspectorLabels } from "./inspector";
-export { Medal, MEDALS, type MedalName } from "./medal";
-export { Monogram } from "./monogram";
 export { PageTitle } from "./page-title";
-export { SiteFooter } from "./site-footer";
-export { Skeleton } from "./skeleton";
-export { SkipLink } from "./skip-link";
 export {
-  SiteHeader,
-  type SiteHeaderLabels,
-  type WorkItem,
-} from "./site-header";
-export { SpecList, SpecRow } from "./spec-list";
-export { Stat, StatGroup } from "./stat";
+  PEOPLE,
+  PersonButton,
+  PersonFace,
+  PersonTag,
+  type Person,
+} from "./person-tag";
+export { SiteFooter } from "./site-footer";
+export { SkipLink } from "./skip-link";
+export { SiteHeader, type WorkItem } from "./site-header";
+export { SiteMenu, type SiteMenuLabels } from "./site-menu";
 export {
   Table,
   TableBody,
@@ -47,7 +31,6 @@ export {
   TableHeader,
   TableRow,
 } from "./table";
-export { Tabs } from "./tabs";
-export { StatusDot } from "./status-dot";
 export { ThemeSwitcher, type ThemeSwitcherLabels } from "./theme-switcher";
+export { MotionSwitch, type MotionSwitchLabels } from "./motion-switch";
 export { cn } from "./lib/cn";

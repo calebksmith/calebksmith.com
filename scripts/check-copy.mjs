@@ -49,8 +49,8 @@ const RULES = [
   },
   {
     id: "component-count",
-    // The VimUI component count appears in several places — the hero, a bento
-    // card, the résumé, and the case study. It once drifted into "51" and
+    // The VimUI component count appears in several places: the map, the
+    // résumé, and the case study. It once drifted into "51" and
     // "50+" at the same time, which is the kind of thing an interviewer
     // notices and every other number on the page then pays for.
     pattern: /\b\d{2} components\b/g,
@@ -215,9 +215,10 @@ const INTERNAL_RULES = [
     id: "email-address",
     // A personal address in a public file. The GitHub no-reply form is the
     // one that belongs in commit metadata; a `user:pass@host` URL is not an
-    // email and is skipped by the lookbehind.
+    // email and is skipped by the lookbehind. `.example` is reserved for
+    // samples, so nobody can have an address there.
     pattern:
-      /(?<![:/\w])[\w.%+-]+@(?!users\.noreply\.github\.com)[\w-]+\.[\w.-]*[a-z]{2,}\b/gi,
+      /(?<![:/\w])[\w.%+-]+@(?!users\.noreply\.github\.com|[\w-]+\.example\b)[\w-]+\.[\w.-]*[a-z]{2,}\b/gi,
     message: "is an email address in a public file",
   },
 ];

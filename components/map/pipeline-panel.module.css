@@ -1,0 +1,385 @@
+.pipeline {
+  --between: linear-gradient(
+    90deg,
+    var(--ck-tool-system),
+    var(--ck-tool-between),
+    var(--ck-tool-agents)
+  );
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  grid-template-rows: auto 1fr;
+  gap: 1rem 2rem;
+  align-items: start;
+  /* Room for a step's details, so opening one doesn't move the steps. */
+  min-height: 13.5rem;
+}
+
+.pipeline p {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* --- The line now, and the line before AI ---------------------------------- */
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.head p {
+  color: var(--ck-muted-foreground);
+}
+
+.eras {
+  display: flex;
+  flex: none;
+}
+
+.eras button {
+  min-height: var(--ck-tap);
+  padding: 0 1rem;
+  border: 1px solid var(--ck-input);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    background-color var(--ck-duration-fast) var(--ck-ease),
+    border-color var(--ck-duration-fast) var(--ck-ease);
+}
+
+.eras button:first-child {
+  border-radius: var(--ck-radius-control) 0 0 var(--ck-radius-control);
+}
+
+.eras button:last-child {
+  margin-left: -1px;
+  border-radius: 0 var(--ck-radius-control) var(--ck-radius-control) 0;
+}
+
+.eras button:hover {
+  background: var(--ck-raised);
+}
+
+/* The two share an edge, and the chosen one draws over it. */
+.eras button[aria-pressed="true"] {
+  z-index: 1;
+  border-color: var(--ck-primary);
+  background: var(--ck-accent);
+  color: var(--ck-accent-foreground);
+}
+
+.eras button:focus-visible {
+  z-index: 2;
+}
+
+/* --- The steps, in order along one line ------------------------------------ */
+
+.line {
+  display: grid;
+  grid-template-columns: repeat(var(--steps), minmax(min-content, 1fr));
+  gap: 0.75rem 0.875rem;
+  align-content: start;
+}
+
+.line > li {
+  position: relative;
+  display: grid;
+}
+
+/* The line between one number and the next. */
+.line > li:not(.details, :nth-last-child(2))::before {
+  content: "";
+  position: absolute;
+  left: 2.25rem;
+  right: -0.625rem;
+  top: 1.125rem;
+  height: 1px;
+  background: var(--ck-border);
+}
+
+.line button {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.5rem;
+  min-width: min-content;
+  min-height: var(--ck-tap);
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  border-radius: var(--ck-radius-lg);
+  font-family: var(--font-sans);
+  text-align: left;
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--ck-border);
+  border-radius: 50%;
+  background: var(--ck-card);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--ck-duration-fast) var(--ck-ease),
+    color var(--ck-duration-fast) var(--ck-ease);
+}
+
+/* A ring in the tools' colors marks a step that uses AI. */
+.line [data-ai] .number {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--fill, var(--ck-card)), var(--fill, var(--ck-card)))
+      padding-box,
+    var(--between) border-box;
+}
+
+.line button:hover .number {
+  --fill: var(--ck-raised);
+  background-color: var(--ck-raised);
+}
+
+.line button[aria-expanded="true"] .number {
+  --fill: var(--ck-primary);
+  background-color: var(--ck-primary);
+  color: var(--ck-primary-foreground);
+}
+
+.name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.line button[aria-expanded="true"] .name {
+  font-weight: 700;
+}
+
+/* What a step does opens right under it, pointing at its number. */
+.line > .details {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.details > p {
+  color: var(--ck-muted-foreground);
+}
+
+.line > .opened {
+  display: block;
+  justify-self: start;
+  width: min(27.5rem, 100%);
+  margin-top: 0;
+  padding: 0.8125rem 1.125rem 0.875rem;
+  border-radius: 12px;
+  background: var(--ck-muted);
+  transition: translate var(--ck-duration-moderate) var(--ck-ease-move);
+}
+
+.opened::before {
+  content: "";
+  position: absolute;
+  left: var(--pointer, 34px);
+  top: -5px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 3px 0 0;
+  background: inherit;
+  rotate: 45deg;
+}
+
+.opened > p {
+  position: relative;
+  color: var(--ck-foreground);
+}
+
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+  margin-top: 0.625rem;
+}
+
+.kinds li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--ck-muted-foreground);
+}
+
+.kinds svg {
+  width: 1rem;
+}
+
+/* --- What powers them ---------------------------------------------------------- */
+
+.sources {
+  grid-area: 1 / 2 / span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-self: stretch;
+  padding-left: 2rem;
+  border-left: 1px solid var(--ck-border);
+}
+
+.sources h3 {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--ck-muted-foreground);
+}
+
+.sources button {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: var(--ck-radius-lg);
+  background: var(--ck-tool-system);
+  color: var(--ck-tool-foreground);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  transition: filter var(--ck-duration-fast) var(--ck-ease);
+}
+
+/* The space between two of them belongs to both, for a finger. */
+.sources button::after {
+  content: "";
+  position: absolute;
+  inset: -0.25rem 0;
+}
+
+.sources [data-tool="agents"] {
+  background: var(--ck-tool-agents);
+}
+
+.sources [data-tool="guardrails"] {
+  background: var(--between);
+}
+
+.sources button:hover {
+  filter: brightness(1.08);
+}
+
+.pipeline[data-era="before"] .sources button {
+  filter: saturate(0.1);
+}
+
+.sources button[data-idle] {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--ck-border);
+  color: var(--ck-muted-foreground);
+}
+
+.sources button[aria-expanded="true"] {
+  background: var(--ck-primary);
+  color: var(--ck-primary-foreground);
+  filter: none;
+}
+
+.sources p {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ck-muted-foreground);
+}
+
+/* --- Smaller windows -------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .pipeline {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    gap: 1.25rem;
+  }
+
+  .line {
+    column-gap: 0.5rem;
+  }
+
+  .line > li:not(.details)::before {
+    right: -0.375rem;
+  }
+
+  .line button {
+    padding-right: 0.375rem;
+  }
+
+  .name {
+    font-size: 0.8125rem;
+  }
+
+  .sources {
+    padding-left: 1.25rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .pipeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+    min-height: 0;
+  }
+
+  .line {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 0.75rem;
+  }
+
+  .line > li:not(.details, :nth-last-child(2))::before {
+    display: none;
+  }
+
+  .line button {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    align-content: center;
+    gap: 0.625rem;
+  }
+
+  .name {
+    font-size: 0.875rem;
+  }
+
+  .line > .details {
+    grid-row: auto;
+    order: 99 !important;
+    margin: 0.375rem 0 0;
+  }
+
+  .line > .opened {
+    order: var(--under) !important;
+    width: auto;
+    margin: 0.375rem 0 0.5rem;
+  }
+
+  .head {
+    flex-wrap: wrap;
+  }
+
+  .sources {
+    grid-area: auto;
+    padding: 0.875rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--ck-border);
+  }
+
+  .sources button {
+    min-height: var(--ck-tap);
+  }
+}

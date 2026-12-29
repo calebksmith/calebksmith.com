@@ -1,0 +1,172 @@
+/* The confetti covers the whole slide, so the scene can't clip or measure it:
+   it reaches past the scene by more than any window is wide. */
+.confetti {
+  position: absolute;
+  inset: calc(var(--rise) * -1) calc(var(--edge) * -1)
+    calc(var(--rise) * -1) -48cqw;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.window {
+  width: min(100cqw, 124cqh);
+  height: min(84cqh, 66cqw);
+  font-size: clamp(0.75rem, min(1.95cqw, 2.8cqh), 1.3125rem);
+}
+
+.columns {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 1.2em;
+  min-height: 0;
+  padding: 0.3em 1.4em 1.4em;
+}
+
+.winner {
+  display: grid;
+  place-content: center;
+  place-items: center;
+  gap: 0.25em;
+  border-radius: 0.9em;
+  background: var(--ck-accent);
+  text-align: center;
+  transition:
+    background-color var(--ck-duration-moderate) var(--ck-ease),
+    color var(--ck-duration-moderate) var(--ck-ease);
+}
+
+.winner svg {
+  width: 5.2em;
+  height: 5.2em;
+  color: var(--ck-primary);
+  transition: color var(--ck-duration-moderate) var(--ck-ease);
+}
+
+.winner b {
+  font-size: 1.7em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.prize[data-awarded] .winner {
+  background: var(--ck-screen-accent-foreground);
+  color: var(--ck-screen);
+}
+
+.prize[data-awarded] .winner svg {
+  color: inherit;
+  animation: cheer 700ms var(--ck-ease);
+}
+
+@keyframes cheer {
+  30% {
+    scale: 1.22;
+    rotate: -7deg;
+  }
+
+  60% {
+    rotate: 5deg;
+  }
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tasks > b {
+  font-size: 1.15em;
+}
+
+.tasks > small {
+  margin-bottom: 0.5em;
+  color: var(--ck-muted-foreground);
+  font-size: 0.98em;
+}
+
+.tasks li {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.75em 0;
+  border-top: 1px solid var(--ck-border);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.tasks > button {
+  margin-top: auto;
+}
+
+.awarded {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+@container (max-width: 34rem) {
+  .window {
+    width: 100%;
+    height: min(100cqh, 100cqw);
+  }
+
+  .columns {
+    grid-template-columns: 0.8fr 1.2fr;
+    padding: 0.2em 1em 1em;
+  }
+
+  .winner svg {
+    width: 3.8em;
+    height: 3.8em;
+  }
+
+  .winner b {
+    font-size: 1.25em;
+  }
+}
+
+/* A short phone. */
+@container (max-width: 34rem) and (max-height: 18rem) {
+  .window {
+    height: 100cqh;
+  }
+
+  .tasks li {
+    padding: 0.4em 0;
+  }
+}
+
+/* The shortest: the list of tasks says how many are done. */
+@container (max-width: 34rem) and (max-height: 14rem) {
+  .tasks > small {
+    display: none;
+  }
+
+  .tasks > b {
+    margin-bottom: 0.3em;
+  }
+
+  .tasks li {
+    padding: 0.2em 0;
+  }
+
+  .tasks > button {
+    min-height: var(--ck-tap);
+  }
+
+  .window > :first-child {
+    padding-block: 0.6em 0.3em;
+  }
+
+  .columns {
+    padding-bottom: 0.6em;
+  }
+}

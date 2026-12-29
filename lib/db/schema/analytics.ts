@@ -5,8 +5,7 @@ import { index, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
  *
  * Kept to what answers "is anyone reading it, from where, and did the link I
  * sent get opened". The visitor is usually someone in a hiring process who
- * consented to nothing, so the rules are the cover letter log's: no cookies of
- * our own, no fingerprinting, no third-party script, and never a raw IP. See
+ * consented to nothing, so there are rules: no cookies of our own, no fingerprinting, no third-party script, and never a raw IP. See
  * docs/decisions/0008-visitor-analytics.md.
  *
  * `visitor_hash` is salted and changes every day, so a visitor counts once per

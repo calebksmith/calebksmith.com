@@ -11,12 +11,10 @@ import { cn } from "./lib/cn";
 const button = cva(
   [
     "inline-flex items-center justify-center gap-2 whitespace-nowrap",
-    "rounded-md font-medium",
+    "rounded-control font-sans font-semibold",
     // Press: a small scale-down while held, back on release. Transform is
     // named with the colors so both ease on the site curve.
-    "transition-[color,background-color,border-color,box-shadow,transform] active:scale-97",
-    // 44px minimum target, enforced here rather than remembered at call sites.
-    "min-h-tap",
+    "transition-[color,background-color,border-color,box-shadow,scale] active:scale-97",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
     "disabled:pointer-events-none disabled:opacity-50",
   ],
@@ -34,15 +32,17 @@ const button = cva(
         primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
         secondary: "bg-accent text-accent-foreground hover:bg-accent-hover",
         outline:
-          "border border-input bg-background text-foreground hover:border-primary hover:bg-raised",
+          "border-control border-input bg-background text-foreground hover:border-primary hover:bg-raised",
         ghost:
           "text-foreground hover:bg-raised hover:ring-1 hover:ring-inset hover:ring-border",
       },
       size: {
-        // Padding varies; the 44px floor above does not.
-        sm: "px-3 text-xs",
-        md: "px-4 text-sm",
-        lg: "px-6 text-base",
+        // 44px is the smallest target, enforced here rather than remembered at
+        // call sites.
+        sm: "min-h-tap px-3 text-xs",
+        md: "min-h-tap px-4 text-sm",
+        // The page's one main button. The same height as Next in a case study.
+        lg: "min-h-12 px-5 text-base",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },

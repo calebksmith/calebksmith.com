@@ -10,14 +10,13 @@ import { isBot, visitorFromHeaders } from "@/lib/visitor";
  * Opening a personal access link.
  *
  * A valid token becomes two cookies — the token itself, httpOnly, and a
- * readable flag that only tells the page which version of a gated figure to
- * show — and the visitor lands on the homepage, at the top. An invalid or
+ * readable flag that only tells the page to show the buttons that open real
+ * screens — and the visitor lands on the homepage, at the top. An invalid or
  * expired link lands in the same place with nothing set: no error page
  * confirming that the link format exists, and nothing a guess can learn from.
  *
- * No `#work` fragment. It opened the page scrolled past the hero to the first
- * case study, so the first thing a reader saw was the middle of the page.
- * Someone opening a link they were sent starts where every other visitor does.
+ * No fragment, which would open the map on one area. Someone opening a link
+ * they were sent starts where every other visitor does.
  */
 export async function GET(
   request: NextRequest,

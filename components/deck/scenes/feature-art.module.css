@@ -1,0 +1,426 @@
+/* The features the agent builds, drawn small. Everything is in `em`, so the
+   slide decides the size by setting one font size. */
+
+.panel {
+  width: min(100%, 27em);
+  padding: 1.5em;
+  border-radius: 0.9em;
+  box-shadow: 0 0.6em 2em color-mix(in srgb, var(--ck-shade) 13%, transparent);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.title {
+  margin-bottom: 0.7em;
+  font-size: 1.4em;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* --- What's in a panel ------------------------------------------------------- */
+
+.field {
+  color: var(--ck-muted-foreground);
+}
+
+.field + .field {
+  margin-top: 0.8em;
+}
+
+.field span {
+  display: block;
+  margin-top: 0.35em;
+  padding: 0.65em 0.8em;
+  border: var(--ck-control-edge) solid var(--ck-input);
+  border-radius: 0.55em;
+  color: var(--ck-card-foreground);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.2em 7.8em 1fr 1.9em;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.5em 0.4em;
+  border-radius: 0.5em;
+  font-weight: 500;
+}
+
+.row[data-marked] {
+  background: var(--ck-accent);
+}
+
+.row i {
+  height: 0.6em;
+  overflow: hidden;
+  border-radius: 1em;
+  background: var(--ck-screen-blank);
+}
+
+.row i::before {
+  content: "";
+  display: block;
+  width: var(--share);
+  height: 100%;
+  border-radius: 1em;
+  background: var(--ck-primary);
+}
+
+.row b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em;
+}
+
+.tile {
+  position: relative;
+  padding: 0.6em 0.8em;
+  border-radius: 0.6em;
+  background: var(--ck-screen-muted);
+  color: var(--ck-screen-muted-foreground);
+  font-size: 0.95em;
+}
+
+.tile b {
+  display: block;
+  color: var(--ck-card-foreground);
+  font-size: 1.9em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.tile[data-tone] b {
+  color: inherit;
+}
+
+.tile[data-tone="positive"] {
+  background: var(--ck-screen-positive);
+  color: var(--ck-screen-positive-foreground);
+}
+
+.tile[data-tone="negative"] {
+  background: var(--ck-screen-negative);
+  color: var(--ck-screen-negative-foreground);
+}
+
+.tile[data-tone="warning"] {
+  background: var(--ck-screen-warning);
+  color: var(--ck-screen-warning-foreground);
+}
+
+.tile[data-tone="accent"] {
+  background: var(--ck-accent);
+  color: var(--ck-accent-foreground);
+}
+
+.mistake {
+  position: absolute;
+  right: 0.5em;
+  top: 0.5em;
+  padding: 0.2em 0.55em;
+  border-radius: 0.4em;
+  background: var(--ck-screen-negative-foreground);
+  color: var(--ck-screen);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 0.9em;
+  color: var(--ck-muted-foreground);
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.week i {
+  display: grid;
+  place-items: center;
+  height: 1.9em;
+  margin-top: 0.3em;
+}
+
+.week i::before {
+  content: "";
+  width: 1.05em;
+  height: 1.05em;
+  border-radius: 50%;
+  background: var(--ck-screen-blank);
+}
+
+.week [data-done] i::before {
+  background: var(--ck-screen-warning-foreground);
+}
+
+.draft .week [data-done] i::before {
+  background: var(--ck-primary);
+}
+
+.week[data-joined] [data-done] i::before {
+  background: var(--ck-screen-positive-foreground);
+}
+
+.week[data-joined] [data-streak] i {
+  background: var(--ck-screen-positive);
+}
+
+.week[data-joined] :not([data-streak]) + [data-streak] i {
+  border-radius: 1em 0 0 1em;
+}
+
+.week[data-joined] [data-streak]:last-child i {
+  border-radius: 0 1em 1em 0;
+}
+
+/* A phone's gate has the height of one field. */
+@container (max-width: 34rem) {
+  .draft .field + .field {
+    display: none;
+  }
+}
+
+/* --- What the gate looks at ---------------------------------------------------- */
+
+.draft {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.8em;
+  margin-top: 1.5em;
+  padding: 0 1.3em;
+  border-radius: 0.55em;
+  background: var(--ck-primary);
+  color: var(--ck-primary-foreground);
+  font-weight: 600;
+}
+
+/* Breaking a rule changes the feature as well as the list, and a dashed line
+   shows where. */
+.draft[data-broken~="color"] .action,
+.draft[data-broken~="color"] .row i::before,
+.draft[data-broken~="color"] .week [data-done] i::before {
+  background: var(--raw);
+}
+
+.draft[data-broken~="color"] .action {
+  color: var(--ck-card-foreground);
+}
+
+.draft[data-broken~="type"] .title {
+  font:
+    italic 700 1.72em Georgia,
+    serif;
+  letter-spacing: 0.02em;
+}
+
+.draft[data-broken~="color"] .action,
+.draft[data-broken~="type"] .title,
+.draft[data-broken~="states"] .hold {
+  border-radius: 0.4em;
+  outline: 2px dashed var(--ck-screen-negative-foreground);
+  outline-offset: 0.25rem;
+}
+
+.draft[data-broken~="fit"] .panel {
+  overflow: hidden;
+  box-shadow:
+    inset -0.3rem 0 var(--ck-screen-negative-foreground),
+    0 0.6em 2em color-mix(in srgb, var(--ck-shade) 13%, transparent);
+}
+
+.draft[data-broken~="fit"] .hold > div {
+  width: 122%;
+}
+
+.draft[data-broken~="states"] .hold > div {
+  visibility: hidden;
+}
+
+/* Fixed, it loads the way it should. */
+.draft:not([data-broken~="states"]) .hold {
+  animation: load var(--ck-duration-slow) var(--ck-ease);
+}
+
+@keyframes load {
+  from {
+    opacity: 0.25;
+  }
+}
+
+.draft[data-broken~="components"] .action {
+  min-height: 2.2em;
+  border: 2px solid var(--ck-screen-foreground);
+  border-radius: 99px;
+  font-style: italic;
+  outline: 2px dashed var(--ck-screen-warning-foreground);
+  outline-offset: 0.25rem;
+}
+
+/* --- Two screens to sign in with ------------------------------------------------ */
+
+.terminals {
+  display: grid;
+  grid-template-columns: minmax(0, 13.5em) auto;
+  align-items: end;
+  justify-content: center;
+  gap: 1.1em;
+  width: 100%;
+}
+
+.terminals p {
+  margin-top: 0.5em;
+  color: var(--ck-muted-foreground);
+  font-weight: 600;
+  text-align: center;
+}
+
+.monitor,
+.phone {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: 0.6em;
+  border: 0.5em solid var(--ck-device);
+  box-shadow: 0 0 0 1px var(--ck-device-metal);
+  font-weight: 500;
+  text-align: center;
+}
+
+.monitor {
+  aspect-ratio: 16 / 11;
+  padding: 0.9em;
+  border-radius: 0.8em;
+}
+
+.phone {
+  width: 7.6em;
+  height: 15.4em;
+  padding: 1.6em 0.5em 1em;
+  border-width: 0.42em;
+  border-radius: 1.5em;
+}
+
+.phone::before,
+.phone::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  border-radius: 1em;
+  background: var(--ck-device);
+  translate: -50%;
+}
+
+.phone::before {
+  top: 0.45em;
+  width: 2.2em;
+  height: 0.6em;
+}
+
+.phone::after {
+  bottom: 0.4em;
+  width: 2.8em;
+  height: 0.22em;
+  opacity: 0.5;
+}
+
+.stand {
+  display: block;
+  width: 3.4em;
+  height: 1.1em;
+  margin: 0 auto;
+  border-radius: 0.16em;
+  background:
+    linear-gradient(var(--ck-device-metal), var(--ck-device-metal)) 50% 0 /
+      1.3em 100% no-repeat,
+    linear-gradient(var(--ck-device-metal), var(--ck-device-metal)) 0 100% /
+      100% 0.32em no-repeat;
+}
+
+.terminals b {
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.terminals small {
+  color: var(--ck-muted-foreground);
+  font-size: 0.92em;
+}
+
+.terminals [data-tone="in"] {
+  background: var(--ck-screen-positive);
+  color: var(--ck-screen-positive-foreground);
+}
+
+.terminals [data-tone="out"] {
+  background: var(--ck-screen-negative);
+  color: var(--ck-screen-negative-foreground);
+}
+
+.terminals [data-tone] small {
+  color: inherit;
+}
+
+.link {
+  padding: 0.5em 0.8em;
+  border-radius: 0.5em;
+  background: var(--ck-primary);
+  color: var(--ck-primary-foreground);
+  font-weight: 600;
+}
+
+.terminals .digits {
+  font-size: 1.2em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.code {
+  display: flex;
+  gap: 0.28em;
+  width: 100%;
+  max-width: 12em;
+}
+
+.code i {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  height: 2.1em;
+  border: var(--ck-control-edge) solid var(--ck-input);
+  border-radius: 0.35em;
+  font-style: normal;
+}
+
+.code b {
+  animation: appear var(--ck-duration-base) var(--ck-ease)
+    calc(var(--index) * 130ms) backwards;
+}
+
+.late {
+  animation: appear var(--ck-duration-moderate) var(--ck-ease) 900ms backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}

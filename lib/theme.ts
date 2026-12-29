@@ -22,11 +22,21 @@ export const MODE_COOKIE = "ck-mode";
  */
 export const INSPECT_ATTRIBUTE = "data-inspect";
 
+/**
+ * The visitor's own "reduce motion" choice, for anyone whose device does not
+ * ask for it but who wants the page still. Stamped on <html> as
+ * `data-motion="reduce"`; the stylesheet treats it exactly like
+ * `prefers-reduced-motion: reduce`. Only ever adds stillness: a device that
+ * asks for reduced motion keeps it whatever this says.
+ */
+export const MOTION_COOKIE = "ck-motion";
+export const MOTION_ATTRIBUTE = "data-motion";
+
 /** A year. The preference is not sensitive and should outlive the session. */
 export const THEME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 /** Theme and mode values. Their labels are copy, in `lib/i18n/messages/`. */
-export const THEMES = ["default", "ember", "contrast"] as const;
+export const THEMES = ["default", "contrast"] as const;
 
 export const MODES = ["system", "light", "dark"] as const;
 

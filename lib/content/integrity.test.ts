@@ -18,9 +18,9 @@ import { parseFrontmatter, toCaseStudy, type CaseStudy } from "./frontmatter";
  * `<Link href>` to a dead route is valid TypeScript, passes lint, and builds.
  * It 404s for a reader.
  *
- * It has already been a live risk here: two case studies are named by title in
- * the homepage hero, and the résumé data references slugs by hand. With more
- * than one locale, each of those exists once per language.
+ * It is a live risk here: the map's feature cards open a study at one of its
+ * slides, by id, and the résumé data references slugs by hand. With more than
+ * one locale, each of those exists once per language.
  */
 
 const WORK_DIR = join(process.cwd(), "src/content/work");
@@ -58,6 +58,13 @@ const published = new Set(studies.filter((s) => !s.draft).map((s) => s.slug));
 const reachableFrom = (study: { draft: boolean }) =>
   study.draft ? slugs : published;
 
+/** The ids of a study's slides, in order. Each is an address: `/work/x#id`. */
+function slidesOf(study: CaseStudy): string[] {
+  return [...study.body.matchAll(/<Slide\s[^>]*?\bid="([^"]+)"/g)].map(
+    (match) => match[1],
+  );
+}
+
 /** Every `/work/<slug>` reference in a file, wherever it appears. */
 function workLinks(source: string): string[] {
   return [...source.matchAll(/\/work\/([a-z0-9-]+)/g)].map((m) => m[1]);
@@ -91,27 +98,33 @@ describe("case study files", () => {
   it.each(
     LOCALES.flatMap((l) => byLocale[l].map((s) => [l, s.slug, s] as const)),
   )(
-    "%s/%s has a summary short enough to sit on a card",
+    "%s/%s has a summary short enough for a search result",
     (_locale, _slug, study) => {
       expect(study.summary.length).toBeGreaterThan(20);
-      // Long enough to say something, short enough not to overrun the tile.
+      // Long enough to say something, short enough not to be cut far short.
       expect(study.summary.length).toBeLessThan(240);
     },
   );
 
   it.each(studies.map((s) => [s.slug, s] as const))(
-    "%s has a body with a Problem section",
+    "%s tells its story in slides: an overview, a problem, and where it ended",
     (_slug, study) => {
-      expect(study.body).toMatch(/^## Problem$/m);
+      const slides = slidesOf(study);
+      expect(slides.length).toBeGreaterThan(3);
+      expect(new Set(slides).size).toBe(slides.length);
+      expect(slides).toEqual(
+        expect.arrayContaining(["overview", "problem", "impact"]),
+      );
+      expect(slides[0]).toBe("overview");
     },
   );
 });
 
 describe("every locale has every case study", () => {
   // A translation is the same study in another language: same slug, same
-  // badges, same place in the ecosystem. Titles and prose are the only things
-  // allowed to differ, so a missing file or a drifted badge fails here rather
-  // than as a 404 or a grid that reshuffles when you switch language.
+  // place in the order, same slides. Titles and prose are the only things
+  // allowed to differ, so a missing file or a renamed slide fails here rather
+  // than as a 404 or a link that opens the wrong part of the story.
   const others: Locale[] = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
 
   if (others.length === 0) {
@@ -127,10 +140,10 @@ describe("every locale has every case study", () => {
 
     for (const study of studies) {
       const other = translated.find((s) => s.slug === study.slug)!;
-      expect(other.area, `${locale}/${study.slug} area`).toBe(study.area);
       expect(other.order, `${locale}/${study.slug} order`).toBe(study.order);
-      expect(other.stack, `${locale}/${study.slug} stack`).toEqual(study.stack);
-      expect(other.year, `${locale}/${study.slug} year`).toBe(study.year);
+      expect(slidesOf(other), `${locale}/${study.slug} slides`).toEqual(
+        slidesOf(study),
+      );
     }
   });
 });
@@ -149,19 +162,6 @@ describe("internal links resolve", () => {
   );
 
   it.each(studies.map((s) => [s.slug, s] as const))(
-    "%s connects only to case studies that exist",
-    (slug, study) => {
-      for (const target of study.connects) {
-        expect(
-          reachableFrom(study).has(target),
-          `${slug} connects to "${target}"${slugs.has(target) ? ", a draft" : ""}`,
-        ).toBe(true);
-        expect(target, `${slug} connects to itself`).not.toBe(slug);
-      }
-    },
-  );
-
-  it.each(studies.map((s) => [s.slug, s] as const))(
     "%s does not link to itself",
     (slug, study) => {
       expect(workLinks(study.body)).not.toContain(slug);
@@ -169,9 +169,8 @@ describe("internal links resolve", () => {
   );
 
   it("every /work/ link in the copy points at a real case study", () => {
-    // The class of bug this exists for: the hero names case studies by title
-    // and slug, the résumé links them by slug, and nothing else would notice
-    // if one were renamed.
+    // The class of bug this exists for: the résumé links case studies by slug,
+    // and nothing else would notice if one were renamed.
     const sources = [
       ...sourcesIn("lib/i18n/messages"),
       ...sourcesIn("lib/content/resume"),
@@ -190,28 +189,19 @@ describe("internal links resolve", () => {
   });
 
   it.each(LOCALES)(
-    "the %s hero's case study titles still match the case studies",
+    "every stop on the %s map's feature cards is a slide of its study",
     (locale) => {
-      // A slug can survive a retitle. This catches the other half — in each
-      // language, against that language's own titles.
-      // Only case study links carry a case study title; a link to another
-      // page (the colophon) is checked by the /work/ link test above.
-      const links = messages[locale].home.hero.prompts
-        .map((prompt) => prompt.link)
-        .filter(
-          (link): link is NonNullable<typeof link> =>
-            link !== null && link.href.startsWith("/work/"),
-        );
-      expect(links.length).toBeGreaterThan(0);
+      const cards = Object.entries(messages[locale].map.features.cards);
+      expect(cards.length).toBeGreaterThan(0);
 
-      for (const link of links) {
-        const slug = link.href.replace("/work/", "");
+      for (const [slug, { stops }] of cards) {
         const study = byLocale[locale].find((s) => s.slug === slug);
-        expect(study, `hero links to ${link.href}`).toBeDefined();
-        expect(
-          link.title,
-          `hero calls ${link.href} "${link.title}" but it is titled "${study!.title}"`,
-        ).toBe(study!.title);
+        expect(study, `a card opens /work/${slug}`).toBeDefined();
+        for (const { slide } of stops) {
+          expect(slidesOf(study!), `${slug} has no slide "${slide}"`).toContain(
+            slide,
+          );
+        }
       }
     },
   );
@@ -224,65 +214,65 @@ describe("internal links resolve", () => {
  * named here — so adding one is a decision someone makes on purpose, and a
  * logged-in screenshot can't drift back in with the next batch of images.
  */
-const PUBLIC_MEDIA = [
-  "login/account-flow.webp",
-  "login/mobile-login.webp",
-  "login/web-login-wide.webp",
-  "playlists/shared-page.webp",
-  "playlists/shared-page-dark.webp",
-  // Review Desk is my own extension, shown on its sample data, not Vimocity's app.
-  "review-desk/list.webp",
-  "review-desk/list-dark.webp",
-  "review-desk/briefing.webp",
-  "review-desk/briefing-dark.webp",
-  "review-desk/checklist.webp",
-  "review-desk/checklist-dark.webp",
-  "vimui/media-card.webp",
-];
+const PUBLIC_MEDIA: Record<string, readonly string[]> = {
+  // Each study's first picture. Content sharing's is an Unsplash photo of
+  // workers in hard hats. The other two are drawings on sample data, of the
+  // Daily 5 and of VimUI components (see docs/decisions/0010).
+  "content-sharing": ["overview"],
+  "design-system": ["overview"],
+  // The office is an Unsplash photo. The reminder is a recreation on sample
+  // data, around an Unsplash photo.
+  "daily-movement": ["office", "overview", "reminder-phones"],
+  // The homepage map, drawn by `npm run capture:map`.
+  map: ["map", "map-before"],
+  // The moves in the Daily 5 video: Unsplash photos.
+  moves: ["arms", "lunge", "reach", "side"],
+  // The faces on person tags: Unsplash portraits, cut out onto a flat color.
+  people: ["admin", "desk", "field", "lead", "safety"],
+  // The slides a feature card flips through, captured from this site.
+  stops: Object.entries(messages[DEFAULT_LOCALE].map.features.cards).flatMap(
+    ([slug, { stops }]) =>
+      stops.flatMap(({ slide }) => [
+        `${slug}-${slide}`,
+        `${slug}-${slide}-dark`,
+      ]),
+  ),
+  // Stills in the sample video library: Unsplash photos.
+  videos: [
+    "brief",
+    "field",
+    "heat",
+    "lift",
+    "shoulder",
+    "stretch",
+    "sun",
+    "trench",
+    "water",
+  ],
+};
 
 describe("screenshots", () => {
-  it("every segmented control keeps at least two views", () => {
-    // A <Segment> swallowed into its neighbour leaves a control with one view
-    // and a page missing half its content — valid MDX that builds, so it is
-    // checked here. A bad conversion did exactly that once.
-    for (const study of studies) {
-      for (const [, views] of study.body.matchAll(
-        /<Segments\b[^>]*>([\s\S]*?)<\/Segments>/g,
-      )) {
-        expect(views.match(/<Segment\b/g)?.length ?? 0, study.slug).toBe(
-          (views.match(/<\/Segment>/g) ?? []).length,
-        );
-        expect(
-          views.match(/<Segment\b/g)?.length ?? 0,
-          study.slug,
-        ).toBeGreaterThanOrEqual(2);
-      }
-    }
-  });
-
-  it("no two case studies share a medal", () => {
-    const medals = studies.map((study) => study.medal);
-    expect(new Set(medals).size).toBe(medals.length);
-  });
-
   it("public/media holds only screens that are public anyway", () => {
     const present = readdirSync(join(process.cwd(), "public/media"), {
       recursive: true,
     })
       .map((file) => String(file).split("\\").join("/"))
       .filter((file) => file.endsWith(".webp"));
-    expect(present.sort()).toEqual([...PUBLIC_MEDIA].sort());
+    const allowed = Object.entries(PUBLIC_MEDIA).flatMap(([dir, names]) =>
+      names.map((name) => `${dir}/${name}.webp`),
+    );
+    expect(present.sort()).toEqual(allowed.sort());
   });
 
-  it("every gated figure names a path in the private store", () => {
+  it("every real screen names a path in the private store", () => {
+    // A slide's real screen, in `screen={{ src: "…" }}`.
     const srcs = LOCALES.flatMap((locale) =>
       byLocale[locale].flatMap((study) =>
-        // The desktop screen, its dark twin, and the phone's pair inside
-        // `phone={{ src: "…", dark: "…" }}`.
-        [...study.body.matchAll(/<GatedFigure[\s\S]*?\/>/g)].flatMap((figure) =>
-          [...figure[0].matchAll(/\b(?:src|dark)(?:=|:\s*)"([^"]+)"/g)].map(
-            (match) => match[1],
-          ),
+        [...study.body.matchAll(/\bscreen=\{\{[\s\S]*?\}\}/g)].flatMap(
+          (screen) =>
+            [...screen[0].matchAll(/\bsrc:\s*"([^"]+)"/g)].map(
+              (match) => match[1],
+            ),
         ),
       ),
     );

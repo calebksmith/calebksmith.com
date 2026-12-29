@@ -396,6 +396,45 @@ function insideCode(node) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* ck/transition-names-movement                                                */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Tailwind 4 moves things with the individual `translate`, `scale`, and
+ * `rotate` properties, not `transform`. A hand-written transition list that
+ * names `transform` therefore animates nothing that a utility moved: the
+ * color fades and the movement snaps. That is how the card entrance, the hover
+ * lift, and the button press all shipped snapping, so it is checked here.
+ */
+const TRANSITION_LIST = /(?:^|:)transition-\[([^\]]+)\]/;
+
+/** @type {import("eslint").Rule.RuleModule} */
+const transitionNamesMovement = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "Transition lists name translate, scale, or rotate, never transform.",
+    },
+    messages: {
+      transform:
+        '"{{utility}}" transitions `transform`, but Tailwind 4 moves elements with `translate`, `scale`, and `rotate`, so the movement would snap. Name the property the utility sets instead.',
+    },
+    schema: [],
+  },
+  create(context) {
+    return visitClassStrings((value, node) => {
+      for (const utility of value.split(/\s+/)) {
+        const match = TRANSITION_LIST.exec(utility);
+        if (match && match[1].split(",").includes("transform")) {
+          context.report({ node, messageId: "transform", data: { utility } });
+        }
+      }
+    });
+  },
+};
+
+/* -------------------------------------------------------------------------- */
 
 const plugin = {
   meta: { name: "eslint-plugin-ck" },
@@ -405,6 +444,7 @@ const plugin = {
     "paired-surface": pairedSurface,
     "require-data-slot": requireDataSlot,
     "no-literal-copy": noLiteralCopy,
+    "transition-names-movement": transitionNamesMovement,
   },
 };
 

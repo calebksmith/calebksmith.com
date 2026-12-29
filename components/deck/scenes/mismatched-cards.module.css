@@ -1,0 +1,314 @@
+.wall {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  font-size: clamp(0.6875rem, min(2.9cqw, 2.4cqh), 1.25rem);
+  line-height: 1.3;
+}
+
+.wall ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.2cqh 4.4cqw;
+  width: min(100%, 100cqh);
+  margin-inline: auto;
+}
+
+/* Two in a row end at the same height, so what's wrong lines up under them. */
+.wall li {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.7em;
+}
+
+.raw,
+.font,
+.cut,
+.copied {
+  overflow: hidden;
+  background: var(--face);
+  color: var(--ink);
+}
+
+.wall em {
+  font-style: normal;
+}
+
+.wall b {
+  font-weight: 600;
+}
+
+.problem {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: max(1em, 0.8125rem);
+  font-weight: 600;
+}
+
+.problem svg {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  fill: var(--ck-screen-negative);
+  stroke: var(--ck-screen-negative-foreground);
+  stroke-width: 2;
+}
+
+.picture {
+  position: relative;
+  overflow: hidden;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8.5;
+  object-fit: cover;
+}
+
+.play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 3em;
+  height: 3em;
+  border-radius: 50%;
+  background: var(--loud);
+  translate: -50% -50%;
+}
+
+.play::before {
+  content: "";
+  margin-left: 0.2em;
+  border: solid transparent;
+  border-width: 0.6em 0 0.6em 0.95em;
+  border-left-color: var(--ck-screen-foreground);
+}
+
+/* --- Raw colors --------------------------------------------------------------- */
+
+.raw {
+  padding-bottom: 0.9em;
+  border-radius: 1.4em;
+}
+
+.raw b {
+  display: block;
+  padding: 0.7em 0.8em 0.3em;
+  font-size: 1.15em;
+}
+
+.raw p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.9em;
+}
+
+.raw em {
+  padding: 0.35em 1em;
+  border-radius: 99px;
+  background: var(--action);
+  color: var(--ck-screen);
+  font-weight: 700;
+}
+
+/* --- A font that isn't ours ----------------------------------------------------- */
+
+.font {
+  display: grid;
+  justify-items: center;
+  padding: 0.7em 0.7em 1em;
+  border: 2px solid var(--ck-screen-foreground);
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+
+.font .picture {
+  width: 100%;
+}
+
+.font b {
+  margin-top: 0.5em;
+  font-size: 1.35em;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.font em {
+  margin-top: 0.3em;
+  color: var(--loud);
+  text-decoration: underline;
+}
+
+/* --- A title that doesn't fit ----------------------------------------------------- */
+
+.cut em {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.4em 1.1em;
+  background: var(--ink);
+  color: var(--face);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cut b {
+  display: block;
+  padding: 0.5em 0.6em;
+  font-size: 1.5em;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* --- Someone's own copy of a card we already had ------------------------------------ */
+
+.copied {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  border-radius: 0.4em;
+}
+
+.copied .picture img {
+  height: 100%;
+  aspect-ratio: 1;
+}
+
+.copied .play {
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 0.3em;
+  background: var(--ck-screen);
+}
+
+.copied .play::before {
+  border-width: 0.45em 0 0.45em 0.7em;
+}
+
+.copied > div:last-child {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.3em;
+  padding: 0.8em;
+}
+
+.copied b {
+  font-size: 1.05em;
+}
+
+.copied em {
+  margin-top: 0.3em;
+  padding: 0.3em 0.7em;
+  border: var(--ck-control-edge) solid;
+  border-radius: 0.3em;
+  color: var(--loud);
+}
+
+/* --- Tall windows, then a short, wide window --------------------------------------------- */
+
+@media (max-width: 820px), (max-aspect-ratio: 1 / 1) {
+  .wall {
+    height: auto;
+    font-size: clamp(0.59375rem, min(2.8cqw, 1.5cqh), 1.0625rem);
+  }
+
+  .wall ul {
+    gap: 0.875rem 0.75rem;
+  }
+
+  .picture img {
+    aspect-ratio: 16 / 7.5;
+  }
+}
+
+/* A short phone. */
+@media (max-width: 700px) and (max-height: 44rem) {
+  .wall {
+    font-size: 0.5625rem;
+  }
+
+  .wall ul {
+    gap: 0.5rem 0.75rem;
+  }
+
+  .wall li {
+    gap: 0.35em;
+  }
+
+  .picture img {
+    aspect-ratio: 16 / 5.5;
+  }
+
+  .copied .picture img {
+    aspect-ratio: 1.3;
+  }
+
+  .problem {
+    font-size: 0.75rem;
+  }
+}
+
+@container (max-height: 22rem) and (min-width: 20rem) {
+  .wall {
+    font-size: 2.4cqh;
+  }
+
+  .wall ul {
+    justify-self: center;
+    width: min(100%, 92cqh);
+    gap: 2cqh 1.4cqw;
+  }
+
+  .picture img {
+    aspect-ratio: 16 / 6;
+  }
+
+  .copied .picture img {
+    aspect-ratio: 1.4;
+  }
+
+  .problem {
+    display: none;
+  }
+}
+
+/* The shortest phones, with their browser bars showing. */
+@media (max-width: 700px) and (max-height: 37rem) {
+  .wall {
+    font-size: 0.6875rem;
+  }
+
+  .wall ul {
+    gap: 0.5rem 1rem;
+  }
+
+  .wall li {
+    gap: 0.3em;
+  }
+
+  .copied .picture {
+    height: 0;
+    min-height: 100%;
+  }
+
+  .picture img {
+    aspect-ratio: 16 / 5;
+  }
+
+  .copied .picture img {
+    aspect-ratio: auto;
+  }
+
+  .copied > div:last-child {
+    gap: 0.1em;
+    padding: 0.4em 0.6em;
+  }
+}

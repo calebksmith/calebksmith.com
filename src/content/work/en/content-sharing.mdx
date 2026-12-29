@@ -1,0 +1,128 @@
+---
+title: Content sharing: Putting the right safety video where crews already work
+role: Design lead
+platform: Web portal, embeds
+timeline: 2025–2026
+outcome: 4x+ saves
+summary: Playlists and one library search put safety videos on tailboard tablets, intranets, and break-room screens, for crews with or without an account.
+order: 2
+---
+
+<PlaylistProvider>
+<Slides start="Follow a video">
+
+<Slide id="overview" name="Overview" sky="clear" layout="photo">
+  <SlideScene>
+    <SlidePicture
+      first
+      cover
+      src="/media/content-sharing/overview.webp"
+      alt="Two workers in hard hats and safety vests read a clipboard together at a job site"
+      width={1600}
+      height={965}
+    />
+    <PlaylistCard />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="problem"
+  name="Problem"
+  sky="night"
+  layout="stack"
+  title="A video library you couldn’t hand to anyone"
+>
+  Safety leaders pick videos for a group where not everyone has an account.
+  Vimocity had no way to share part of the library.
+
+  <SlideScene>
+    <SignInWall />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="find-and-share"
+  name="Find and share"
+  people={["safety"]}
+  sky="clear"
+  layout="stack"
+  title="Hand the crew a playlist, not a login"
+  screen={{
+    src: "playlists/playlist-desktop.webp",
+    alt: "The Cold Weather Safety playlist inside the Vimocity web portal: three videos with their length and watch status, a Watch all button, and Edit playlist for the person who made it.",
+    width: 2560,
+    height: 1600,
+  }}
+>
+  One search finds every video, and one link plays them anywhere, with no
+  account.
+
+  <SlideScene>
+    <FindAndShare />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="edit-once"
+  name="Edit once"
+  people={["safety", "lead", "field"]}
+  sky="clear"
+  layout="stack"
+  title="Edit once, and every screen updates"
+>
+  A safety leader changes the playlist in one click. Nobody resends a link or
+  touches a device.
+
+  <SlideScene>
+    <EditOnce />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="iterations"
+  name="Iterations"
+  sky="plain"
+  layout="stack"
+  title="Tested before release, changed the next day"
+>
+  All four testers started a new search with the last one’s type still on, so no
+  videos came up.
+
+  <SlideScene clear>
+    <SearchRetest />
+  </SlideScene>
+</Slide>
+
+<Slide
+  id="impact"
+  name="Impact"
+  sky="night"
+  layout="stats"
+  title="More of the crew watching, in more places"
+>
+  <SlideStats>
+    <SlideStat
+      value="4x+"
+      from={1}
+      label="Saves, from launch to the peak month"
+    >
+      <Bookmarks />
+    </SlideStat>
+    <SlideStat
+      value="58%"
+      from={48}
+      label="Active web users watching a video in the three months after launch, up from 48%, in a span that included a challenge month"
+    >
+      <ShareBar from={48} to={58} />
+    </SlideStat>
+    <SlideStat
+      value="1 day"
+      label="From the library test sessions to the fix for the top finding"
+    >
+      <QuickFix />
+    </SlideStat>
+  </SlideStats>
+</Slide>
+
+</Slides>
+</PlaylistProvider>

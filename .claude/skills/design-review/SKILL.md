@@ -31,6 +31,7 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
+npm run e2e
 ```
 
 ## 3. Review what the gates cannot
@@ -42,7 +43,10 @@ Mark each pass, fail, or not applicable, with one plain sentence.
 - The token is the _right_ one, not only _a_ token — the lint rule proves no raw
   value was used, not that the choice was correct.
 - An existing cksUI component was used before a new one was written. A new
-  component goes in `components/cksui/`, not in a page.
+  component goes in `components/cksui/`, not in a page. A scene for one slide goes
+  in `components/deck/scenes/`.
+- One main button per screen. No status styled as a button, and nothing that looks
+  clickable but isn't.
 
 **Layout**
 
@@ -50,6 +54,9 @@ Mark each pass, fail, or not applicable, with one plain sentence.
   (639/640, 1023/1024), and on a wide screen. No horizontal scroll, no overlap,
   no clipped text.
 - Long content holds: a long title, a long word, a missing image.
+- A case study slide holds in a short window (30rem), a tall one, and a phone, and
+  reads in order as "One page". Labels never overlap.
+- The controls are where they were on the last slide.
 
 **States**
 
@@ -61,11 +68,20 @@ Mark each pass, fail, or not applicable, with one plain sentence.
 
 - Checked in all three themes, light and dark, with the theme flipped from the
   Appearance menu — not only in the theme it was built in.
-- Every animation and transition eases on `--ck-ease` and a `--ck-duration-*`
-  token. Nothing moves linearly. Looping ambient animations set their own
-  cycle length but still ease on `--ck-ease`.
-- Every animation and transition is off under `prefers-reduced-motion`, and
-  nothing is hidden behind an animation that will not run.
+- Every animation and transition uses a `--ck-duration-*` token and one of the
+  two curves. Nothing moves linearly. A scene in a case study sets its own length,
+  on the same curves.
+- Under reduced motion nothing travels, and every scene shows its finished
+  picture. Nothing is hidden behind an animation that won't run.
+
+**The map and slow devices**
+
+- After a change in `components/map/scene/`, `npm run capture:map` was run and the
+  still picture matches the 3D map at the same angle. After a change to a slide
+  in a homepage feature card, `npm run capture:stops` was run.
+- The page makes sense with `?map=picture`, and nothing is only reachable by
+  clicking the map.
+- No limit in `e2e/budget.spec.ts` was raised to pass.
 
 **Keyboard and assistive technology**
 
@@ -79,8 +95,8 @@ Mark each pass, fail, or not applicable, with one plain sentence.
 
 - Interface copy is in `lib/i18n/messages/`; long-form copy is MDX in
   `src/content/`. Nothing user-facing is written into a component.
-- Voice: plain, specific, active, sentence case. Library-level terms only in
-  badges, the colophon, and the style guide. "Frontend" is one word. For a
+- Voice: plain, specific, active, sentence case. Library-level terms only in the
+  style guide and About's note on the site. "Frontend" is one word. For a
   change that adds or rewrites copy, run the `ux-writing` skill as well.
 - Metrics are approved figures, written as percentages, ratios, or multiples —
   never raw employer counts. Caveats stay attached to their numbers.

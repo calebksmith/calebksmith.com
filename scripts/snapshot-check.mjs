@@ -39,6 +39,8 @@ const UPKEEP = [
   ".prettierrc.json",
   ".prettierignore",
   "lighthouserc.json",
+  "playwright.config.ts",
+  "e2e/",
 ];
 
 /** What a reader of the repository opens first. */

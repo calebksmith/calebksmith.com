@@ -6,8 +6,7 @@ import type { Visitor } from "@/lib/visitor";
 /**
  * Visitor log writes.
  *
- * Both run after the response is sent and swallow their own errors, like the
- * cover letter log: a failure to count a visit must never stop the visit. With
+ * Both run after the response is sent and swallow their own errors: a failure to count a visit must never stop the visit. With
  * no database configured they do nothing at all. Reading the log is the job of
  * `npm run analytics:report`, not the site. See ADR 0008.
  */

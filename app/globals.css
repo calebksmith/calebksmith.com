@@ -15,7 +15,7 @@
    means redefining these pairs — nothing else.
 
    Two independent axes, both on <html>:
-     data-theme  default (absent) | ember | contrast
+     data-theme  default (absent) | contrast
      data-mode   system (absent)  | light | dark
 
    Elevation follows one light, in front of the screen: the closer a surface
@@ -39,66 +39,144 @@
 /* --- default · light (the baseline) --------------------------------------- */
 
 :root {
-  --ck-background: #fbf6ea;
-  --ck-foreground: #1a1f1b;
-  --ck-card: #fffcf5;
-  --ck-card-foreground: #1a1f1b;
-  --ck-raised: #fffefb;
-  --ck-raised-foreground: #1a1f1b;
-  --ck-muted: #f0e8d6;
-  --ck-muted-foreground: #5b5547;
-  --ck-primary: #2d5b41;
-  --ck-primary-hover: #234a34;
-  --ck-accent-hover: #cddfc5;
-  --ck-primary-foreground: #fbf8f1;
-  --ck-accent: #dce8d6;
-  --ck-accent-foreground: #1f4630;
-  --ck-mark-ground: #1a1f1b;
-  --ck-mark-ink: #8fcf9f;
-  --ck-positive: #d9f0e1;
-  --ck-positive-foreground: #0d5129;
-  --ck-destructive: #fbe1e1;
-  --ck-destructive-foreground: #8a1c1c;
+  --ck-background: #fafafa;
+  --ck-foreground: #18181b;
+  --ck-card: #ffffff;
+  --ck-card-foreground: #18181b;
+  --ck-raised: #ffffff;
+  --ck-raised-foreground: #18181b;
+  --ck-muted: #efeff1;
+  --ck-muted-foreground: #52525b;
+  --ck-primary: #18181b;
+  --ck-primary-hover: #3f3f46;
+  --ck-accent-hover: #e1e1e5;
+  --ck-primary-foreground: #fafafa;
+  --ck-accent: #ececef;
+  --ck-accent-foreground: #18181b;
+
+  /* The ground of an interactive case study: a sky that follows the day, from
+     dawn to night, or holds one clear blue. Each is its color at the top and,
+     as `-low`, at the horizon. */
+  --ck-sky-dawn: #d5dfef;
+  --ck-sky-dawn-low: #f3ece5;
+  --ck-sky-morning: #d5e2f6;
+  --ck-sky-morning-low: #f5f1ec;
+  --ck-sky-noon: #c5d8f4;
+  --ck-sky-noon-low: #eff3f9;
+  --ck-sky-dusk: #b6c7e6;
+  --ck-sky-dusk-low: #eeddd2;
+  --ck-sky-clear: #d9e4fb;
+  --ck-sky-clear-low: #f1f5fe;
+  --ck-sky-plain: #e2e8f3;
+  --ck-sky-plain-low: #f4f6fa;
+  --ck-sky-night: #0b1731;
+  --ck-sky-night-low: #1f3a78;
+  --ck-sky-foreground: #18181b;
+  --ck-sky-muted-foreground: #3f3f46;
+  --ck-sky-night-foreground: #ffffff;
+
+  /* What everything standing in that sky casts: shadows, and the shade under
+     words on a picture. Always mixed with transparent. */
+  --ck-shade: #0a1432;
+
+  /* The sun in that sky. It passes behind words on its way across a phone, so
+     it's as light or as dark as the sky is, and the text is measured on it. */
+  --ck-sun: #fffdf8;
+
+  /* The product's own screens, redrawn for the case studies. They hold still
+     in every mode, as a photograph of a screen would, so they have their own
+     surfaces instead of the page's. */
+  --ck-screen: #ffffff;
+  --ck-screen-foreground: #18181b;
+  --ck-screen-muted: #f1f4fb;
+  --ck-screen-muted-foreground: #4b4b54;
+  --ck-screen-line: #e1e4ec;
+  --ck-screen-input: #85858f;
+  --ck-screen-primary: #2550d0;
+  --ck-screen-primary-foreground: #ffffff;
+  --ck-screen-accent: #e3eafc;
+  --ck-screen-accent-foreground: #1e3fa8;
+  --ck-screen-positive: #d9f0e1;
+  --ck-screen-positive-foreground: #0d5129;
+  --ck-screen-negative: #fbe1e1;
+  --ck-screen-negative-foreground: #8a1c1c;
+  --ck-screen-warning: #fdebc8;
+  --ck-screen-warning-foreground: #6e3305;
+  /* Words and pictures that haven't loaded, and the frame around a screen. Its
+     metal rim and stand are what's left to see of it on a dark sky. */
+  --ck-screen-blank: #d5dbe8;
+  --ck-device: #131316;
+  --ck-device-metal: #5b5b66;
 
   /* Decorative hairline. Not held to 3:1 — WCAG 1.4.11 governs control
      boundaries, not rules between rows. That is what --ck-input is for. */
-  --ck-border: #e4dac6;
+  --ck-border: #e4e4e7;
   /* Control boundary. Held to 3:1 against the background. */
-  --ck-input: #7d7665;
-  --ck-ring: #2d5b41;
+  --ck-input: #71717a;
+  --ck-ring: #18181b;
+
+  /* The people in the case studies: one range of blues, a step each, on their
+     badge and behind their face. The step names a person, so it holds still: every theme and
+     mode uses the same values, and all of them carry the same dark text. */
+  --ck-person-field: #e6edfb;
+  --ck-person-lead: #cddbf7;
+  --ck-person-desk: #aec4f1;
+  --ck-person-admin: #6f8fd6;
+  --ck-person-safety: #8daae6;
+  --ck-person-foreground: #18181b;
+
+  /* Controls that float on the map: a pane of glass over a moving picture.
+     The gate measures its text on the pane over pure black and pure white,
+     the worst that can pass behind it. The edge is part of the glass. */
+  --ck-glass: #ffffffa3;
+  --ck-glass-hover: #ffffffcc;
+  --ck-glass-edge: #ffffffbf;
+  --ck-glass-foreground: #18181b;
+
+  /* What powers the product pipeline, in the colors those things have on the
+     map: the design system, the coding agents, and the rules between them. */
+  --ck-tool-system: #149bf0;
+  --ck-tool-agents: #e2764f;
+  --ck-tool-between: #f3bd7c;
+  --ck-tool-foreground: #111113;
 
   /* --- Non-color tokens. Theme-independent. --- */
-  --ck-shadow-lift: 0 6px 20px -6px rgb(0 0 0 / 0.18);
-  /* A pressed card: back on the page, with only a contact shadow. The light
-     sits in front of the screen, so shadows fall straight down. */
+  /* The light sits in front of the screen, so shadows fall straight down. At
+     rest, only a contact shadow. */
   --ck-shadow-rest: 0 1px 2px 0 rgb(0 0 0 / 0.08);
+  /* Floating over the map: a control, and a panel. */
+  --ck-shadow-float: 0 6px 18px -8px rgb(0 0 0 / 0.25);
+  --ck-shadow-panel: 0 20px 40px -24px rgb(0 0 0 / 0.35);
 
   --ck-radius-sm: 2px;
-  --ck-radius-md: 4px;
   --ck-radius-lg: 8px;
-  /* Device frames around screenshots. Nested corners follow one rule: the
-     inner radius is the outer radius less the space between them (the bezel
-     and the frame's 1px border), so the two curves stay concentric.
+  /* Controls and panels on the map and in the interactive case studies. */
+  --ck-radius-control: 10px;
+  --ck-control-edge: 1.5px;
+  --ck-radius-panel: 16px;
 
-     The monitor starts from its body and works in: the screenshot's corner is
-     what's left. The phone starts from its screen and works out, because the
-     bezel is too thin to leave a usable inner curve from a rounder body. */
-  --ck-device-bezel: 8px;
-  --ck-radius-monitor: 12px;
-  --ck-radius-monitor-screen: calc(
-    var(--ck-radius-monitor) - var(--ck-device-bezel) - 1px
-  );
-  --ck-radius-phone-screen: 14px;
-  --ck-radius-phone: calc(
-    var(--ck-radius-phone-screen) + var(--ck-device-bezel) + 1px
-  );
+  /* Motion. Five durations and two curves, and every transition on the site
+     uses them; the style guide reads these values off the running page and
+     docs/decisions/0009-motion.md says why each one is what it is.
 
-  /* Hover and press feedback. Fast enough not to lag the pointer, slow enough
-     to read as a fade rather than a switch. Every interactive surface uses it. */
-  --ck-duration-fast: 120ms;
-  --ck-duration-base: 320ms;
-  --ck-duration-slow: 640ms;
+       instant   a press: lands before the finger lifts
+       fast      hover and focus, and anything leaving: exits are quicker than
+                 entrances, because nobody waits to watch something go
+       base      responses you look at: an arrow nudge, a menu opening
+       moderate  a page or a slide arriving, a panel sliding in
+       slow      the furthest travel, like a study's progress filling in
+
+     `--ck-ease` is for anything arriving or answering the pointer: it moves off
+     at once and settles gently. `--ck-ease-move` is for something travelling
+     between two places already on screen: it eases in as well as out, because an
+     object that is already visible looks thrown if it starts at full speed. */
+  --ck-duration-instant: 100ms;
+  --ck-duration-fast: 160ms;
+  --ck-duration-base: 240ms;
+  --ck-duration-moderate: 320ms;
+  --ck-duration-slow: 400ms;
   --ck-ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --ck-ease-move: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* The uppercase label — the most-repeated text style on the site. It lived as
      ten hand-typed variants across 33 call sites until these existed. */
@@ -109,21 +187,18 @@
   /* Minimum touch target. Non-negotiable; see CLAUDE.md. */
   --ck-tap: 44px;
 
-  /* The site header's height, derived rather than measured: its content is a
-     single row of tap-sized controls, plus its bottom rule. Anything that has
+  /* The site header's height: room for the map's thumbnail. Anything that has
      to sit flush beneath the header reads this instead of hardcoding a value
-     that silently drifts when the header changes. */
-  --ck-header-height: calc(var(--ck-tap) + 1px);
+     that silently drifts when the header changes. The bar itself is one pixel
+     shorter, for its bottom rule. */
+  --ck-header-height: 4.5rem;
 
-  /* Width of the docked inspector. Read by the panel itself, by the body
-     padding that gives the page its width back, and by the appearance popover
-     that has to clear it — one value, three consumers, no drift. */
+  /* Width of the docked inspector. */
   --ck-inspector-width: 21rem;
 
   /* Line length. `measure` is the reading width for body prose; `measure-wide`
-     is for pages whose content is scanned rather than read straight through —
-     case study bodies, style guide descriptions — where a column half the
-     window's width reads as an unfinished layout rather than as care. */
+     is for pages whose content is scanned rather than read straight through,
+     like the style guide's descriptions. */
   --ck-measure: 62ch;
   --ck-measure-wide: 75ch;
 
@@ -131,11 +206,7 @@
      header row sits in the same container, so the logo, every heading, and
      every figure share one left edge at any window width. Content inside it
      stays left-aligned; pinning the container to the window's left edge was
-     tried and left a wide empty band on the right of large screens.
-
-     72rem holds a six-column bento at a sensible card size and leaves prose at
-     roughly two thirds of it, which is the relationship a page wants: headings
-     span the container, sentences do not. */
+     tried and left a wide empty band on the right of large screens. */
   --ck-container: 72rem;
 }
 
@@ -143,144 +214,84 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode="light"]) {
-    --ck-background: #101512;
-    --ck-shadow-lift: 0 10px 28px -8px rgb(0 0 0 / 0.55);
-    --ck-foreground: #ede7da;
-    --ck-card: #18201b;
-    --ck-card-foreground: #ede7da;
-    --ck-raised: #212a24;
-    --ck-raised-foreground: #ede7da;
-    --ck-muted: #0a0d0b;
-    --ck-muted-foreground: #a6ad9f;
-    --ck-primary: #8fcf9f;
-    --ck-primary-hover: #a6dab3;
-    --ck-accent-hover: #264332;
-    --ck-primary-foreground: #101512;
-    --ck-accent: #1d3325;
-    --ck-accent-foreground: #b3e0bf;
-    --ck-mark-ground: #8fcf9f;
-    --ck-mark-ink: #101512;
-    --ck-positive: #12291c;
-    --ck-positive-foreground: #7fd9a3;
-    --ck-destructive: #2e1517;
-    --ck-destructive-foreground: #f2a1a1;
-    --ck-border: #2b352e;
-    --ck-input: #6f7a70;
-    --ck-ring: #8fcf9f;
+    --ck-background: #111113;
+    --ck-foreground: #ececee;
+    --ck-card: #18181b;
+    --ck-card-foreground: #ececee;
+    --ck-raised: #222226;
+    --ck-raised-foreground: #ececee;
+    --ck-muted: #0a0a0b;
+    --ck-muted-foreground: #a1a1aa;
+    --ck-primary: #ececee;
+    --ck-primary-hover: #ffffff;
+    --ck-accent-hover: #2e2e33;
+    --ck-primary-foreground: #111113;
+    --ck-accent: #232327;
+    --ck-accent-foreground: #ececee;
+
+    --ck-sky-dawn: #161d2e;
+    --ck-sky-dawn-low: #2b2a33;
+    --ck-sky-morning: #1b2b47;
+    --ck-sky-morning-low: #2b303c;
+    --ck-sky-noon: #1d3a69;
+    --ck-sky-noon-low: #1d2c47;
+    --ck-sky-dusk: #162642;
+    --ck-sky-dusk-low: #38323a;
+    --ck-sky-clear: #1a2440;
+    --ck-sky-clear-low: #121623;
+    --ck-sky-plain: #1a1e29;
+    --ck-sky-plain-low: #13161e;
+    --ck-sky-foreground: #f4f4f5;
+    --ck-sky-muted-foreground: #c9c9d1;
+    --ck-sun: #35466b;
+    --ck-border: #2a2a2e;
+    --ck-input: #71717a;
+    --ck-ring: #ececee;
+    --ck-glass: #18181bb8;
+    --ck-glass-hover: #222226db;
+    --ck-glass-edge: #ffffff29;
+    --ck-glass-foreground: #ececee;
   }
 }
 
 :root[data-mode="dark"] {
-  --ck-background: #101512;
-  --ck-shadow-lift: 0 10px 28px -8px rgb(0 0 0 / 0.55);
-  --ck-foreground: #ede7da;
-  --ck-card: #18201b;
-  --ck-card-foreground: #ede7da;
-  --ck-raised: #212a24;
-  --ck-raised-foreground: #ede7da;
-  --ck-muted: #0a0d0b;
-  --ck-muted-foreground: #a6ad9f;
-  --ck-primary: #8fcf9f;
-  --ck-primary-hover: #a6dab3;
-  --ck-accent-hover: #264332;
-  --ck-primary-foreground: #101512;
-  --ck-accent: #1d3325;
-  --ck-accent-foreground: #b3e0bf;
-  --ck-mark-ground: #8fcf9f;
-  --ck-mark-ink: #101512;
-  --ck-positive: #12291c;
-  --ck-positive-foreground: #7fd9a3;
-  --ck-destructive: #2e1517;
-  --ck-destructive-foreground: #f2a1a1;
-  --ck-border: #2b352e;
-  --ck-input: #6f7a70;
-  --ck-ring: #8fcf9f;
-}
+  --ck-background: #111113;
+  --ck-foreground: #ececee;
+  --ck-card: #18181b;
+  --ck-card-foreground: #ececee;
+  --ck-raised: #222226;
+  --ck-raised-foreground: #ececee;
+  --ck-muted: #0a0a0b;
+  --ck-muted-foreground: #a1a1aa;
+  --ck-primary: #ececee;
+  --ck-primary-hover: #ffffff;
+  --ck-accent-hover: #2e2e33;
+  --ck-primary-foreground: #111113;
+  --ck-accent: #232327;
+  --ck-accent-foreground: #ececee;
 
-/* --- ember · light -------------------------------------------------------- */
-
-:root[data-theme="ember"] {
-  --ck-background: #f1efee;
-  --ck-foreground: #1a1614;
-  --ck-card: #fbfaf9;
-  --ck-card-foreground: #1a1614;
-  --ck-raised: #fffefd;
-  --ck-raised-foreground: #1a1614;
-  --ck-muted: #e3dedb;
-  --ck-muted-foreground: #57504b;
-  --ck-primary: #b03a10;
-  --ck-primary-hover: #93300d;
-  --ck-accent-hover: #f7d4c4;
-  --ck-primary-foreground: #ffffff;
-  --ck-accent: #fbe3d8;
-  --ck-accent-foreground: #7a2708;
-  --ck-mark-ground: #14161b;
-  --ck-mark-ink: #f08a5d;
-  --ck-positive: #dcefdf;
-  --ck-positive-foreground: #14512a;
-  --ck-destructive: #fbe0da;
-  --ck-destructive-foreground: #8f2415;
-  --ck-border: #d5cec9;
-  --ck-input: #78716c;
-  --ck-ring: #b03a10;
-}
-
-/* --- ember · dark --------------------------------------------------------- */
-
-@media (prefers-color-scheme: dark) {
-  :root[data-theme="ember"]:not([data-mode="light"]) {
-    --ck-background: #12100f;
-    --ck-shadow-lift: 0 10px 28px -8px rgb(0 0 0 / 0.55);
-    --ck-foreground: #ece8e6;
-    --ck-card: #1c1917;
-    --ck-card-foreground: #ece8e6;
-    --ck-raised: #26221f;
-    --ck-raised-foreground: #ece8e6;
-    --ck-muted: #292421;
-    --ck-muted-foreground: #a89f99;
-    --ck-primary: #f08a5d;
-    --ck-primary-hover: #f39c75;
-    --ck-accent-hover: #48281a;
-    --ck-primary-foreground: #1a1614;
-    --ck-accent: #3a1f12;
-    --ck-accent-foreground: #f6b393;
-    --ck-mark-ground: #f08a5d;
-    --ck-mark-ink: #14161b;
-    --ck-positive: #17291b;
-    --ck-positive-foreground: #8fd49b;
-    --ck-destructive: #331814;
-    --ck-destructive-foreground: #f3ac9c;
-    --ck-border: #332c28;
-    --ck-input: #7a726c;
-    --ck-ring: #f08a5d;
-  }
-}
-
-:root[data-theme="ember"][data-mode="dark"] {
-  --ck-background: #12100f;
-  --ck-shadow-lift: 0 10px 28px -8px rgb(0 0 0 / 0.55);
-  --ck-foreground: #ece8e6;
-  --ck-card: #1c1917;
-  --ck-card-foreground: #ece8e6;
-  --ck-raised: #26221f;
-  --ck-raised-foreground: #ece8e6;
-  --ck-muted: #292421;
-  --ck-muted-foreground: #a89f99;
-  --ck-primary: #f08a5d;
-  --ck-primary-hover: #f39c75;
-  --ck-accent-hover: #48281a;
-  --ck-primary-foreground: #1a1614;
-  --ck-accent: #3a1f12;
-  --ck-accent-foreground: #f6b393;
-  --ck-mark-ground: #f08a5d;
-  --ck-mark-ink: #14161b;
-  --ck-positive: #17291b;
-  --ck-positive-foreground: #8fd49b;
-  --ck-destructive: #331814;
-  --ck-destructive-foreground: #f3ac9c;
-  --ck-border: #332c28;
-  --ck-input: #7a726c;
-  --ck-ring: #f08a5d;
+  --ck-sky-dawn: #161d2e;
+  --ck-sky-dawn-low: #2b2a33;
+  --ck-sky-morning: #1b2b47;
+  --ck-sky-morning-low: #2b303c;
+  --ck-sky-noon: #1d3a69;
+  --ck-sky-noon-low: #1d2c47;
+  --ck-sky-dusk: #162642;
+  --ck-sky-dusk-low: #38323a;
+  --ck-sky-clear: #1a2440;
+  --ck-sky-clear-low: #121623;
+  --ck-sky-plain: #1a1e29;
+  --ck-sky-plain-low: #13161e;
+  --ck-sky-foreground: #f4f4f5;
+  --ck-sky-muted-foreground: #c9c9d1;
+  --ck-sun: #35466b;
+  --ck-border: #2a2a2e;
+  --ck-input: #71717a;
+  --ck-ring: #ececee;
+  --ck-glass: #18181bb8;
+  --ck-glass-hover: #222226db;
+  --ck-glass-edge: #ffffff29;
+  --ck-glass-foreground: #ececee;
 }
 
 /* --- contrast · light (AAA on every text pair) ---------------------------- */
@@ -300,17 +311,41 @@
   --ck-primary-foreground: #ffffff;
   --ck-accent: #ececf7;
   --ck-accent-foreground: #00006b;
-  --ck-mark-ground: #000000;
-  --ck-mark-ink: #ffffff;
-  --ck-positive: #e6f4ea;
-  --ck-positive-foreground: #00380f;
-  --ck-destructive: #fdeaea;
-  --ck-destructive-foreground: #660000;
+
+  --ck-sky-dawn: #ffffff;
+  --ck-sky-dawn-low: #ffffff;
+  --ck-sky-morning: #ffffff;
+  --ck-sky-morning-low: #ffffff;
+  --ck-sky-noon: #ffffff;
+  --ck-sky-noon-low: #ffffff;
+  --ck-sky-dusk: #ffffff;
+  --ck-sky-dusk-low: #ffffff;
+  --ck-sky-clear: #ffffff;
+  --ck-sky-clear-low: #ffffff;
+  --ck-sky-plain: #ffffff;
+  --ck-sky-plain-low: #ffffff;
+  --ck-sky-night: #000000;
+  --ck-sky-night-low: #000000;
+  --ck-sky-foreground: #000000;
+  --ck-sky-muted-foreground: #262626;
+  --ck-sun: #ffffff;
+  --ck-screen-muted-foreground: #3a3a42;
+  --ck-screen-primary: #1e3fa8;
+  --ck-screen-accent-foreground: #18358c;
   /* In high contrast the hairline stops being decorative and carries
      structure, so it matches the control boundary. */
   --ck-border: #000000;
   --ck-input: #000000;
   --ck-ring: #00006b;
+  /* No glass in high contrast: a solid surface and a hard edge. */
+  --ck-glass: #ffffffff;
+  --ck-glass-hover: #f0f0f0ff;
+  --ck-glass-edge: #000000ff;
+  --ck-glass-foreground: #000000;
+  --ck-tool-system: #6cc4ff;
+  --ck-tool-agents: #f5a78a;
+  --ck-tool-between: #f8d3a2;
+  --ck-person-admin: #9ab2ea;
 }
 
 /* --- contrast · dark ------------------------------------------------------ */
@@ -318,7 +353,6 @@
 @media (prefers-color-scheme: dark) {
   :root[data-theme="contrast"]:not([data-mode="light"]) {
     --ck-background: #000000;
-    --ck-shadow-lift: 0 10px 28px -8px rgb(0 0 0 / 0.55);
     --ck-foreground: #ffffff;
     --ck-card: #0a0a0c;
     --ck-card-foreground: #ffffff;
@@ -332,21 +366,43 @@
     --ck-primary-foreground: #000000;
     --ck-accent: #12121c;
     --ck-accent-foreground: #eaeaff;
-    --ck-mark-ground: #ffffff;
-    --ck-mark-ink: #000000;
-    --ck-positive: #0a1a0e;
-    --ck-positive-foreground: #baf5c9;
-    --ck-destructive: #1a0a0a;
-    --ck-destructive-foreground: #ffc9c9;
+
+    --ck-sky-dawn: #000000;
+    --ck-sky-dawn-low: #000000;
+    --ck-sky-morning: #000000;
+    --ck-sky-morning-low: #000000;
+    --ck-sky-noon: #000000;
+    --ck-sky-noon-low: #000000;
+    --ck-sky-dusk: #000000;
+    --ck-sky-dusk-low: #000000;
+    --ck-sky-clear: #000000;
+    --ck-sky-clear-low: #000000;
+    --ck-sky-plain: #000000;
+    --ck-sky-plain-low: #000000;
+    --ck-sky-night: #000000;
+    --ck-sky-night-low: #000000;
+    --ck-sky-foreground: #ffffff;
+    --ck-sky-muted-foreground: #e5e5e5;
+    --ck-sun: #000000;
+    --ck-screen-muted-foreground: #3a3a42;
+    --ck-screen-primary: #1e3fa8;
+    --ck-screen-accent-foreground: #18358c;
     --ck-border: #ffffff;
     --ck-input: #ffffff;
     --ck-ring: #eaeaff;
+    --ck-glass: #0a0a0cff;
+    --ck-glass-hover: #1c1c1eff;
+    --ck-glass-edge: #ffffffff;
+    --ck-glass-foreground: #ffffff;
+    --ck-tool-system: #6cc4ff;
+    --ck-tool-agents: #f5a78a;
+    --ck-tool-between: #f8d3a2;
+    --ck-person-admin: #9ab2ea;
   }
 }
 
 :root[data-theme="contrast"][data-mode="dark"] {
   --ck-background: #000000;
-  --ck-shadow-lift: 0 10px 28px -8px rgb(0 0 0 / 0.55);
   --ck-foreground: #ffffff;
   --ck-card: #0a0a0c;
   --ck-card-foreground: #ffffff;
@@ -360,15 +416,87 @@
   --ck-primary-foreground: #000000;
   --ck-accent: #12121c;
   --ck-accent-foreground: #eaeaff;
-  --ck-mark-ground: #ffffff;
-  --ck-mark-ink: #000000;
-  --ck-positive: #0a1a0e;
-  --ck-positive-foreground: #baf5c9;
-  --ck-destructive: #1a0a0a;
-  --ck-destructive-foreground: #ffc9c9;
+
+  --ck-sky-dawn: #000000;
+  --ck-sky-dawn-low: #000000;
+  --ck-sky-morning: #000000;
+  --ck-sky-morning-low: #000000;
+  --ck-sky-noon: #000000;
+  --ck-sky-noon-low: #000000;
+  --ck-sky-dusk: #000000;
+  --ck-sky-dusk-low: #000000;
+  --ck-sky-clear: #000000;
+  --ck-sky-clear-low: #000000;
+  --ck-sky-plain: #000000;
+  --ck-sky-plain-low: #000000;
+  --ck-sky-night: #000000;
+  --ck-sky-night-low: #000000;
+  --ck-sky-foreground: #ffffff;
+  --ck-sky-muted-foreground: #e5e5e5;
+  --ck-sun: #000000;
+  --ck-screen-muted-foreground: #3a3a42;
+  --ck-screen-primary: #1e3fa8;
+  --ck-screen-accent-foreground: #18358c;
   --ck-border: #ffffff;
   --ck-input: #ffffff;
   --ck-ring: #eaeaff;
+  --ck-glass: #0a0a0cff;
+  --ck-glass-hover: #1c1c1eff;
+  --ck-glass-edge: #ffffffff;
+  --ck-glass-foreground: #ffffff;
+  --ck-tool-system: #6cc4ff;
+  --ck-tool-agents: #f5a78a;
+  --ck-tool-between: #f8d3a2;
+  --ck-person-admin: #9ab2ea;
+}
+
+/* --- Case study accent -----------------------------------------------------
+   Every case study wears one blue accent, so the three read as one body of
+   work, while the page itself stays the site's neutral ground: only the
+   accent pairs (primary, accent, and ring) change, never a background. A page opts in with data-surface="blue" on its <main>,
+   and :has() lifts the values to <html>, so the header and footer pick it up
+   too. A card that opens the page wears the same values with
+   data-palette="blue". Only the default theme changes: High contrast is a
+   choice a reader made, and it wins.
+--------------------------------------------------------------------------- */
+
+/* --- blue · light. Vimocity's blue. */
+
+:root:not([data-theme]):not([data-mode="dark"]):has([data-surface="blue"]),
+:root:not([data-theme]):not([data-mode="dark"]) [data-palette="blue"] {
+  --ck-primary: #2550d0;
+  --ck-primary-hover: #1e43b4;
+  --ck-primary-foreground: #ffffff;
+  --ck-accent: #e3eafc;
+  --ck-accent-hover: #d0dcf8;
+  --ck-accent-foreground: #1a3a9c;
+  --ck-ring: #2550d0;
+}
+
+/* --- blue · dark */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]):not([data-mode="light"]):has([data-surface="blue"]),
+  :root:not([data-theme]):not([data-mode="light"]) [data-palette="blue"] {
+    --ck-primary: #93aaff;
+    --ck-primary-hover: #adbfff;
+    --ck-primary-foreground: #111113;
+    --ck-accent: #1a2447;
+    --ck-accent-hover: #223060;
+    --ck-accent-foreground: #c3d1ff;
+    --ck-ring: #93aaff;
+  }
+}
+
+:root:not([data-theme])[data-mode="dark"]:has([data-surface="blue"]),
+:root:not([data-theme])[data-mode="dark"] [data-palette="blue"] {
+  --ck-primary: #93aaff;
+  --ck-primary-hover: #adbfff;
+  --ck-primary-foreground: #111113;
+  --ck-accent: #1a2447;
+  --ck-accent-hover: #223060;
+  --ck-accent-foreground: #c3d1ff;
+  --ck-ring: #93aaff;
 }
 
 /* ===========================================================================
@@ -391,32 +519,30 @@
   --color-primary-foreground: var(--ck-primary-foreground);
   --color-accent: var(--ck-accent);
   --color-accent-foreground: var(--ck-accent-foreground);
-  /* One step further from the page ground, for hover on a filled surface.
-     `hover:opacity-90` was the old answer and it was two bugs: opacity is not
-     in `transition-colors`, so it snapped, and fading a button fades its label
-     with it — dropping the very contrast the pairs exist to guarantee. */
-  --color-mark-ground: var(--ck-mark-ground);
-  --color-mark-ink: var(--ck-mark-ink);
   --color-primary-hover: var(--ck-primary-hover);
   --color-accent-hover: var(--ck-accent-hover);
-  --color-positive: var(--ck-positive);
-  --color-positive-foreground: var(--ck-positive-foreground);
-  --color-destructive: var(--ck-destructive);
-  --color-destructive-foreground: var(--ck-destructive-foreground);
+  --color-tool-system: var(--ck-tool-system);
+  --color-tool-agents: var(--ck-tool-agents);
+  --color-tool-between: var(--ck-tool-between);
+  --color-tool-foreground: var(--ck-tool-foreground);
+  --color-person-field: var(--ck-person-field);
+  --color-person-lead: var(--ck-person-lead);
+  --color-person-desk: var(--ck-person-desk);
+  --color-person-admin: var(--ck-person-admin);
+  --color-person-safety: var(--ck-person-safety);
+  --color-person-foreground: var(--ck-person-foreground);
   --color-border: var(--ck-border);
   --color-input: var(--ck-input);
   --color-ring: var(--ck-ring);
 
-  --shadow-lift: var(--ck-shadow-lift);
   --shadow-rest: var(--ck-shadow-rest);
+  --shadow-float: var(--ck-shadow-float);
+  --shadow-panel: var(--ck-shadow-panel);
 
   --radius-sm: var(--ck-radius-sm);
-  --radius-md: var(--ck-radius-md);
   --radius-lg: var(--ck-radius-lg);
-  --radius-monitor: var(--ck-radius-monitor);
-  --radius-monitor-screen: var(--ck-radius-monitor-screen);
-  --radius-phone: var(--ck-radius-phone);
-  --radius-phone-screen: var(--ck-radius-phone-screen);
+  --radius-control: var(--ck-radius-control);
+  --radius-panel: var(--ck-radius-panel);
 
   /* Type. The label sizes and tracking exist so the site's most-repeated text
      style has one definition rather than ten. Tailwind's `--text-*` and
@@ -427,9 +553,7 @@
   --text-label-sm: var(--ck-label-size-sm);
   --tracking-label: var(--ck-label-tracking);
 
-  /* Line length, as `max-w-measure` and `max-w-measure-wide`. The token existed
-     for a year and nothing read it; every call site typed `62ch` instead,
-     because there was no utility to reach for. */
+  /* Line length, as `max-w-measure` and `max-w-measure-wide`. */
   --container-measure: var(--ck-measure);
   --container-measure-wide: var(--ck-measure-wide);
   --container-page: var(--ck-container);
@@ -458,15 +582,10 @@
    — a floor that doesn't apply is worse than no floor.
 =========================================================================== */
 
-/* The UA stylesheet centres [popover] with `inset: 0; margin: auto`. Anchor the
-   header's panels under the bar instead. Overriding requires real CSS — a
-   utility class loses to the UA rule's specificity on the popover element.
-
-   CSS anchor positioning would be the right tool and would let these follow
-   their triggers exactly, but browser support is still uneven, so these are
-   pinned to the header's edges. Revisit when anchor positioning is safe. */
-[data-slot="settings-panel"],
-[data-slot="work-menu-panel"] {
+/* The UA stylesheet centres [popover] with `inset: 0; margin: auto`. Pin the
+   site's menu under the bar instead. Overriding requires real CSS: a utility
+   class loses to the UA rule's specificity on the popover element. */
+[data-slot="settings-panel"] {
   position: fixed;
   margin: 0;
   top: 3.75rem;
@@ -482,20 +601,102 @@
   left: auto;
 }
 
-[data-slot="work-menu-panel"] {
-  left: 1rem;
-  right: auto;
-}
-
-[data-slot="settings-panel"]::backdrop,
-[data-slot="work-menu-panel"]::backdrop {
+[data-slot="settings-panel"]::backdrop {
   background: transparent;
 }
 
-/* The inspector is a layout column on the left (see
-   components/cksui/inspector.tsx), so nothing here has to move the page out
-   from under it, and the appearance popover on the right no longer collides
-   with it. Both rules that used to live here are gone. */
+/* The menu hangs from the button that opened it, right edges aligned, 0.5rem
+   below. The pinned position above stays as the fallback for a browser without
+   anchor positioning. When the panel would run off the window, it first tries
+   aligning to the button's other edge, then holds 1rem in from the window's. */
+[popovertarget="ck-settings"] {
+  anchor-name: --ck-settings-trigger;
+}
+
+@supports (anchor-name: --ck-anchor) {
+  [data-slot="settings-panel"] {
+    position-anchor: --ck-settings-trigger;
+    top: calc(anchor(bottom) + 0.5rem);
+    right: anchor(right);
+    left: auto;
+    position-try-fallbacks: flip-inline, --ck-panel-inset;
+  }
+}
+
+/* The last resort, on a phone where the panel is nearly the window's width:
+   still under the trigger, but held 1rem in from the window's edge. */
+@position-try --ck-panel-inset {
+  top: calc(anchor(bottom) + 0.5rem);
+  right: 1rem;
+  left: auto;
+}
+
+/* Opening and closing. A panel grows a little out of its trigger's corner and
+   fades in on `base`; it leaves on `fast`, fade only, because a closing menu is
+   something you are done with. `display` and `overlay` transition discretely so
+   the panel stays painted while it fades out of the top layer. */
+[data-slot="settings-panel"] {
+  opacity: 0;
+  scale: 0.98;
+  translate: 0 -0.25rem;
+  transition:
+    opacity var(--ck-duration-fast) var(--ck-ease),
+    scale var(--ck-duration-fast) var(--ck-ease),
+    translate var(--ck-duration-fast) var(--ck-ease),
+    display var(--ck-duration-fast) allow-discrete,
+    overlay var(--ck-duration-fast) allow-discrete;
+}
+
+[data-slot="settings-panel"] {
+  transform-origin: top right;
+}
+
+[data-slot="settings-panel"]:popover-open {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  transition-duration: var(--ck-duration-base);
+}
+
+@starting-style {
+  [data-slot="settings-panel"]:popover-open {
+    opacity: 0;
+    scale: 0.98;
+    translate: 0 -0.25rem;
+  }
+}
+
+/* On a phone the bar gives a little of that back to the page. */
+@media (max-width: 47.99rem) {
+  :root {
+    --ck-header-height: 3.75rem;
+  }
+}
+
+/* The header button of the case study you're in. Its outline fills in from
+   the left as the slides go by; the deck sets how far. */
+.ck-study-progress {
+  position: relative;
+}
+
+.ck-study-progress::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--ck-control-edge));
+  border: 2px solid var(--ck-primary);
+  border-radius: inherit;
+  clip-path: inset(0 calc(100% - var(--study-progress, 0) * 100%) 0 0);
+  pointer-events: none;
+  transition: clip-path var(--ck-duration-slow) var(--ck-ease-move);
+}
+
+@utility border-control {
+  border-width: var(--ck-control-edge);
+}
+
+@utility h-header {
+  height: calc(var(--ck-header-height) - 1px);
+}
 
 @utility h-tap {
   height: var(--ck-tap);
@@ -593,70 +794,6 @@ body {
 }
 
 /* ===========================================================================
-   Motion
-   ===========================================================================
-   Entrance animations are opt-in via .ck-enter, staggered with --ck-enter-index.
-   Everything collapses to a no-op under prefers-reduced-motion — content must
-   never depend on an animation to become visible.
-=========================================================================== */
-
-@keyframes ck-rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes ck-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.82);
-  }
-}
-
-.ck-enter {
-  opacity: 0;
-  animation: ck-rise var(--ck-duration-slow) var(--ck-ease) forwards;
-  animation-delay: calc(var(--ck-enter-index, 0) * 90ms);
-}
-
-.ck-pulse {
-  animation: ck-pulse 2.4s var(--ck-ease) infinite;
-}
-
-/**
- * The scroll arrow: one slow fall, fading as it goes.
- *
- * Deliberately unhurried. A fast bounce reads as an alert; the point here is
- * only to say the page continues. Travel is a fraction of the glyph so it never
- * looks detached from the words above it.
- */
-@keyframes ck-scroll-cue {
-  0%,
-  100% {
-    opacity: 0.6;
-    transform: translateY(0);
-  }
-  50% {
-    opacity: 1;
-    transform: translateY(0.3rem);
-  }
-}
-
-.ck-scroll-cue {
-  animation: ck-scroll-cue 2.8s var(--ck-ease) infinite;
-}
-
-/* ===========================================================================
    Print
    ===========================================================================
    The résumé's "PDF" is the browser's own print-to-PDF, rendering from the same
@@ -667,7 +804,6 @@ body {
 
 @media print {
   :root,
-  :root[data-theme="ember"],
   :root[data-theme="contrast"],
   :root[data-mode="dark"] {
     --ck-background: #ffffff;
@@ -682,12 +818,6 @@ body {
     --ck-primary-foreground: #ffffff;
     --ck-accent: #ffffff;
     --ck-accent-foreground: #000000;
-    --ck-mark-ground: #000000;
-    --ck-mark-ink: #ffffff;
-    --ck-positive: #ffffff;
-    --ck-positive-foreground: #000000;
-    --ck-destructive: #ffffff;
-    --ck-destructive-foreground: #000000;
     --ck-border: #999999;
     --ck-input: #333333;
   }
@@ -696,7 +826,6 @@ body {
      and nothing else. */
   [data-slot="site-header"],
   [data-slot="site-footer"],
-  [data-slot="control-bar"],
   [popover] {
     display: none !important;
   }
@@ -720,244 +849,70 @@ body {
 }
 
 /* ===========================================================================
-   Typewriter
+   Motion
    ===========================================================================
-   The hero and the style guide's source panel are both written out a character
-   at a time by JavaScript. What lives here is only what CSS is better at: the
-   caret's two states.
-
-   The timing lives in the components, because they are what decide when to
-   pause. Splitting it across both would mean two places to keep in step.
+   What the site's own pages and menus do. The map and the case studies keep
+   their motion beside their components, in CSS modules, on these same curves.
+   Everything collapses to a no-op under reduced motion: content must never
+   depend on an animation to become visible.
 =========================================================================== */
-
-/**
- * The block caret, in two states.
- *
- * Solid while text is actually being written or erased, and shimmering while
- * the line is between revisions — the difference between a machine typing and a
- * machine deciding. A hard blink would read as an idle terminal; the soft
- * oscillation reads as thinking.
- */
-@keyframes ck-think {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scaleY(1);
-  }
-  50% {
-    opacity: 0.3;
-    transform: scaleY(0.86);
-  }
-}
-
-.ck-caret-writing {
-  opacity: 1;
-}
-
-.ck-caret-thinking {
-  transform-origin: center;
-  animation: ck-think 1.15s var(--ck-ease) infinite;
-}
-
-/* --- card glow ------------------------------------------------------------ */
-
-/* A fixed gradient that blooms from the top-left corner on hover.
-
-   Painted once and never moved: only `opacity` animates, so this composites and
-   costs nothing per frame. An earlier version tracked the pointer, which meant
-   a listener, a rAF loop, and a transform update on every move — a lot of
-   machinery for a decoration, and this reads better without it.
-
-   Pointer devices only. A touch device has no hover to reveal it with, and a
-   gradient stuck permanently on a card is not the effect. */
-@media (hover: hover) and (pointer: fine) {
-  /* `isolation` is what makes the negative z-index below safe: it forces the
-     card to be a stacking context, so the glow paints above the card's own
-     background and below its content, and cannot escape behind the page.
-
-     The alternative — leaving the glow at z-index 0 and lifting every child
-     above it — is what shipped first, and it broke the stretched link. The
-     link's ::after lives inside the heading, so promoting the siblings put the
-     summary, badges, and "Read case study" above the overlay and every click
-     below the heading landed on a paragraph instead of the card. Content that
-     is never positioned cannot get in front of the overlay by accident. */
-  [data-glow] {
-    isolation: isolate;
-  }
-
-  [data-glow]::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-      22rem circle at 0% 0%,
-      var(--ck-accent),
-      transparent 70%
-    );
-    opacity: 0;
-    transition: opacity var(--ck-duration-base) var(--ck-ease);
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  /* The case study card's arrow sits top right, and its result chip is the
-     same accent as the glow — blooming from the left washed the chip out.
-     From the arrow's corner, the light lands on the call to action. */
-  [data-glow="end"]::before {
-    background: radial-gradient(
-      22rem circle at 100% 0%,
-      var(--ck-accent),
-      transparent 70%
-    );
-  }
-
-  [data-glow]:hover::before,
-  [data-glow]:focus-within::before {
-    opacity: 1;
-  }
-}
-
-/* --- skeletons ------------------------------------------------------------ */
-
-/* Opacity only — it composites, where a shimmering gradient repaints on every
-   frame for the entire time the page is loading, which is the worst possible
-   moment to be spending frames. */
-@keyframes ck-skeleton {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.55;
-  }
-}
-
-.ck-skeleton {
-  animation: ck-skeleton 1.6s var(--ck-ease) infinite;
-}
-
-/* --- view transitions ---------------------------------------------------- */
-
-/* The handoff from a loading skeleton to the content it stood in for.
-   Vertical direction carries the meaning: the placeholder yields downward, the
-   real thing arrives from below. Without it the skeleton vanishes and the
-   content pops, which reads as a glitch rather than as an arrival.
-
-   Asymmetric on purpose — the exit is quick because nobody wants to watch a
-   placeholder leave, and the enter is slower and starts only once it has, so
-   the two never overlap into a smear. */
-@keyframes ck-reveal-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes ck-reveal-slide {
-  from {
-    transform: translateY(1.25rem);
-  }
-}
-
-::view-transition-old(.reveal-out) {
-  animation:
-    var(--ck-duration-fast) var(--ck-ease) both ck-reveal-fade reverse,
-    var(--ck-duration-fast) var(--ck-ease) both ck-reveal-slide reverse;
-}
-
-::view-transition-new(.reveal-in) {
-  animation:
-    var(--ck-duration-base) var(--ck-ease) var(--ck-duration-fast) both
-      ck-reveal-fade,
-    var(--ck-duration-slow) var(--ck-ease) both ck-reveal-slide;
-}
 
 /* --- underline draw ------------------------------------------------------ */
 
-/* One of the site's four moves. A 2px primary line draws in from the left on
-   hover and focus, and leaves toward the right when the pointer does, so it
-   reads as a sweep rather than a blink: the line's anchor flips sides between
-   the two states, so growing and shrinking happen from opposite ends.
+/* A link in prose keeps a thin underline at rest, since it must be told apart
+   from the text by more than color. On hover and focus a 2px primary line draws
+   in over it from the left, and leaves toward the right, so it reads as a sweep
+   rather than a blink: the line's anchor flips sides between the two states.
 
    Drawn with background-size rather than a pseudo-element, so it follows the
-   text across a line break. It is a solid line, not a gradient: the gradient
-   syntax is only how CSS paints a solid line that can grow.
-
-   `.ck-link` has no line at rest (navigation, list titles). `.ck-link-rest`
-   keeps a thin resting underline in the control-boundary color, for links
-   inside prose, which must be told apart from text by more than color. */
-.ck-link,
+   text across a line break. The gradients are solid lines: the syntax is only
+   how CSS paints a line that can grow. */
 .ck-link-rest {
-  background-image: linear-gradient(var(--ck-primary), var(--ck-primary));
+  background-image:
+    linear-gradient(var(--ck-primary), var(--ck-primary)),
+    linear-gradient(var(--ck-input), var(--ck-input));
   background-repeat: no-repeat;
   background-position: 100% 100%;
-  background-size: 0% 2px;
+  background-size:
+    0% 2px,
+    100% 1px;
   padding-bottom: 2px;
   text-decoration: none;
   transition: background-size var(--ck-duration-base) var(--ck-ease);
 }
 
-.ck-link-rest {
-  background-image:
-    linear-gradient(var(--ck-primary), var(--ck-primary)),
-    linear-gradient(var(--ck-input), var(--ck-input));
-  background-size:
-    0% 2px,
-    100% 1px;
-}
-
-:where(a, button):hover > .ck-link,
-:where(a, button):focus-visible > .ck-link,
-.group:hover .ck-link,
-.group:focus-within .ck-link,
-a.ck-link:hover,
-a.ck-link:focus-visible {
+a:hover > .ck-link-rest,
+a:focus-visible > .ck-link-rest {
   background-position: 0% 100%;
-  background-size: 100% 2px;
-}
-
-:where(a):hover > .ck-link-rest,
-:where(a):focus-visible > .ck-link-rest,
-a.group:hover .ck-link-rest,
-a.group:focus-visible .ck-link-rest,
-a.ck-link-rest:hover,
-a.ck-link-rest:focus-visible {
-  background-position:
-    0% 100%,
-    0% 100%;
   background-size:
     100% 2px,
     100% 1px;
 }
 
-/* Forced colors drop gradient backgrounds, which would take every drawn line
-   with them. Fall back to a plain underline: always on links in prose, on
-   hover for the rest. */
+/* Forced colors drop gradient backgrounds, which would take the line with
+   them. */
 @media (forced-colors: active) {
-  .ck-link,
   .ck-link-rest {
     background-image: none;
-  }
-
-  .ck-link-rest,
-  :where(a, button):hover > .ck-link,
-  :where(a, button):focus-visible > .ck-link,
-  .group:hover .ck-link,
-  .group:focus-within .ck-link,
-  a.ck-link:hover,
-  a.ck-link:focus-visible {
     text-decoration: underline;
   }
 }
 
 /* --- page transitions ---------------------------------------------------- */
 
-/* Between pages the header holds still and the content changes under it: the
-   old page fades and sinks a little, quickly, and the new one rises into place
-   once it has gone. Back navigation runs the same motion reversed, so
-   direction means something: forward rises from below, back settles from
-   above. A link opts in with `transitionTypes`; anything untyped (the
-   browser's own back button) gets the plain fade-and-rise. */
+/* Between pages the header holds still and the content changes under it. The
+   old page fades and drifts a little the way you are going, on `fast`; the new
+   one fades and rises into place on `moderate`, starting halfway through the
+   exit so the two overlap. Waiting for the exit to finish left an empty frame,
+   and that gap is what read as abrupt. Back runs the same motion mirrored:
+   forward rises from below, back settles from above. A link opts in with
+   `transitionTypes`; anything untyped gets the forward motion. The browser's
+   own Back button is a cut, deliberately: React restores the scroll position
+   synchronously there, and on a phone the swipe-back gesture already animates.
+
+   The root (the page ground and footer) cross-fades on the same clock as the
+   content, so nothing outside the named groups runs on the browser's default
+   timing. */
 ::view-transition {
   pointer-events: none;
 }
@@ -975,84 +930,201 @@ a.ck-link-rest:focus-visible {
   animation: none;
 }
 
+@keyframes ck-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes ck-page-rise {
   from {
     transform: translateY(var(--ck-page-offset, 0.5rem));
   }
 }
 
+@keyframes ck-page-drift {
+  to {
+    transform: translateY(var(--ck-page-offset, -0.25rem));
+  }
+}
+
+::view-transition-old(root) {
+  animation: var(--ck-duration-fast) var(--ck-ease) both ck-fade reverse;
+}
+
+::view-transition-new(root) {
+  animation: var(--ck-duration-moderate) var(--ck-ease)
+    calc(var(--ck-duration-fast) / 2) both ck-fade;
+}
+
+/* Anything named that has no partner on the other page leaves and arrives with
+   its page. Written before the class rules below so those win where both
+   apply. */
+::view-transition-old(*):only-child {
+  animation: var(--ck-duration-fast) var(--ck-ease) both ck-fade reverse;
+}
+
+::view-transition-new(*):only-child {
+  animation: var(--ck-duration-moderate) var(--ck-ease)
+    calc(var(--ck-duration-fast) / 2) both ck-fade;
+}
+
 ::view-transition-old(.page-forward),
 ::view-transition-old(.page-back) {
-  animation: var(--ck-duration-fast) var(--ck-ease) both ck-reveal-fade reverse;
+  animation:
+    var(--ck-duration-fast) var(--ck-ease) both ck-fade reverse,
+    var(--ck-duration-fast) var(--ck-ease) both ck-page-drift;
+}
+
+::view-transition-old(.page-forward) {
+  --ck-page-offset: -0.25rem;
+}
+
+::view-transition-old(.page-back) {
+  --ck-page-offset: 0.25rem;
+}
+
+::view-transition-new(.page-forward),
+::view-transition-new(.page-back) {
+  animation:
+    var(--ck-duration-moderate) var(--ck-ease) calc(var(--ck-duration-fast) / 2)
+      both ck-fade,
+    var(--ck-duration-moderate) var(--ck-ease) calc(var(--ck-duration-fast) / 2)
+      both ck-page-rise;
 }
 
 ::view-transition-new(.page-forward) {
   --ck-page-offset: 0.5rem;
-  animation:
-    var(--ck-duration-base) var(--ck-ease) var(--ck-duration-fast) both
-      ck-reveal-fade,
-    var(--ck-duration-base) var(--ck-ease) var(--ck-duration-fast) both
-      ck-page-rise;
 }
 
 ::view-transition-new(.page-back) {
   --ck-page-offset: -0.5rem;
-  animation:
-    var(--ck-duration-base) var(--ck-ease) var(--ck-duration-fast) both
-      ck-reveal-fade,
-    var(--ck-duration-base) var(--ck-ease) var(--ck-duration-fast) both
-      ck-page-rise;
 }
 
-/* The medal on a case study card becomes the medal on its page. The browser
-   moves and scales it; this only sets the pace to the site's own. */
-::view-transition-group(.morph) {
-  animation-duration: var(--ck-duration-base);
-  animation-timing-function: var(--ck-ease);
+/* Opening and closing the inspector, run as a view transition of its own (see
+   components/cksui/inspect-toggle.tsx). The panel slides in from the right edge
+   and back out; the page narrows or widens under it in the same cross-fade. */
+@keyframes ck-slide-from-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+html:active-view-transition-type(inspector)::view-transition-old(root) {
+  animation: var(--ck-duration-moderate) var(--ck-ease-move) both ck-fade
+    reverse;
+}
+
+html:active-view-transition-type(inspector)::view-transition-new(root) {
+  animation: var(--ck-duration-moderate) var(--ck-ease-move) both ck-fade;
+}
+
+::view-transition-new(ck-inspector):only-child {
+  animation: var(--ck-duration-moderate) var(--ck-ease-move) both
+    ck-slide-from-right;
+}
+
+::view-transition-old(ck-inspector):only-child {
+  animation: var(--ck-duration-moderate) var(--ck-ease-move) both
+    ck-slide-from-right reverse;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ck-skeleton {
-    animation: none;
-  }
-
-  /* No slide, no fade. The content still arrives; it just cuts. */
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
+  /* Nothing travels: no rise, no drift, no slide. What is left is a
+     short cross-fade, so a page change still reads as a change rather than a
+     jump cut. Opacity is not motion, and it is what Apple's own reduced motion
+     setting falls back to. Groups jump straight to their end position. */
+  ::view-transition-group(*) {
     animation: none !important;
   }
 
-  /* The caret stops moving. It is not hidden: the components stop typing under
-     reduced motion, so the caret is only ever shown at rest, and a resting
-     caret still says where the text ends. */
-  .ck-caret-thinking {
-    animation: none;
+  ::view-transition-old(*) {
+    animation: var(--ck-duration-fast) var(--ck-ease) both ck-fade reverse !important;
   }
 
-  .ck-enter {
-    opacity: 1;
-    animation: none;
+  ::view-transition-new(*) {
+    animation: var(--ck-duration-fast) var(--ck-ease) both ck-fade !important;
   }
 
-  .ck-pulse {
-    animation: none;
+  ::view-transition-new(site-header) {
+    animation: none !important;
   }
 
-  /* Held at full strength, not at whichever keyframe the blanket rule below
-     would land on — a half-faded arrow reads as disabled. */
-  .ck-scroll-cue {
-    opacity: 1;
-    transform: none;
-    animation: none;
+  /* Menus fade in and out in place, and keep that fade through the blanket
+     rule below: attribute selectors outrank `*`, both being !important. */
+  [data-slot="settings-panel"],
+  [data-slot="settings-panel"]:popover-open {
+    scale: 1;
+    translate: 0 0;
+    transition-duration: var(--ck-duration-fast) !important;
   }
 
+  @starting-style {
+    [data-slot="settings-panel"]:popover-open {
+      scale: 1;
+      translate: 0 0;
+    }
+  }
+
+  /* An animation keeps a sliver of time, so it still lands on its last frame.
+     A transition gets none: any time at all puts one on every element, for
+     every property, and Safari can keep those going. */
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* The site's own "Reduce motion" switch (see MOTION_COOKIE in lib/theme.ts):
+   the block above again, each selector scoped to :root[data-motion="reduce"].
+   The two must stay identical; lib/motion.test.ts proves they are. */
+/* Nothing travels: no rise, no drift, no slide. What is left is a
+   short cross-fade, so a page change still reads as a change rather than a
+   jump cut. Opacity is not motion, and it is what Apple's own reduced motion
+   setting falls back to. Groups jump straight to their end position. */
+:root[data-motion="reduce"]::view-transition-group(*) {
+  animation: none !important;
+}
+
+:root[data-motion="reduce"]::view-transition-old(*) {
+  animation: var(--ck-duration-fast) var(--ck-ease) both ck-fade reverse !important;
+}
+
+:root[data-motion="reduce"]::view-transition-new(*) {
+  animation: var(--ck-duration-fast) var(--ck-ease) both ck-fade !important;
+}
+
+:root[data-motion="reduce"]::view-transition-new(site-header) {
+  animation: none !important;
+}
+
+/* Menus fade in and out in place, and keep that fade through the blanket
+   rule below: attribute selectors outrank `*`, both being !important. */
+:root[data-motion="reduce"] [data-slot="settings-panel"],
+:root[data-motion="reduce"] [data-slot="settings-panel"]:popover-open {
+  scale: 1;
+  translate: 0 0;
+  transition-duration: var(--ck-duration-fast) !important;
+}
+
+@starting-style {
+  :root[data-motion="reduce"] [data-slot="settings-panel"]:popover-open {
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+  scroll-behavior: auto !important;
 }

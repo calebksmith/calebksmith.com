@@ -66,3 +66,10 @@ appearance.
   it, by design.
 - A malformed MDX file is a build error rather than a per-route render error.
   That is the right blast radius when the content is committed.
+
+**Amended 2026-12-22:** a case study's MDX is a list of slides, and
+`components/deck/study-deck.tsx` is the component map (ADR 0011). A study can
+only be made of `<Slide>`, `<SlideScene>`, `<SlidePicture>`, `<SlideStat>` and
+the scenes in `components/deck/scenes/`, none of which takes a color or a size.
+The frontmatter is `title`, `role`, `platform`, `timeline`, `outcome`,
+`summary`, `order` and an optional `draft`.

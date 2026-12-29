@@ -1,0 +1,37 @@
+.box {
+  --most: min(94vw, 90rem);
+  width: min(var(--most), calc((100dvh - 8rem) * 1.6));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+}
+
+.box::backdrop {
+  background: color-mix(in srgb, var(--ck-sky-night) 82%, transparent);
+}
+
+.box[open] {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  animation: arrive var(--ck-duration-base) var(--ck-ease);
+}
+
+.box > div {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--ck-radius-panel);
+  background: var(--ck-screen);
+  box-shadow: var(--ck-shadow-panel);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}

@@ -1,0 +1,326 @@
+/* What the product's screens have in common, redrawn. */
+
+/* A screen keeps its own colors in every theme, so the site's tokens are
+   pointed at them here. Buttons and text inside need no colors of their own. */
+.screen {
+  --ck-card: var(--ck-screen);
+  --ck-card-foreground: var(--ck-screen-foreground);
+  --ck-foreground: var(--ck-screen-foreground);
+  --ck-muted-foreground: var(--ck-screen-muted-foreground);
+  --ck-border: var(--ck-screen-line);
+  --ck-input: var(--ck-screen-input);
+  --ck-primary: var(--ck-screen-primary);
+  --ck-primary-hover: var(--ck-screen-accent-foreground);
+  --ck-primary-foreground: var(--ck-screen-primary-foreground);
+  --ck-accent: var(--ck-screen-accent);
+  --ck-accent-foreground: var(--ck-screen-accent-foreground);
+  --ck-ring: var(--ck-screen-primary);
+  background: var(--ck-card);
+  color: var(--ck-card-foreground);
+}
+
+/* A scene centers what's in it, in whatever space the slide leaves. */
+.center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  box-shadow: 0 2cqmin 5cqmin
+    color-mix(in srgb, var(--ck-shade) 16%, transparent);
+  line-height: 1.35;
+}
+
+/* High contrast doesn't lean on a shadow to show where a window ends. */
+:global([data-theme="contrast"]) :is(.window, .edged) {
+  outline: 2px solid var(--ck-screen-foreground);
+  outline-offset: -2px;
+}
+
+.bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1.2em 1.4em 0.7em;
+}
+
+.bar b {
+  font-size: 1.4em;
+  letter-spacing: -0.015em;
+}
+
+.bar span {
+  color: var(--ck-muted-foreground);
+}
+
+.search {
+  position: relative;
+  display: flex;
+  flex: none;
+}
+
+.search > svg {
+  position: absolute;
+  left: 0.85em;
+  top: 50%;
+  width: 1.35em;
+  height: 1.35em;
+  color: var(--ck-muted-foreground);
+  translate: 0 -50%;
+}
+
+.search > :is(input, div) {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ck-tap);
+  padding: 0 1em 0 2.7em;
+  border: var(--ck-control-edge) solid var(--ck-input);
+  border-radius: var(--ck-radius-control);
+  background: var(--ck-card);
+  color: var(--ck-card-foreground);
+  font-family: inherit;
+  font-size: max(1em, 0.875rem);
+}
+
+.search > input::placeholder {
+  color: var(--ck-muted-foreground);
+  opacity: 1;
+}
+
+.tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--ck-screen-primary);
+  color: var(--ck-screen-primary-foreground);
+}
+
+.tick svg {
+  width: 66%;
+  height: 66%;
+  stroke-width: 3;
+}
+
+/* A task that's still to do. */
+.tick[data-open] {
+  background: none;
+  box-shadow: inset 0 0 0 var(--ck-control-edge) var(--ck-input);
+}
+
+.tick[data-open] svg {
+  display: none;
+}
+
+.pop {
+  animation: pop var(--ck-duration-moderate) var(--ck-ease);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2rem;
+  padding: 0.2rem 0.875rem;
+  border-radius: 99px;
+  background: var(--ck-screen-positive);
+  color: var(--ck-screen-positive-foreground);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill svg {
+  width: 1.15em;
+  height: 1.15em;
+  stroke-width: 2.6;
+}
+
+.pill[data-tone="bad"] {
+  background: var(--ck-screen-negative);
+  color: var(--ck-screen-negative-foreground);
+}
+
+/* --- A video playing, with a bar for each part ----------------------------- */
+
+.video {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  border-radius: 0.6em;
+  background: var(--ck-device);
+  color: var(--ck-screen-primary-foreground);
+}
+
+.video > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--ck-duration-base) var(--ck-ease);
+}
+
+.video > img[data-on] {
+  opacity: 1;
+}
+
+.video > img[data-flip] {
+  transform: scaleX(-1);
+}
+
+.video .caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.4em 0.9em 1.5em;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--ck-shade) 72%, transparent)
+  );
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.parts {
+  position: absolute;
+  inset: auto 1em 0.75em;
+  display: flex;
+  gap: 0.375rem;
+}
+
+.parts i {
+  flex: 1;
+  height: 0.3125rem;
+  overflow: hidden;
+  border-radius: 0.1875rem;
+  background: color-mix(
+    in srgb,
+    var(--ck-screen-primary-foreground) 35%,
+    transparent
+  );
+}
+
+.parts i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--ck-screen-primary-foreground);
+  transform-origin: 0 0;
+  scale: 0 1;
+}
+
+.parts i[data-on]::before {
+  scale: 1;
+  transition: scale var(--time) var(--ck-ease-move);
+}
+
+.finished {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  place-items: center;
+  gap: 0.5em;
+  background: color-mix(in srgb, var(--ck-sky-night) 80%, transparent);
+  font-size: 1.25em;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity var(--ck-duration-base) var(--ck-ease);
+}
+
+.finished .tick {
+  width: 2.6em;
+  height: 2.6em;
+  background: var(--ck-screen);
+  color: var(--ck-screen-primary);
+}
+
+.video[data-done] .finished {
+  opacity: 1;
+}
+
+/* The last move's name and its bars don't show through. */
+.video[data-done] :is(.caption, .parts) {
+  opacity: 0;
+}
+
+/* --- The hand that does it first -------------------------------------------- */
+
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  width: 1.875rem;
+  height: 1.875rem;
+  margin: -0.25rem 0 0 -0.375rem;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate var(--ck-duration-slow) var(--ck-ease-move),
+    opacity var(--ck-duration-fast) var(--ck-ease);
+}
+
+.cursor[data-on] {
+  opacity: 1;
+}
+
+.cursor svg {
+  width: 100%;
+  fill: var(--ck-device);
+  stroke: var(--ck-screen);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  filter: drop-shadow(
+    0 2px 3px color-mix(in srgb, var(--ck-shade) 30%, transparent)
+  );
+}
+
+.cursor::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: -0.875rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--ck-screen-primary);
+  opacity: 0;
+}
+
+.cursor[data-tap]::before {
+  animation: tap var(--ck-duration-slow) var(--ck-ease);
+}
+
+@keyframes tap {
+  0% {
+    opacity: 0.5;
+    scale: 0.3;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 1.3;
+  }
+}

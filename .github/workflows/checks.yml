@@ -1,18 +1,23 @@
-# The five gates, run on every push and pull request.
+# The gates, run on every push and pull request.
 #
 # They existed as npm scripts long before this file did, which meant they ran
 # when someone remembered. A standard that depends on remembering is the exact
 # failure the guardrails case study in this repository is about — so it would be
 # a strange thing to leave unautomated here.
 #
-# One job, not five. These take seconds and share an install; parallel jobs would
-# spend more time restoring node_modules than running the checks.
+# The quick ones share a job. They take seconds and one install; splitting them
+# would spend more time restoring node_modules than running the checks.
 name: Checks
 
 on:
   push:
     branches: [main]
   pull_request:
+
+# A new push to a pull request makes the last one's run pointless.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   checks:
@@ -50,6 +55,39 @@ jobs:
       - name: Build
         run: npm run build
 
+  # The main paths in Chrome, Firefox and Safari's engine, on a desktop and a
+  # phone, plus two things only a real browser can say: whether every slide and
+  # every area of the map passes axe, and whether the map is still inside its
+  # download and drawing budgets. See playwright.config.ts.
+  browsers:
+    runs-on: ubuntu-latest
+    strategy:
+      # A failure in one browser says nothing about the next.
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            projects: --project=chrome --project=android
+          - engine: firefox
+            projects: --project=firefox
+          - engine: webkit
+            projects: --project=safari --project=iphone
+    name: browsers (${{ matrix.engine }})
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npm run build
+
+      - name: Browser tests
+        run: npm run e2e -- ${{ matrix.projects }}
+
   # Separate job: it needs a production build and a real Chrome, and takes
   # minutes where the gates above take seconds. Failing fast on a type error
   # should not wait behind fifteen Lighthouse runs.
@@ -69,9 +107,10 @@ jobs:
       # `lhci autorun` starts the production server itself, measures five pages
       # three times each, and fails the job on a broken assertion. Accessibility,
       # best practices and SEO are errors below 100 — those are the claims this
-      # site makes. Performance is a budget at 80 rather than a gate: the
-      # homepage hero types its own text, and Lighthouse measures that as slow
-      # paint. It is a trade that was measured and taken, not a regression.
+      # site makes. Performance is a budget at 85 rather than a gate, because the
+      # score swings with how busy the test machine is. What must not grow, the
+      # downloads and the map's drawing steps, is a hard limit in the browser
+      # tests above.
       - name: Lighthouse
         run: npm run lighthouse
 

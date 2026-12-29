@@ -1,5 +1,10 @@
 import { ACCESS_ATTRIBUTE, ACCESS_FLAG_COOKIE } from "@/lib/access-cookies";
-import { MODE_COOKIE, THEME_COOKIE } from "@/lib/theme";
+import {
+  MODE_COOKIE,
+  MOTION_ATTRIBUTE,
+  MOTION_COOKIE,
+  THEME_COOKIE,
+} from "@/lib/theme";
 
 /**
  * Applies the saved theme before the browser paints.
@@ -31,8 +36,9 @@ var c=document.cookie;
 var t=(c.match(/(?:^|; )${THEME_COOKIE}=([^;]*)/)||[])[1];
 var m=(c.match(/(?:^|; )${MODE_COOKIE}=([^;]*)/)||[])[1];
 var r=document.documentElement;
-if(t&&t!=='default'){r.setAttribute('data-theme',t)}
+if(t==='contrast'){r.setAttribute('data-theme',t)}
 if(m&&m!=='system'){r.setAttribute('data-mode',m)}
+if(/(?:^|; )${MOTION_COOKIE}=reduce(?:;|$)/.test(c)){r.setAttribute('${MOTION_ATTRIBUTE}','reduce')}
 if(/(?:^|; )${ACCESS_FLAG_COOKIE}=1(?:;|$)/.test(c)){r.setAttribute('${ACCESS_ATTRIBUTE}','granted')}
 var e=document.createElement('meta');e.name='theme-color';document.head.prepend(e);
 function s(){e.content=getComputedStyle(r).getPropertyValue('--ck-background').trim()}

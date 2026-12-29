@@ -1,0 +1,169 @@
+.line {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
+}
+
+/* The line itself runs from the middle of the first stop to the middle of the
+   last, and fills in up to the slide you're on. */
+.line::before,
+.line::after {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  left: calc(50% / var(--stops));
+  right: calc(50% / var(--stops));
+  height: 0.25rem;
+  border-radius: 0.125rem;
+  background: var(--ck-border);
+}
+
+.line::after {
+  background: var(--ck-primary);
+  transform-origin: 0 0;
+  scale: var(--done) 1;
+  transition: scale var(--ck-duration-slow) var(--ck-ease-move);
+}
+
+.line li {
+  z-index: 1;
+  display: grid;
+}
+
+.line li:has([aria-current]) {
+  z-index: 2;
+}
+
+.line button {
+  display: grid;
+  grid-template-rows: 3.25rem auto;
+  align-items: center;
+  justify-items: center;
+  min-height: var(--ck-tap);
+  border-radius: var(--ck-radius-lg);
+  color: var(--ck-muted-foreground);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition:
+    color var(--ck-duration-fast) var(--ck-ease),
+    opacity var(--ck-duration-fast) var(--ck-ease);
+}
+
+.line button:focus-visible {
+  outline-offset: -4px;
+}
+
+.line button:hover,
+.line button[aria-current] {
+  color: var(--ck-foreground);
+}
+
+.line button[aria-current] {
+  font-weight: 600;
+}
+
+.mark {
+  --around: 0 0 0 3px var(--ck-background);
+  display: flex;
+}
+
+.mark > * {
+  border-radius: 50%;
+  box-shadow: var(--around);
+  transition:
+    scale var(--ck-duration-base) var(--ck-ease),
+    background-color var(--ck-duration-fast) var(--ck-ease),
+    color var(--ck-duration-fast) var(--ck-ease),
+    box-shadow var(--ck-duration-fast) var(--ck-ease);
+}
+
+.mark > i {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 3px solid var(--ck-input);
+  background: var(--ck-background);
+}
+
+.mark > img {
+  width: 2.375rem;
+  height: 2.375rem;
+}
+
+.mark > img + img {
+  margin-left: -0.75rem;
+}
+
+.mark > svg {
+  width: 2.375rem;
+  height: 2.375rem;
+  padding: 0.5rem;
+  border: var(--ck-control-edge) solid var(--ck-input);
+  background: var(--ck-card);
+  color: var(--ck-card-foreground);
+}
+
+.line :is([data-past], [aria-current]) .mark > :is(i, svg) {
+  border-color: var(--ck-primary);
+  background: var(--ck-primary);
+  color: var(--ck-primary-foreground);
+}
+
+.line [aria-current] .mark > * {
+  scale: 1.14;
+}
+
+.line [aria-current] .mark > img {
+  box-shadow:
+    0 0 0 2px var(--ck-background),
+    0 0 0 4px var(--ck-primary);
+}
+
+.line button:hover:not([aria-current]) .mark > * {
+  scale: 1.08;
+}
+
+/* Someone else's stop, while following one person. */
+.line [data-off] .mark {
+  opacity: 0.3;
+}
+
+@media (max-width: 1000px) {
+  .line button {
+    grid-template-rows: 3.25rem;
+  }
+
+  .name {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .line::before,
+  .line::after {
+    top: calc(var(--ck-tap) / 2 - 0.125rem);
+  }
+
+  .line button {
+    grid-template-rows: var(--ck-tap);
+  }
+
+  .mark > :is(img, svg) {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+
+  .mark > svg {
+    padding: 0.3125rem;
+  }
+
+  .mark > img + img {
+    margin-left: -1rem;
+  }
+
+  .mark > i {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+}

@@ -63,3 +63,10 @@ at desktop (1280 wide) and phone (375 wide) width, drawn in a monitor and a
 phone (`DeviceFigure`). Where both modes were captured, a light and dark switch
 swaps the pair; only the chosen mode's images are requested. The locked version
 keeps both frames, blurred, so it holds the same space.
+
+**Amended 2026-12-22:** the locked frame is gone. A case study is now a set of
+slides that anyone can follow from start to finish, and a restricted screen in
+the middle of one stopped it. Where a slide has a real screen behind it,
+someone with a link sees a "See the real screen" button, which opens the image
+in a dialog. Everyone else sees the slide without the button, and still never
+requests the image.

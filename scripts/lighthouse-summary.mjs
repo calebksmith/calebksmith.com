@@ -64,7 +64,7 @@ const rows = [...byUrl.entries()]
         ),
       ]),
     ),
-    // The metric that moves most on this site, and the one the hero costs.
+    // The metric that moves most on this site, and the one a heavy page costs.
     speedIndex: median(
       reports.map((r) => r.audits["speed-index"]?.numericValue ?? 0),
     ),
@@ -144,8 +144,8 @@ ${note}
 ${failures.length ? `\n### What failed\n\n${failures.join("\n")}\n` : ""}
 Median of ${rows[0]?.runs ?? 0} runs per page, on Lighthouse's default mobile
 profile — a mid-range Android on throttled 4G — against a production build. Accessibility, best practices and SEO fail the job below 100;
-performance is a budget at 80, because the homepage hero types its own text and
-Lighthouse measures that as slow paint — a deliberate trade, not a regression.
+performance fails it below 85. The hard limits on what a page downloads and
+draws are in the browser tests (\`e2e/budget.spec.ts\`).
 `;
 
 console.log(summary);

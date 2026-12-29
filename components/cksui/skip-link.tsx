@@ -29,7 +29,7 @@ export function SkipLink({
         "sr-only",
         // Once focused it becomes a real control, above the sticky header.
         "focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50",
-        "focus:inline-flex focus:min-h-tap focus:items-center focus:rounded-md",
+        "focus:inline-flex focus:min-h-tap focus:items-center focus:rounded-control",
         "focus:bg-primary focus:px-4 focus:text-sm focus:font-medium focus:text-primary-foreground",
         "focus:outline-2 focus:outline-offset-2 focus:outline-ring",
         className,

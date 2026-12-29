@@ -1,0 +1,42 @@
+.card {
+  position: absolute;
+  left: clamp(1rem, 2.4cqw, 2.5rem);
+  bottom: clamp(1rem, 2.4cqw, 2.5rem);
+  width: clamp(11.25rem, 19cqw, 20rem);
+  padding: 0.8em;
+  border-radius: 0.875rem;
+  box-shadow: 0 1cqmin 4cqmin
+    color-mix(in srgb, var(--ck-shade) 24%, transparent);
+  font-size: clamp(0.875rem, 1.15cqw, 1.1875rem);
+  line-height: 1.3;
+}
+
+.card > div {
+  display: grid;
+  grid-template: 1fr 1fr / 2fr 1fr;
+  gap: 0.25rem;
+  aspect-ratio: 16 / 8.6;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card img:first-child {
+  grid-row: 1 / 3;
+}
+
+.card b {
+  display: block;
+  margin-top: 0.6em;
+  font-size: 1.1em;
+}
+
+.card small {
+  color: var(--ck-muted-foreground);
+  font-size: 0.95em;
+}

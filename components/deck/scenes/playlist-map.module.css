@@ -1,0 +1,387 @@
+.map {
+  position: relative;
+  height: 100%;
+  font-size: clamp(0.75rem, min(1.3cqw, 3cqh), 1.25rem);
+}
+
+.wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ck-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.wires path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.wires path[data-on] {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 900ms var(--ck-ease-move);
+}
+
+/* --- Where it goes ------------------------------------------------------------ */
+
+.place {
+  position: absolute;
+  left: 57cqw;
+  top: calc(16cqh + var(--place) * 34cqh);
+  display: grid;
+  grid-template-columns: 20cqw minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 1.6cqw;
+  width: 43cqw;
+  opacity: 0;
+  pointer-events: none;
+  translate: 0.875rem -50%;
+  transition:
+    opacity var(--ck-duration-moderate) var(--ck-ease),
+    translate var(--ck-duration-slow) var(--ck-ease);
+}
+
+.place[data-on] {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+.name {
+  display: grid;
+  justify-items: start;
+  justify-self: start;
+  gap: 0.35em;
+  line-height: 1.25;
+}
+
+.name b {
+  font-size: 1.3em;
+  letter-spacing: -0.01em;
+}
+
+.name small {
+  font-size: 1em;
+  opacity: 0;
+  transition: opacity var(--ck-duration-moderate) var(--ck-ease);
+}
+
+.place[data-lit] small {
+  opacity: 1;
+}
+
+.name > span {
+  height: 1.75rem;
+  padding-right: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+/* --- Its screens: the video in one part, and lines where the rest would be ------- */
+
+.tablet,
+.tv,
+.phone {
+  display: grid;
+  justify-items: center;
+}
+
+.screen {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border: clamp(0.25rem, 0.6cqw, 0.5rem) solid var(--ck-device);
+  border-radius: clamp(0.5rem, 1cqw, 0.875rem);
+  box-shadow:
+    0 0 0 1px var(--ck-device-metal),
+    0 1.2cqmin 3cqmin color-mix(in srgb, var(--ck-shade) 20%, transparent);
+}
+
+.place[data-lit] .screen {
+  animation: arrived var(--ck-duration-slow) var(--ck-ease);
+}
+
+@keyframes arrived {
+  40% {
+    scale: 1.07;
+  }
+}
+
+.screen i {
+  display: block;
+  flex: none;
+  height: clamp(0.25rem, 1cqh, 0.4375rem);
+  border-radius: 99px;
+  background: var(--ck-screen-blank);
+}
+
+.tablet .screen {
+  grid-template-columns: 0.8fr 1.6fr;
+  height: min(28cqh, 15cqw);
+  aspect-ratio: 4 / 3;
+}
+
+.phone .screen {
+  height: min(31cqh, 17cqw);
+  aspect-ratio: 9 / 16;
+}
+
+.side,
+.page {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.side {
+  gap: 9%;
+  padding: 16% 14%;
+  background: var(--ck-screen-muted);
+}
+
+.side i:first-child {
+  width: 72%;
+  margin-bottom: 6%;
+  background: var(--ck-person-safety);
+}
+
+.side i:nth-child(3) {
+  width: 80%;
+}
+
+.side i:last-child {
+  width: 64%;
+}
+
+.tablet .page {
+  gap: 6%;
+  padding: 7% 7% 0;
+}
+
+.page > i {
+  width: 62%;
+}
+
+.phone .page {
+  gap: 5%;
+}
+
+.phone .page > :not(.video) {
+  margin: 0 10%;
+}
+
+.video {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--ck-screen-blank);
+}
+
+.tablet .video {
+  border-radius: 0.1875rem;
+}
+
+.video img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A play button. */
+.video b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 50%;
+  background: var(--ck-screen);
+  translate: -50% -50%;
+}
+
+.phone .video b {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.video b::before {
+  content: "";
+  position: absolute;
+  inset: 28% 26% 28% 36%;
+  background: var(--ck-screen-primary);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.rest {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.1875rem, 0.8cqh, 0.375rem);
+}
+
+.rest i {
+  height: clamp(0.5rem, 2.2cqh, 0.9375rem);
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--ck-screen-blank) 0 26%,
+    transparent 26% 34%,
+    var(--ck-screen-blank) 34% 100%
+  );
+}
+
+/* The TV: a thin frame, two feet, and a shelf to stand on. */
+.tv .screen {
+  height: min(25cqh, 11.5cqw);
+  aspect-ratio: 16 / 9;
+  border-width: 3px 3px 5px;
+  border-radius: 0.25rem;
+  background: var(--ck-device);
+}
+
+.tv .page,
+.tv .video {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  background: none;
+}
+
+.tv :is(.rest, .video b) {
+  display: none;
+}
+
+.tv svg {
+  width: 100%;
+  height: clamp(0.4375rem, 2cqh, 0.875rem);
+  overflow: visible;
+  fill: none;
+  stroke: var(--ck-device-metal);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.tv path {
+  vector-effect: non-scaling-stroke;
+}
+
+.tv::after {
+  content: "";
+  width: 118%;
+  height: clamp(0.25rem, 0.9cqh, 0.4375rem);
+  margin-top: 1px;
+  border-radius: 2px;
+  background: var(--ck-person-safety);
+}
+
+/* One bar for each video in the loop, with the first one part of the way in. */
+.loop {
+  position: absolute;
+  inset: auto 5% 6%;
+  display: flex;
+  gap: 0.1875rem;
+  opacity: 0;
+}
+
+.place[data-lit] .loop {
+  opacity: 1;
+}
+
+.loop i {
+  flex: 1;
+  height: 0.1875rem;
+  background: color-mix(in srgb, var(--ck-shade) 50%, transparent);
+}
+
+.loop i:first-child {
+  background: linear-gradient(
+    90deg,
+    var(--ck-screen) 40%,
+    color-mix(in srgb, var(--ck-shade) 50%, transparent) 40%
+  );
+}
+
+/* --- On its way ------------------------------------------------------------------ */
+
+.air {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.air span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+}
+
+.air img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.3125rem;
+  box-shadow:
+    0 0 0 2px var(--ck-screen),
+    0 0.5em 1.4em color-mix(in srgb, var(--ck-shade) 35%, transparent);
+  object-fit: cover;
+}
+
+/* --- Taller than it is wide: the playlist on top, the screens in a row ------------- */
+
+@container (max-aspect-ratio: 23 / 20) or (max-width: 32.5rem) {
+  .place {
+    left: calc(var(--place) * 34cqw);
+    top: auto;
+    bottom: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 27cqh auto;
+    gap: 0.375rem;
+    width: 32cqw;
+    text-align: center;
+    translate: 0 0.875rem;
+  }
+
+  .place[data-on] {
+    translate: 0;
+  }
+
+  .name {
+    justify-self: center;
+  }
+
+  .name b {
+    font-size: 0.875rem;
+  }
+
+  .name > :is(small, span) {
+    display: none;
+  }
+
+  .tablet .screen {
+    height: min(20cqh, 20cqw);
+  }
+
+  .tv .screen {
+    height: min(17cqh, 15.5cqw);
+  }
+
+  .phone .screen {
+    height: min(26cqh, 34cqw);
+  }
+}
+
+/* A short, wide window. */
+@container (max-height: 22rem) and (min-width: 40rem) {
+  .name small {
+    display: none;
+  }
+}

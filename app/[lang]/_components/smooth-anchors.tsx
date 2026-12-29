@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 
+import { prefersReducedMotion } from "@/components/cksui/lib/use-reduced-motion";
+
 /**
  * Smooth scrolling for in-page links only.
  *
@@ -47,9 +49,7 @@ export function SmoothAnchors() {
 
       event.preventDefault();
 
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
+      const reduced = prefersReducedMotion();
 
       target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
       history.pushState(null, "", href);

@@ -26,11 +26,16 @@ describe("parseColor", () => {
     expect(parseColor("#4A2CE0")).toEqual([74, 44, 224]);
   });
 
+  it("reads the three-digit hex a production build shortens to", () => {
+    expect(parseColor("#fff")).toEqual([255, 255, 255]);
+    expect(parseColor("#1aF")).toEqual([17, 170, 255]);
+  });
+
   it("returns null rather than a wrong number for anything else", () => {
     // The failure mode that matters. oklch() is what some browsers hand back,
     // and guessing at it would produce a plausible ratio for the wrong colour.
     expect(parseColor("oklch(0.5 0.2 270)")).toBeNull();
-    expect(parseColor("#abc")).toBeNull();
+    expect(parseColor("#abcd")).toBeNull();
     expect(parseColor("rebeccapurple")).toBeNull();
     expect(parseColor("")).toBeNull();
   });

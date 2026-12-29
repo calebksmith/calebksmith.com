@@ -1,0 +1,639 @@
+/* The homepage map: a picture that fills the window, with everything else
+   floating on it. Colors, radii, shadows and motion come from the tokens in
+   app/globals.css; what's here is where things sit. */
+
+.map {
+  --glass: var(--ck-glass);
+  --glass-hover: var(--ck-glass-hover);
+  --glass-edge: var(--ck-glass-edge);
+  --glass-ink: var(--ck-glass-foreground);
+  --frost: blur(10px) saturate(1.5);
+  --edge: 1.5rem;
+  /* Buttons that carry a color of their own. */
+  --between: linear-gradient(
+    90deg,
+    var(--ck-tool-system),
+    var(--ck-tool-between),
+    var(--ck-tool-agents)
+  );
+  position: fixed;
+  inset: 0;
+  /* Clipped, so an address like /#pipeline can't scroll its panel into view. */
+  overflow: hidden;
+  overflow: clip;
+  font-family: var(--font-sans);
+}
+
+/* --- The picture and the 3D map ------------------------------------------ */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  /* A sideways drag turns the map; pinching still zooms the page. */
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.map[data-live] .stage {
+  cursor: grab;
+}
+
+.stage[data-hot],
+.map[data-live] .stage[data-hot] {
+  cursor: pointer;
+}
+
+.map .stage[data-dragging] {
+  cursor: grabbing;
+}
+
+/* The picture's place before any script runs. It's the same arithmetic as
+   `restingView` in camera.ts, so nothing moves when the script takes over:
+   `--unit` is one map unit, and the picture covers 60.5 of them. */
+.picture {
+  --unit: calc(100cqh * 0.92 / 48);
+  --right: 6cqw;
+  --down: 8.5cqh;
+  position: absolute;
+  left: calc(50% + var(--right) - 31.5 * var(--unit));
+  top: calc(50% + var(--down) - 17.5 * var(--unit));
+  width: calc(60.5 * var(--unit));
+  transform-origin: 0 0;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-aspect-ratio: 6 / 5) {
+  .picture {
+    --unit: calc(min(100cqh / 68, 100cqw / 58) * 0.92);
+  }
+}
+
+@media (max-width: 1099.98px) {
+  .picture {
+    --down: 12.5cqh;
+  }
+}
+
+@media (max-height: 619.98px) {
+  .picture {
+    --right: 15cqw;
+    --down: 3cqh;
+  }
+}
+
+@media (max-width: 860px) {
+  .picture {
+    --right: 0cqw;
+    --down: 15.5cqh;
+  }
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity var(--ck-duration-slow) var(--ck-ease);
+}
+
+.map[data-live] .stage canvas {
+  opacity: 1;
+}
+
+.map[data-live] .picture {
+  visibility: hidden;
+  transition: visibility 0s var(--ck-duration-slow);
+}
+
+/* --- The introduction ----------------------------------------------------- */
+
+.intro {
+  position: absolute;
+  left: 3rem;
+  top: 2.75rem;
+  max-width: 32.5rem;
+  pointer-events: none;
+  transition: opacity var(--ck-duration-base) var(--ck-ease);
+}
+
+.map[data-area] .intro {
+  opacity: 0;
+  transition-duration: var(--ck-duration-fast);
+}
+
+.intro h1 {
+  margin: 0.75rem 0 1rem;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 3.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.intro p {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.intro p + p {
+  margin-top: 0.625rem;
+}
+
+.intro .title {
+  font-family: var(--font-mono);
+  font-size: var(--ck-label-size);
+  font-weight: 500;
+  letter-spacing: var(--ck-label-tracking);
+  text-transform: uppercase;
+  color: var(--ck-muted-foreground);
+}
+
+.hint {
+  position: absolute;
+  right: 3rem;
+  bottom: 2.25rem;
+  font-size: 0.9375rem;
+  color: var(--ck-muted-foreground);
+  pointer-events: none;
+  transition: opacity var(--ck-duration-base) var(--ck-ease);
+}
+
+.map[data-area] .hint {
+  opacity: 0;
+}
+
+/* --- Glass ----------------------------------------------------------------- */
+
+.glass {
+  border: 1px solid var(--glass-edge);
+  border-radius: calc(var(--ck-radius-control) + 1px);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+  box-shadow: var(--ck-shadow-float);
+  color: var(--glass-ink);
+}
+
+/* --- Controls ---------------------------------------------------------------- */
+
+.controls {
+  position: absolute;
+  inset: var(--edge) var(--edge) auto;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.controls > * {
+  pointer-events: auto;
+}
+
+.reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: calc(var(--ck-tap) + 6px);
+  margin-right: auto;
+  padding: 0 1.125rem 0 0.875rem;
+}
+
+.reset[inert] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+}
+
+.reset,
+.bar button,
+.bar a {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color var(--ck-duration-fast) var(--ck-ease),
+    color var(--ck-duration-fast) var(--ck-ease),
+    opacity var(--ck-duration-base) var(--ck-ease);
+}
+
+.bar button,
+.bar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: var(--ck-tap);
+  min-height: var(--ck-tap);
+  padding: 0 1rem;
+  border-radius: var(--ck-radius-lg);
+  color: inherit;
+}
+
+.reset:hover,
+.bar :is(button, a):hover {
+  background: var(--glass-hover);
+}
+
+.bar a[aria-current="true"] {
+  background: var(--ck-primary);
+  color: var(--ck-primary-foreground);
+}
+
+.links {
+  display: flex;
+}
+
+.menuLinks {
+  display: grid;
+}
+
+.menuLinks a {
+  display: flex;
+  align-items: center;
+  min-height: var(--ck-tap);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+
+/* --- Names on the map -------------------------------------------------------- */
+
+.labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The outer box is moved by the stage with a transform; the inner one is what
+   you see, so its own movement never fights the placement. */
+.label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.label > span {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--ck-tap);
+  padding: 0 1rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--ck-radius-control);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+  box-shadow: var(--ck-shadow-float);
+  color: var(--glass-ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  animation: appear var(--ck-duration-base) var(--ck-ease);
+  transition:
+    translate var(--ck-duration-fast) var(--ck-ease),
+    opacity var(--ck-duration-base) var(--ck-ease),
+    background-color var(--ck-duration-fast) var(--ck-ease);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.label:hover > span {
+  background: var(--glass-hover);
+  translate: 0 -2px;
+}
+
+.label:active > span {
+  translate: 0;
+}
+
+.away > span {
+  opacity: 0.8;
+}
+
+.small > span {
+  --size: clamp(0.6875rem, 1.45vh, 0.8125rem);
+  min-height: calc(var(--size) * 2.24);
+  padding: 0 0.5625rem;
+  border-radius: 7px;
+  font-size: var(--size);
+}
+
+.step:hover,
+.step[data-on] {
+  z-index: 2;
+}
+
+.step b {
+  display: none;
+}
+
+.step i {
+  font-style: normal;
+}
+
+.step[data-on] > span {
+  background: var(--ck-primary);
+  border-color: var(--ck-primary);
+  color: var(--ck-primary-foreground);
+}
+
+/* What powers the line: solid, in the color of the thing itself, so these
+   never read as one more step. */
+.tool > span {
+  border-color: transparent;
+  background: var(--ck-tool-system) border-box;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--ck-tool-foreground);
+  font-weight: 700;
+}
+
+.tool[data-tool="agents"] > span {
+  background: var(--ck-tool-agents) border-box;
+}
+
+.tool[data-tool="guardrails"] > span {
+  background: var(--between) border-box;
+}
+
+.tool[data-tool]:hover > span {
+  filter: brightness(1.08);
+}
+
+/* Before AI, the map and everything on it lose their color. */
+.map[data-era="before"] .tool > span {
+  filter: saturate(0.1);
+}
+
+/* A name only: nothing to click, so nothing that looks like a button. */
+.tag {
+  pointer-events: none;
+}
+
+.tag > span {
+  position: relative;
+  min-height: 0;
+  padding: 0.125rem 0.375rem;
+  border: 0;
+  border-radius: var(--ck-radius-sm);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: var(--ck-label-size-sm);
+  letter-spacing: var(--ck-label-tracking);
+  text-transform: uppercase;
+}
+
+.tag > span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 1px;
+  height: 9px;
+  background: var(--ck-foreground);
+}
+
+/* --- Panels -------------------------------------------------------------------- */
+
+.panel {
+  position: absolute;
+  inset: auto var(--edge) var(--edge);
+  z-index: 2;
+  visibility: hidden;
+  translate: 0 calc(100% + 2.5rem);
+  transition:
+    translate var(--ck-duration-moderate) var(--ck-ease-move),
+    visibility 0s var(--ck-duration-moderate);
+}
+
+.panel[data-open] {
+  visibility: visible;
+  translate: 0;
+  transition-delay: 0s;
+}
+
+.sheet {
+  overflow: hidden;
+  border: 1px solid var(--ck-border);
+  border-radius: var(--ck-radius-panel);
+  background: var(--ck-card);
+  box-shadow: var(--ck-shadow-panel);
+  color: var(--ck-card-foreground);
+}
+
+/* It scrolls inside the sheet rather than being the sheet: Chrome counts a
+   scrolling box with a solid background as covering what's above it too, and
+   leaves a hole in the map there. */
+.scroll {
+  max-height: 46dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1.375rem 1.75rem;
+}
+
+.panel h2 {
+  outline: none;
+}
+
+/* Without script, an area button is a link to its panel. */
+@media (scripting: none) {
+  .panel:target {
+    visibility: visible;
+    translate: 0;
+  }
+
+  .map:has(.panel:target) :is(.intro, .hint) {
+    opacity: 0;
+  }
+
+  .reset {
+    display: none;
+  }
+}
+
+/* --- Smaller windows -------------------------------------------------------------- */
+
+@media (max-width: 1199.98px) and (min-height: 620px) {
+  /* The controls run the width of the window here, so the text starts below. */
+  .intro {
+    top: 6rem;
+    max-width: 28.5rem;
+  }
+
+  .intro p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-height: 619.98px) and (min-width: 860.02px) {
+  .intro {
+    max-width: 16.75rem;
+  }
+
+  .intro p {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .map {
+    --edge: 0.75rem;
+  }
+
+  .intro {
+    left: 1.25rem;
+    top: 5rem;
+    max-width: min(28.75rem, 100vw - 2.5rem);
+  }
+
+  .intro h1 {
+    font-size: 2.25rem;
+  }
+
+  .intro p {
+    font-size: 0.9375rem;
+  }
+
+  .controls {
+    gap: 0.5rem;
+  }
+
+  /* The areas move to the bottom, in reach of a thumb. */
+  .areas {
+    position: fixed;
+    inset: auto var(--edge) var(--edge);
+  }
+
+  .areas a {
+    flex: auto;
+    padding: 0 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  /* Inside an area there's only room for the menu, which holds the links. */
+  .map[data-area] .links {
+    display: none;
+  }
+
+  .hint {
+    left: 1.25rem;
+    right: auto;
+    bottom: 4.75rem;
+  }
+
+  .panel {
+    bottom: 4.75rem;
+  }
+
+  .scroll {
+    padding: 1.125rem 1.25rem;
+  }
+
+  .label.tag,
+  .map[data-area="pipeline"] .tool,
+  .map[data-area] .areaLabel {
+    display: none;
+  }
+
+  .areaLabel > span {
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  /* Too tight for names: the numbers match the steps below, and the picked
+     step shows its name. */
+  .step > span {
+    justify-content: center;
+    min-width: 1.75rem;
+    min-height: 1.75rem;
+    font-size: 0.75rem;
+  }
+
+  .step b {
+    display: inline;
+  }
+
+  .step i,
+  .step[data-on] b {
+    display: none;
+  }
+
+  .step[data-on] i {
+    display: inline;
+  }
+}
+
+@media (max-width: 860px) and (max-height: 700px) {
+  .intro {
+    top: 4.5rem;
+  }
+
+  .intro h1 {
+    margin: 0.5rem 0 0.625rem;
+    font-size: 1.875rem;
+  }
+
+  .intro p {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .intro p + p {
+    margin-top: 0.375rem;
+  }
+}
+
+/* --- Less work, less movement ------------------------------------------------------- */
+
+/* Frosting means blurring the moving map again on every frame. A phone, or a
+   computer the map is already hard on, gets a more solid pane instead. */
+@media (max-width: 860px), (hover: none) {
+  .map {
+    --glass: var(--ck-glass-hover);
+    --frost: none;
+  }
+}
+
+.map:has(.stage[data-eased]) {
+  --glass: var(--ck-glass-hover);
+  --frost: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .map {
+    --glass: var(--ck-card);
+    --glass-hover: var(--ck-raised);
+    --glass-edge: var(--ck-border);
+    --glass-ink: var(--ck-card-foreground);
+    --frost: none;
+  }
+}
